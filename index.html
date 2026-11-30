@@ -993,17 +993,24 @@
                         <div class="d-flex flex-wrap align-content-start h-100">
                             <div class="position-sticky clients-wrapper sticky-top rbt-sticky-top-adjust">
                                 <ul class="nav tab-navigation-button flex-column nav-pills me-3" id="v-pills-tab" role="tablist">
-
                                     <li class="nav-item">
                                         <a class="nav-link active" id="all-skills-tab" data-bs-toggle="tab" href="#all-skills" role="tab" aria-selected="true">All Skills</a>
                                     </li>
 
                                     <li class="nav-item">
-                                        <a class="nav-link" id="hard-skills-tab" data-bs-toggle="tab" href="#hard-skills" role="tab" aria-selected="true">Frontend &amp; AI</a>
+                                        <a class="nav-link" id="frontend-skills-tab" data-bs-toggle="tab" href="#frontend-skills" role="tab" aria-selected="false">Frontend</a>
                                     </li>
 
                                     <li class="nav-item">
-                                        <a class="nav-link" id="soft-skills-tab" data-bs-toggle="tab" href="#soft-skills" role="tab" aria-selected="true">Backend &amp; DevOps</a>
+                                        <a class="nav-link" id="backend-skills-tab" data-bs-toggle="tab" href="#backend-skills" role="tab" aria-selected="false">Backend &amp; DevOps</a>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="ai-skills-tab" data-bs-toggle="tab" href="#ai-skills" role="tab" aria-selected="false">AI Engineering</a>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="design-skills-tab" data-bs-toggle="tab" href="#design-skills" role="tab" aria-selected="false">Design</a>
                                     </li>
 
                                 </ul>
@@ -1533,19 +1540,57 @@
                                     </div>
                                     <!--End All Skills tab content -->
 
-                                    <!--Start Hard Skills tab content -->
-                                    <div class="tab-pane fade" id="hard-skills" role="tabpanel" aria-labelledby="hard-skills-tab">
+                                    <!--Start Frontend tab content -->
+                                    <div class="tab-pane fade" id="frontend-skills" role="tabpanel" aria-labelledby="frontend-skills-tab">
                                         <div class="client-card">
 
                                             <!-- Start Single Brand  -->
                                             <div class="main-content" title="Frontend Framework">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://angular.dev/" target="_blank"><img src="assets/images/skill/angular.svg"
-                                                                alt="skill-icon"></a>
+                                                        <a href="https://angular.dev/" target="_blank"><img src="assets/images/skill/angular.svg" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
                                                     <div class="client-name"><span><a href="https://angular.dev/" target="_blank">Angular</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="React Framework">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://nextjs.org/" target="_blank"><img src="assets/images/skill/nextjs.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://nextjs.org/" target="_blank">Next.js</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Frontend Library">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://react.dev/" target="_blank"><img src="assets/images/skill/react.svg" alt="React"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://react.dev/" target="_blank">React</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Frontend Framework">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href=""><img src="assets/images/skill/vue-js.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="#">Vue.js</a></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1564,7 +1609,7 @@
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
-                                            
+
                                             <!-- Start Single Brand  -->
                                             <div class="main-content" title="Programming Language">
                                                 <div class="inner text-center">
@@ -1591,15 +1636,15 @@
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
+
                                             <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Node package manager">
+                                            <div class="main-content" title="3D Graphics Library">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://www.npmjs.com/" target="_blank"><img src="assets/images/skill/npm.svg"
-                                                                alt="skill-icon"></a>
+                                                        <a href="https://threejs.org/" target="_blank"><img src="assets/images/skill/threejs.svg" alt="three.js"></a>
                                                     </div>
                                                     <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.npmjs.com/" target="_blank">NPM</a></span>
+                                                    <div class="client-name"><span><a href="https://threejs.org/" target="_blank">three.js</a></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1609,150 +1654,10 @@
                                             <div class="main-content" title="CSS framework">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://tailwindcss.com/" target="_blank"><img src="assets/images/skill/tailwindcss.png"
-                                                                alt="skill-icon"></a>
+                                                        <a href="https://tailwindcss.com/" target="_blank"><img src="assets/images/skill/tailwindcss.png" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
                                                     <div class="client-name"><span><a href="https://tailwindcss.com/" target="_blank">Tailwind CSS</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Hypertext Markup Languages">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://html.com/" target="_blank"><img src="assets/images/skill/html-5.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://html.com/" target="_blank">HTML</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Cascading Style Sheets">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank"><img
-                                                                src="assets/images/skill/css-3.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://developer.mozilla.org/en-US/docs/Web/CSS"
-                                                                target="_blank">CSS</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="CSS preprocessor">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://sass-lang.com/" target="_blank"><img src="assets/images/skill/scss.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://sass-lang.com/" target="_blank">SCSS</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="UI development system">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://ant.design/" target="_blank"><img src="assets/images/skill/ant-design.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://ant.design/" target="_blank">Ant Design</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Angular UI component library">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://ng.ant.design/docs/introduce/en" target="_blank"><img
-                                                                src="assets/images/skill/nz-zorro.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://ng.ant.design/docs/introduce/en" target="_blank">NG-ZORRO
-                                                            </a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="UX design tool">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://www.figma.com/" target="_blank"><img src="assets/images/skill/figma.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.figma.com/" target="_blank">Figma</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Version control system">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://git-scm.com/" target="_blank"><img src="assets/images/skill/git.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://git-scm.com/" target="_blank">Git</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Version control system">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://github.com/" target="_blank"><img src="assets/images/skill/github.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://github.com/" target="_blank">GitHub</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Version control system">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://gitlab.com/" target="_blank"><img src="assets/images/skill/gitlab.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://gitlab.com/" target="_blank">GitLab</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="React Framework">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://nextjs.org/" target="_blank"><img src="assets/images/skill/nextjs.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://nextjs.org/" target="_blank">Next.js</a></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1772,91 +1677,79 @@
                                             <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
-                                            <div class="main-content" title="AI Coding Agent">
+                                            <div class="main-content" title="Hypertext Markup Languages">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://claude.com/product/claude-code" target="_blank"><img src="assets/images/skill/claude.svg" alt="skill-icon"></a>
+                                                        <a href="https://html.com/" target="_blank"><img src="assets/images/skill/html-5.svg" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://claude.com/product/claude-code" target="_blank">Claude Code</a></span>
+                                                    <div class="client-name"><span><a href="https://html.com/" target="_blank">HTML</a></span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
-                                            <div class="main-content" title="AI Assistant">
+                                            <div class="main-content" title="Cascading Style Sheets">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://chatgpt.com/" target="_blank"><img src="assets/images/skill/chatgpt.svg" alt="skill-icon"></a>
+                                                        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank"><img src="assets/images/skill/css-3.svg" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://chatgpt.com/" target="_blank">ChatGPT</a></span>
+                                                    <div class="client-name"><span><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">CSS</a></span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
-                                            <div class="main-content" title="AI Coding Agent">
+                                            <div class="main-content" title="CSS preprocessor">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://openai.com/codex/" target="_blank"><img src="assets/images/skill/codex.svg" alt="skill-icon"></a>
+                                                        <a href="https://sass-lang.com/" target="_blank"><img src="assets/images/skill/scss.svg" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://openai.com/codex/" target="_blank">OpenAI Codex</a></span>
+                                                    <div class="client-name"><span><a href="https://sass-lang.com/" target="_blank">SCSS</a></span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
-                                            <div class="main-content" title="AI Development Platform">
+                                            <div class="main-content" title="UI development system">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://antigravity.google/" target="_blank"><img src="assets/images/skill/antigravity.svg" alt="skill-icon"></a>
+                                                        <a href="https://ant.design/" target="_blank"><img src="assets/images/skill/ant-design.svg" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://antigravity.google/" target="_blank">Antigravity</a></span>
+                                                    <div class="client-name"><span><a href="https://ant.design/" target="_blank">Ant Design</a></span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Frontend Library">
+                                            <div class="main-content" title="Angular UI component library">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://react.dev/" target="_blank"><img src="assets/images/skill/react.svg" alt="React"></a>
+                                                        <a href="https://ng.ant.design/docs/introduce/en" target="_blank"><img src="assets/images/skill/nz-zorro.svg" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://react.dev/" target="_blank">React</a></span>
+                                                    <div class="client-name"><span><a href="https://ng.ant.design/docs/introduce/en" target="_blank">NG-ZORRO </a></span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
-                                            <div class="main-content" title="3D Graphics Library">
+                                            <div class="main-content" title="Node package manager">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://threejs.org/" target="_blank"><img src="assets/images/skill/threejs.svg" alt="three.js"></a>
+                                                        <a href="https://www.npmjs.com/" target="_blank"><img src="assets/images/skill/npm.svg"
+                                                                alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://threejs.org/" target="_blank">three.js</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="AI Engineering">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank"><img src="assets/images/skill/ai-agents.svg" alt="AI Agents"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank">AI Agents</a></span>
+                                                    <div class="client-name"><span><a href="https://www.npmjs.com/" target="_blank">NPM</a></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1864,43 +1757,17 @@
 
                                         </div>
                                     </div>
-                                    <!--End Hard Skills tab content -->
+                                    <!--End Frontend tab content -->
 
-                                    <!--Start Soft Skills tab content -->
-                                    <div class="tab-pane fade" id="soft-skills" role="tabpanel" aria-labelledby="soft-skills-tab">
+                                    <!--Start Backend & DevOps tab content -->
+                                    <div class="tab-pane fade" id="backend-skills" role="tabpanel" aria-labelledby="backend-skills-tab">
                                         <div class="client-card">
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Containerization Platform">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://www.docker.com/" target="_blank"><img src="assets/images/skill/docker.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.docker.com/" target="_blank">Docker</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Frontend Framework">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href=""><img src="assets/images/skill/vue-js.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="#">Vue.js</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
                                             <div class="main-content" title="JavaScript runtime environment">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://nodejs.org/en" target="_blank"><img src="assets/images/skill/nodejs.svg"
-                                                                alt="skill-icon"></a>
+                                                        <a href="https://nodejs.org/en" target="_blank"><img src="assets/images/skill/nodejs.svg" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
                                                     <div class="client-name"><span><a href="https://nodejs.org/en" target="_blank">Node.js</a></span>
@@ -1908,102 +1775,15 @@
                                                 </div>
                                             </div>
                                             <!-- End Single Brand  -->
-                                            
+
                                             <!-- Start Single Brand  -->
                                             <div class="main-content" title="Backend Framework">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
-                                                        <a href="https://expressjs.com/" target="_blank"><img src="assets/images/skill/express.js.png"
-                                                                alt="skill-icon"></a>
+                                                        <a href="https://expressjs.com/" target="_blank"><img src="assets/images/skill/express.js.png" alt="skill-icon"></a>
                                                     </div>
                                                     <div class="seperator"></div>
                                                     <div class="client-name"><span><a href="https://expressjs.com/" target="_blank">Express.js</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="NoSQL database">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://www.mongodb.com/" target="_blank"><img src="assets/images/skill/mongodb.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.mongodb.com/" target="_blank">MongoDB</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="MongoDB object modeling for Node.js">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://mongoosejs.com/" target="_blank"><img src="assets/images/skill/mongoose.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://mongoosejs.com/" target="_blank">Mongoose</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="API platform for building and using APIs.">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://www.postman.com/" target="_blank"><img src="assets/images/skill/postman.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.postman.com/" target="_blank">Postman</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Content management system.">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://wordpress.com/" target="_blank"><img src="assets/images/skill/wordpress.svg"
-                                                                alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://wordpress.com/" target="_blank">WordPress</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Design software">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://www.adobe.com/products/photoshop.html" target="_blank"><img
-                                                                src="assets/images/skill/adobe-photoshop.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.adobe.com/products/photoshop.html" target="_blank">Adobe
-                                                                Photoshop</a></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- End Single Brand  -->
-                                            
-                                            <!-- Start Single Brand  -->
-                                            <div class="main-content" title="Design software">
-                                                <div class="inner text-center">
-                                                    <div class="thumbnail">
-                                                        <a href="https://www.adobe.com/products/illustrator.html" target="_blank"><img
-                                                                src="assets/images/skill/adobe-illustrator-cs6.svg" alt="skill-icon"></a>
-                                                    </div>
-                                                    <div class="seperator"></div>
-                                                    <div class="client-name"><span><a href="https://www.adobe.com/products/illustrator.html" target="_blank">Adobe
-                                                                Illustrator</a></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -2062,6 +1842,84 @@
                                             <!-- End Single Brand  -->
 
                                             <!-- Start Single Brand  -->
+                                            <div class="main-content" title="NoSQL database">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://www.mongodb.com/" target="_blank"><img src="assets/images/skill/mongodb.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://www.mongodb.com/" target="_blank">MongoDB</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="MongoDB object modeling for Node.js">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://mongoosejs.com/" target="_blank"><img src="assets/images/skill/mongoose.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://mongoosejs.com/" target="_blank">Mongoose</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Containerization Platform">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://www.docker.com/" target="_blank"><img src="assets/images/skill/docker.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://www.docker.com/" target="_blank">Docker</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Version control system">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://git-scm.com/" target="_blank"><img src="assets/images/skill/git.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://git-scm.com/" target="_blank">Git</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Version control system">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://github.com/" target="_blank"><img src="assets/images/skill/github.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://github.com/" target="_blank">GitHub</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Version control system">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://gitlab.com/" target="_blank"><img src="assets/images/skill/gitlab.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://gitlab.com/" target="_blank">GitLab</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
                                             <div class="main-content" title="Deployment Platform">
                                                 <div class="inner text-center">
                                                     <div class="thumbnail">
@@ -2074,9 +1932,155 @@
                                             </div>
                                             <!-- End Single Brand  -->
 
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="API platform for building and using APIs.">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://www.postman.com/" target="_blank"><img src="assets/images/skill/postman.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://www.postman.com/" target="_blank">Postman</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Content management system.">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://wordpress.com/" target="_blank"><img src="assets/images/skill/wordpress.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://wordpress.com/" target="_blank">WordPress</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
                                         </div>
                                     </div>
-                                    <!--End Soft Skills tab content -->
+                                    <!--End Backend & DevOps tab content -->
+
+                                    <!--Start AI Engineering tab content -->
+                                    <div class="tab-pane fade" id="ai-skills" role="tabpanel" aria-labelledby="ai-skills-tab">
+                                        <div class="client-card">
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="AI Coding Agent">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://claude.com/product/claude-code" target="_blank"><img src="assets/images/skill/claude.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://claude.com/product/claude-code" target="_blank">Claude Code</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="AI Coding Agent">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://openai.com/codex/" target="_blank"><img src="assets/images/skill/codex.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://openai.com/codex/" target="_blank">OpenAI Codex</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="AI Engineering">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank"><img src="assets/images/skill/ai-agents.svg" alt="AI Agents"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank">AI Agents</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="AI Assistant">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://chatgpt.com/" target="_blank"><img src="assets/images/skill/chatgpt.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://chatgpt.com/" target="_blank">ChatGPT</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="AI Development Platform">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://antigravity.google/" target="_blank"><img src="assets/images/skill/antigravity.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://antigravity.google/" target="_blank">Antigravity</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                        </div>
+                                    </div>
+                                    <!--End AI Engineering tab content -->
+
+                                    <!--Start Design tab content -->
+                                    <div class="tab-pane fade" id="design-skills" role="tabpanel" aria-labelledby="design-skills-tab">
+                                        <div class="client-card">
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="UX design tool">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://www.figma.com/" target="_blank"><img src="assets/images/skill/figma.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://www.figma.com/" target="_blank">Figma</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Design software">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://www.adobe.com/products/photoshop.html" target="_blank"><img src="assets/images/skill/adobe-photoshop.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://www.adobe.com/products/photoshop.html" target="_blank">Adobe Photoshop</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                            <!-- Start Single Brand  -->
+                                            <div class="main-content" title="Design software">
+                                                <div class="inner text-center">
+                                                    <div class="thumbnail">
+                                                        <a href="https://www.adobe.com/products/illustrator.html" target="_blank"><img src="assets/images/skill/adobe-illustrator-cs6.svg" alt="skill-icon"></a>
+                                                    </div>
+                                                    <div class="seperator"></div>
+                                                    <div class="client-name"><span><a href="https://www.adobe.com/products/illustrator.html" target="_blank">Adobe Illustrator</a></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Single Brand  -->
+
+                                        </div>
+                                    </div>
+                                    <!--End Design tab content -->
 
                                 </div>
                             </div>
