@@ -37,6 +37,20 @@
         .about-facts li span{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--color-primary);margin-bottom:3px}
         .about-facts a{color:var(--color-lightn);word-break:break-all}.about-facts a:hover{color:var(--color-primary)}
         @media (max-width:767px){.about-card{padding:24px}.about-card p{font-size:16px}}
+        /* Resume cards: readable by default, distinct hover */
+        .personal-experience-inner .experience-list .resume-single-list .inner .heading .title h4{color:var(--color-white)}
+        .personal-experience-inner .experience-list .resume-single-list .inner .heading .title span,
+        .personal-experience-inner .experience-list .resume-single-list .inner .heading .title span a{color:#b4bcc8}
+        .personal-experience-inner .experience-list .resume-single-list .inner .description,
+        .personal-experience-inner .experience-list .resume-single-list .inner p,
+        .personal-experience-inner .experience-list .resume-single-list .inner li{color:var(--color-lightn)}
+        .personal-experience-inner .experience-list .resume-single-list .inner b,
+        .personal-experience-inner .experience-list .resume-single-list .inner strong{color:var(--color-white)}
+        .personal-experience-inner .experience-list .resume-single-list .inner::after{background:var(--color-primary)}
+        .personal-experience-inner .experience-list .resume-single-list{border-left:3px solid transparent;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+        .personal-experience-inner .experience-list .resume-single-list:hover{transform:translateY(-6px);border-left-color:var(--color-primary);box-shadow:var(--shadow-1),0 14px 30px rgba(255,1,79,.12)}
+        .personal-experience-inner .experience-list .resume-single-list:hover .inner .heading .title h4{color:var(--color-primary)}
+        .personal-experience-inner .experience-list .resume-single-list:hover .inner::after{box-shadow:0 0 0 5px rgba(255,1,79,.25)}
     </style>
 </head>
 
