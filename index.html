@@ -20,6 +20,7 @@
     <!-- CSS 
     ============================================ -->
     <link rel="preload" as="image" href="assets/images/slider/sajjad-hossin-profile-v3-640.webp" type="image/webp" fetchpriority="high">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/vendor/slick.css">
     <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
@@ -114,6 +115,70 @@
         @keyframes hpShimmer{to{transform:translateX(100%)}}
         @keyframes hpPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
         @media (prefers-reduced-motion:reduce){.hero-photo img,.hp-ph{transition:none}.hp-ph::after,.hp-mono{animation:none}}
+        /* Contact: developer terminal, copy rows, floating-label form */
+        .ct-panel{display:flex;flex-direction:column;gap:22px;height:100%;padding:30px;border-radius:10px;background:var(--background-color-1);box-shadow:var(--shadow-1)}
+        .ct-term{background:#0f1113;border:1px solid #2a2e34;border-radius:10px;overflow:hidden;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+        .ct-term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#171a1d;border-bottom:1px solid #2a2e34;color:#7d8590;font-size:11.5px}
+        .ct-term-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.ct-term-bar i:nth-child(2){background:#febc2e}.ct-term-bar i:nth-child(3){background:#28c840}
+        .ct-term-bar span{margin-left:8px}
+        .ct-term-body{padding:14px 14px 16px;min-height:200px;line-height:1.7;color:#c9d1d9;white-space:pre-wrap;overflow-wrap:anywhere}
+        .ct-term-body .p{color:var(--color-primary)}.ct-term-body .k{color:#7ee787}.ct-term-body .s{color:#a5d6ff}.ct-term-body .c{color:#8b949e}
+        .ct-cursor{display:inline-block;width:8px;height:15px;background:#c9d1d9;vertical-align:-2px;animation:ctBlink 1s steps(1) infinite}
+        @keyframes ctBlink{50%{opacity:0}}
+        .ct-term-cmds{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+        .ct-term-cmds button{font:400 12px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#a5d6ff;background:#171a1d;border:1px solid #2a2e34;border-radius:5px;padding:5px 10px;cursor:pointer;transition:border-color .2s,color .2s}
+        .ct-term-cmds button:hover{border-color:var(--color-primary);color:#fff}
+        .ct-who h4{font-size:26px;font-weight:700;color:var(--color-white);margin:0 0 4px}
+        .ct-who span{font-size:15px;color:var(--color-lightn)}
+        .ct-rows{display:flex;flex-direction:column;gap:10px}
+        .ct-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;background:#1b1d20;border:1px solid rgba(255,255,255,.06);min-width:0}
+        .ct-ic{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(255,1,79,.1);color:var(--color-primary);flex:none}
+        .ct-ic svg{width:18px;height:18px}
+        .ct-tx{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.35}
+        .ct-tx small{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#8b949e}
+        .ct-tx a{font-size:15px;color:var(--color-lightn);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .ct-tx a:hover{color:var(--color-white)}
+        .ct-copy{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--color-lightn);background:none;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:6px 10px;cursor:pointer;transition:border-color .2s,color .2s}
+        .ct-copy svg{width:14px;height:14px}
+        .ct-copy:hover{border-color:var(--color-primary);color:#fff}
+        .ct-copy.done{color:#3eb75e;border-color:#3eb75e}
+        .ct-social{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+        .ct-social a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 14px;border-radius:8px;background:var(--background-color-1);box-shadow:var(--shadow-1);color:var(--color-lightn);font-size:13px;font-weight:500;transition:transform .25s,color .25s}
+        .ct-social a svg{width:18px;height:18px}
+        .ct-social a:hover{transform:translateY(-3px);color:var(--color-primary)}
+        .ct-social .ct-cv{color:var(--color-primary);letter-spacing:.5px}
+        .ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+        .ct-full{grid-column:1/-1}
+        .ct-topics-l{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8b949e;margin-bottom:10px}
+        .ct-topics{display:flex;flex-wrap:wrap;gap:8px}
+        .ct-topic{font-size:13px;font-weight:500;color:var(--color-lightn);background:#1b1d20;border:1px solid rgba(255,255,255,.08);padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+        .ct-topic:hover{border-color:var(--color-primary)}
+        .ct-topic[aria-pressed="true"]{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+        .ct-fld{position:relative}
+        .rn-contact-area .ct-fld input,.rn-contact-area .ct-fld textarea{width:100%;height:auto;margin:0;font-size:15px;color:var(--color-lightn);background:#191b1e;border:2px solid #191b1e;box-shadow:var(--inner-shadow);border-radius:6px;padding:24px 15px 8px;transition:border-color .2s}
+        .rn-contact-area .ct-fld textarea{min-height:150px;resize:vertical}
+        .ct-fld label{position:absolute;left:17px;top:16px;margin:0;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#8b949e;pointer-events:none;transition:all .18s ease}
+        .rn-contact-area .ct-fld input:focus,.rn-contact-area .ct-fld textarea:focus{outline:none;border-color:var(--color-primary)}
+        .ct-fld input:focus+label,.ct-fld input:not(:placeholder-shown)+label,.ct-fld textarea:focus+label,.ct-fld textarea:not(:placeholder-shown)+label{top:6px;font-size:10.5px;color:var(--color-primary)}
+        .ct-fld.invalid input,.ct-fld.invalid textarea{border-color:#ff5c5c}
+        .ct-count{position:absolute;right:14px;bottom:12px;font-size:11px;color:#8b949e;font-variant-numeric:tabular-nums}
+        .ct-send{grid-column:1/-1;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:500;letter-spacing:1px;color:var(--color-primary);background:var(--background-color-1);box-shadow:var(--shadow-1);border:0;border-radius:6px;padding:17px;cursor:pointer;overflow:hidden;transition:background .3s,color .3s}
+        .ct-send:hover{background:var(--gradient-red-hover);color:#fff}
+        .ct-send svg{width:18px;height:18px;transition:transform .3s}
+        .ct-send:hover svg{transform:translateX(4px)}
+        .ct-send:disabled{cursor:wait;opacity:.85}
+        .ct-send.sending svg{animation:ctFly .9s ease forwards}
+        @keyframes ctFly{40%{transform:translate(8px,-2px)}100%{transform:translate(240px,-70px) rotate(-20deg);opacity:0}}
+        .ct-status{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;font-size:14.5px;line-height:1.5}
+        .ct-status[hidden]{display:none}
+        .ct-status.ok{background:rgba(62,183,94,.1);border:1px solid rgba(62,183,94,.35);color:#cfeed8}
+        .ct-status.err{background:rgba(255,92,92,.08);border:1px solid rgba(255,92,92,.35);color:#ffd2d2}
+        .ct-status svg{width:20px;height:20px;flex:none}
+        .ct-term-cmds button,.ct-copy,.ct-topic{width:auto}
+        .ct-term-cmds button:focus-visible,.ct-copy:focus-visible,.ct-topic:focus-visible,.ct-send:focus-visible,.ct-social a:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+        @media (max-width:991px){.rn-contact-area .col-lg-5{margin-bottom:30px}}
+        @media (max-width:575px){.ct-panel{padding:20px 16px}.ct-form{grid-template-columns:minmax(0,1fr)}.ct-who h4{font-size:22px}.ct-term-body{min-height:220px;font-size:12.5px}}
+        @media (prefers-reduced-motion:reduce){.ct-cursor{animation:none}.ct-send svg,.ct-social a,.ct-send.sending svg{transition:none;animation:none}}
     </style>
 </head>
 
@@ -1248,88 +1313,85 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="row mt--50 mt_md--40 mt_sm--40 mt-contact-sm">
                     <div class="col-lg-5">
-                        <div class="contact-about-area">
-                            <div class="thumbnail">
-                                <img src="assets/images/contact/contact1.png" alt="Contact Sajjad Hossin">
+                        <div class="ct-panel">
+                            <div class="ct-term">
+                                <div class="ct-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>sajjad@dhaka: ~</span></div>
+                                <div class="ct-term-body" id="ctTerm" aria-live="polite"><span class="p">$ </span><span class="ct-cursor"></span></div>
+                                <div class="ct-term-cmds" id="ctTermCmds" aria-label="Run a command">
+                                    <button type="button" data-cmd="email">cat email</button>
+                                    <button type="button" data-cmd="stack">ls stack/</button>
+                                    <button type="button" data-cmd="time">date</button>
+                                    <button type="button" data-cmd="hire">./hire.sh</button>
+                                </div>
                             </div>
-                            <div class="title-area">
-                                <h4 class="title">Sajjad Hossin</h4>
+                            <div class="ct-who">
+                                <h4>Sajjad Hossin</h4>
                                 <span>Senior Software Engineer · Full Stack</span>
                             </div>
-                            <div class="description">
-                                <p>If you have any questions or suggestions, I would love to hear from you. Here’s how you can reach me.
-                                </p>
-                                <span class="phone">Phone: <a href="tel:+8801956034049">+8801956034049</a></span>
-                                <span class="mail">Email: <a href="mailto:sajjadhossin.cse@gmail.com">sajjadhossin.cse@gmail.com</a></span>
-                            </div>
-                            <div class="social-area">
-                                <div class="name">FIND WITH ME</div>
-                                <div class="social-icone">
-                                    <a title="Facebook" href="https://www.facebook.com/sajjadhossin.cse/" target="_blank"><i data-feather="facebook"></i></a>
-                                    <a title="Linkedin" href="https://www.linkedin.com/in/sajjad-hossin/" target="_blank"><i data-feather="linkedin"></i></a>
-                                    <a title="Github" href="https://github.com/Sajjadhossin" target="_blank"><i data-feather="github"></i></a>
+                            <div class="ct-rows">
+                                <div class="ct-row">
+                                    <span class="ct-ic"><i data-feather="mail"></i></span>
+                                    <span class="ct-tx"><small>Email</small><a href="mailto:sajjadhossin.cse@gmail.com">sajjadhossin.cse@gmail.com</a></span>
+                                    <button type="button" class="ct-copy" data-copy="sajjadhossin.cse@gmail.com" aria-label="Copy email"><i data-feather="copy"></i><span>Copy</span></button>
                                 </div>
+                                <div class="ct-row">
+                                    <span class="ct-ic"><i data-feather="phone"></i></span>
+                                    <span class="ct-tx"><small>Phone</small><a href="tel:+8801956034049">+8801956034049</a></span>
+                                    <button type="button" class="ct-copy" data-copy="+8801956034049" aria-label="Copy phone number"><i data-feather="copy"></i><span>Copy</span></button>
+                                </div>
+                            </div>
+                            <div class="ct-social">
+                                <a title="Facebook" aria-label="Facebook" href="https://www.facebook.com/sajjadhossin.cse/" target="_blank" rel="noopener"><i data-feather="facebook"></i></a>
+                                <a title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/sajjad-hossin/" target="_blank" rel="noopener"><i data-feather="linkedin"></i></a>
+                                <a title="GitHub" aria-label="GitHub" href="https://github.com/Sajjadhossin" target="_blank" rel="noopener"><i data-feather="github"></i></a>
+                                <a class="ct-cv" href="assets/cv/Sajjad_Hossin_Senior_Software_Engineer_CV.pdf" target="_blank"><i data-feather="file-text"></i>Download CV</a>
                             </div>
                         </div>
                     </div>
-                    <div data-aos-delay="600" class="col-lg-7 contact-input">
-                        <div class="contact-form-wrapper">
-                            <div class="introduce">
-
-                                <form class="rnt-contact-form rwt-dynamic-form row" id="contact-form" method="POST" action="mail.php">
-
-                                    <div class="col-lg-6">
-                                        <div class="form-group">
-                                            <label for="contact-name">Your Name</label>
-                                            <input class="form-control form-control-lg" name="contact-name" id="contact-name" type="text" required>
-                                        </div>
+                    <div class="col-lg-7 contact-input">
+                        <div class="ct-panel">
+                            <form class="ct-form" id="contact-form" novalidate>
+                                <div class="ct-full">
+                                    <div class="ct-topics-l" id="ctTopicsLabel">What's this about?</div>
+                                    <div class="ct-topics" role="group" aria-labelledby="ctTopicsLabel">
+                                        <button type="button" class="ct-topic" aria-pressed="false">Job opportunity</button>
+                                        <button type="button" class="ct-topic" aria-pressed="false">Freelance project</button>
+                                        <button type="button" class="ct-topic" aria-pressed="false">Collaboration</button>
+                                        <button type="button" class="ct-topic" aria-pressed="false">Just saying hi</button>
                                     </div>
-
-                                    <div class="col-lg-6">
-                                        <div class="form-group">
-                                            <label for="contact-phone">Phone Number</label>
-                                            <input class="form-control" name="contact-phone" id="contact-phone" type="text">
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label for="contact-email">Email</label>
-                                            <input class="form-control form-control-sm" id="contact-email" name="contact-email" type="email" required>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label for="subject">Subject</label>
-                                            <input class="form-control form-control-sm" id="subject" name="subject" type="text" required>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label for="contact-message">Your Message</label>
-                                            <textarea name="contact-message" id="contact-message" cols="30" rows="10" required></textarea>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-12">
-                                        <button name="submit" type="submit" id="submit" class="rn-btn">
-                                            <span>SEND MESSAGE</span>
-                                            <i data-feather="arrow-right"></i>
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
+                                </div>
+                                <div class="ct-fld">
+                                    <input name="contact-name" id="contact-name" type="text" placeholder=" " autocomplete="name" required>
+                                    <label for="contact-name">Your name</label>
+                                </div>
+                                <div class="ct-fld">
+                                    <input name="contact-phone" id="contact-phone" type="tel" placeholder=" " autocomplete="tel">
+                                    <label for="contact-phone">Phone (optional)</label>
+                                </div>
+                                <div class="ct-fld ct-full">
+                                    <input name="contact-email" id="contact-email" type="email" placeholder=" " autocomplete="email" required>
+                                    <label for="contact-email">Email</label>
+                                </div>
+                                <div class="ct-fld ct-full">
+                                    <input name="subject" id="subject" type="text" placeholder=" " required>
+                                    <label for="subject">Subject</label>
+                                </div>
+                                <div class="ct-fld ct-full">
+                                    <textarea name="contact-message" id="contact-message" maxlength="1000" placeholder=" " required></textarea>
+                                    <label for="contact-message">Your message</label>
+                                    <span class="ct-count" id="ctCount">0 / 1000</span>
+                                </div>
+                                <button name="submit" type="submit" id="submit" class="ct-send"><span>SEND MESSAGE</span><i data-feather="send"></i></button>
+                                <div class="ct-status" id="ctStatus" role="status" hidden></div>
+                            </form>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- End Contuct section -->
+        <!-- End Contact section -->
         
         <!-- Start Footer Area -->
         <div class="rn-footer-area section-separator">
@@ -2181,25 +2243,113 @@
             });
         })();
 
-        document.getElementById('contact-form').addEventListener('submit', function (event) {
-            event.preventDefault(); // Prevent default form submission
-
-            var submitButton = document.getElementById('submit');
-            submitButton.disabled = true; // Disable the button to prevent multiple submissions
-            submitButton.innerHTML = 'SENDING...'; // Change the button text to "Sending..."
-
-            emailjs.sendForm('service_b98rkkh', 'template_0arr7sa', this)
-                .then(function (response) {
-                    alert('Your message has been sent successfully!');
-                    document.getElementById('contact-form').reset(); // Clear the form data
-                    submitButton.disabled = false; // Re-enable the button
-                    submitButton.innerHTML = '<span>SEND MESSAGE</span><i data-feather="arrow-right"></i>'; // Revert the button text
-                }, function (error) {
-                    alert('Failed to send message. Please try again later.');
-                    submitButton.disabled = false; // Re-enable the button
-                    submitButton.innerHTML = '<span>SEND MESSAGE</span><i data-feather="arrow-right"></i>'; // Revert the button text
+        (function () {
+            var form = document.getElementById('contact-form');
+            var btn = document.getElementById('submit'), status = document.getElementById('ctStatus');
+            var subj = document.getElementById('subject'), msg = document.getElementById('contact-message'), cnt = document.getElementById('ctCount');
+            var BTN_HTML = '<span>SEND MESSAGE</span><i data-feather="send"></i>';
+            function icons() { if (window.feather) feather.replace(); }
+            function show(kind, text) {
+                status.className = 'ct-status ' + kind;
+                status.innerHTML = '<i data-feather="' + (kind === 'ok' ? 'check-circle' : 'alert-circle') + '"></i><span></span>';
+                status.querySelector('span').textContent = text;
+                status.hidden = false; icons();
+            }
+            form.querySelectorAll('.ct-topic').forEach(function (t) {
+                t.addEventListener('click', function () {
+                    form.querySelectorAll('.ct-topic').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+                    subj.value = t.textContent; subj.parentNode.classList.remove('invalid');
                 });
-        });
+            });
+            msg.addEventListener('input', function () { cnt.textContent = msg.value.length + ' / 1000'; });
+            form.querySelectorAll('input,textarea').forEach(function (f) {
+                f.addEventListener('input', function () { if (f.checkValidity()) f.parentNode.classList.remove('invalid'); });
+            });
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                var bad = null;
+                form.querySelectorAll('input,textarea').forEach(function (f) {
+                    var ok = f.checkValidity() && (!f.required || f.value.trim() !== '');
+                    f.parentNode.classList.toggle('invalid', !ok);
+                    if (!ok && !bad) bad = f;
+                });
+                if (bad) { show('err', 'Please fill in your name, a valid email, a subject and your message.'); bad.focus(); return; }
+                if (!window.emailjs) { show('err', 'The form could not load. Please email me at sajjadhossin.cse@gmail.com.'); return; }
+                status.hidden = true;
+                btn.disabled = true;
+                btn.classList.remove('sending'); void btn.offsetWidth; btn.classList.add('sending');
+                btn.querySelector('span').textContent = 'SENDING...';
+                emailjs.sendForm('service_b98rkkh', 'template_0arr7sa', form)
+                    .then(function () {
+                        show('ok', "Thanks! Your message is on its way. I'll get back to you within 24 hours.");
+                        form.reset(); cnt.textContent = '0 / 1000';
+                        form.querySelectorAll('.ct-topic').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+                    }, function () {
+                        show('err', 'Sorry, the message could not be sent. Please try again or email me at sajjadhossin.cse@gmail.com.');
+                    })
+                    .then(function () { btn.disabled = false; btn.classList.remove('sending'); btn.innerHTML = BTN_HTML; icons(); });
+            });
+
+            document.querySelectorAll('.ct-copy').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var label = b.querySelector('span');
+                    function done() {
+                        b.classList.add('done'); label.textContent = 'Copied';
+                        setTimeout(function () { b.classList.remove('done'); label.textContent = 'Copy'; }, 1600);
+                    }
+                    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(done, done);
+                    else done();
+                });
+            });
+
+            // Developer terminal
+            var term = document.getElementById('ctTerm'), cmds = document.getElementById('ctTermCmds');
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function dhakaTime() {
+                try { return new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date()); }
+                catch (e) { return ''; }
+            }
+            var SCRIPTS = {
+                intro: [['whoami'], ['<span class="k">Sajjad Hossin</span> · Senior Software Engineer'], ['<span class="c"># Full stack: Angular, Next.js, Node.js, Express</span>'], ['status --now'], ['<span class="k">● open to new opportunities</span> · Dhaka (GMT+6)'], ['<span class="c"># usually replies within 24 hours</span>']],
+                email: [['cat email'], ['<span class="s">sajjadhossin.cse@gmail.com</span>']],
+                stack: [['ls stack/'], ['<span class="s">angular/  nextjs/  typescript/  nodejs/  express/  claude-code/</span>']],
+                time: [['date'], [function () { return '<span class="s">' + dhakaTime() + '</span> in Dhaka, Bangladesh'; }]],
+                hire: [['./hire.sh'], ['<span class="k">✔ Great choice.</span> Fill in the form and I\'ll reply within 24h.']]
+            };
+            var busy = false;
+            function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+            function prompt() {
+                var l = document.createElement('div'); l.className = 'ct-prompt';
+                l.innerHTML = '<span class="p">$ </span><span class="ct-cursor"></span>'; term.appendChild(l);
+            }
+            async function run(key, clear) {
+                if (busy) return; busy = true;
+                if (clear) term.innerHTML = '';
+                var last = term.querySelector('.ct-prompt'); if (last) last.remove();
+                var steps = SCRIPTS[key];
+                for (var i = 0; i < steps.length; i++) {
+                    var line = document.createElement('div'); term.appendChild(line);
+                    if (i % 2 === 0 && key !== 'intro' || key === 'intro' && (i === 0 || i === 3)) {
+                        line.innerHTML = '<span class="p">$ </span>';
+                        var span = document.createElement('span'), cur = document.createElement('span');
+                        cur.className = 'ct-cursor'; line.appendChild(span); line.appendChild(cur);
+                        var text = steps[i][0];
+                        for (var j = 0; j < text.length; j++) { span.textContent += text[j]; await wait(55); }
+                        await wait(250); cur.remove();
+                    } else {
+                        var out = steps[i][0]; line.innerHTML = typeof out === 'function' ? out() : out; await wait(120);
+                    }
+                }
+                while (term.children.length > 9) term.removeChild(term.firstChild);
+                prompt(); busy = false;
+                if (key === 'hire') { var n = document.getElementById('contact-name'); if (n && window.innerWidth >= 992) n.focus({ preventScroll: true }); }
+            }
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); run('intro', true); } }, { threshold: 0.4 });
+                io.observe(term);
+            } else { run('intro', true); }
+            cmds.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) run(b.dataset.cmd, false); });
+        })();
 
         //---------End Email js intigration------
     </script>
