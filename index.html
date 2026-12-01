@@ -397,11 +397,16 @@
         #portfolio .px-btn.s:hover { border-color: #7aa2ff; }
         #portfolio .px-btn.off { opacity: .55; cursor: default; }
         #portfolio .px-strip { display: none; }
+        #portfolio .px-side { display: grid; gap: 14px; min-width: 0; }
+        #portfolio .px-more { margin: 0; padding: 14px 16px; border: 1px dashed #2f4266; border-radius: 12px; font-size: 14px; line-height: 1.6; color: #a9b6ca; }
+        #portfolio .px-more a { color: #7aa2ff; white-space: nowrap; }
+        #portfolio .px-more a:hover { color: #fff; }
         @keyframes pxFade { from { opacity: 0; } to { opacity: 1; } }
         @keyframes pxUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
         @media (max-width: 991px) {
             #portfolio .px-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
             #portfolio .px-list { display: none; }
+            #portfolio .px-side { order: 3; }
             #portfolio .px-stage { position: static; }
             #portfolio .px-strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
             #portfolio .px-strip::-webkit-scrollbar { display: none; }
@@ -791,7 +796,7 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="section-title text-center">
-                            <span class="subtitle">Projects I've built and shipped</span>
+                            <span class="subtitle">Selected work</span>
                             <h2 class="title">My Portfolio</h2>
                         </div>
                     </div>
@@ -803,7 +808,10 @@
                             <div class="px-filters" id="pxFilters" role="group" aria-label="Filter projects"></div>
                             <div class="px-grid">
                                 <div class="px-strip" id="pxStrip" aria-label="Projects"></div>
-                                <div class="px-list" id="pxList" aria-label="Projects"></div>
+                                <div class="px-side">
+                                    <div class="px-list" id="pxList" aria-label="Projects"></div>
+                                    <p class="px-more">A few highlights. Many more client and internal projects aren't shown here. <a href="#contacts">Ask me about them &rarr;</a></p>
+                                </div>
                                 <div class="px-stage" id="pxStage" aria-live="polite"></div>
                             </div>
                         </div>
@@ -1923,7 +1931,7 @@
         var root = document.getElementById('pxRoot');
         if (!root) return;
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var CAT = { all: ['All work', '#7aa2ff'], health: ['Healthcare & Pharma', '#4cc38a'], commerce: ['E-commerce', '#f0b44c'], corp: ['Business websites', '#38bdf8'], apps: ['Apps & platforms', '#f472b6'] };
+        var CAT = { all: ['Featured', '#7aa2ff'], health: ['Healthcare & Pharma', '#4cc38a'], commerce: ['E-commerce', '#f0b44c'], corp: ['Business websites', '#38bdf8'], apps: ['Apps & platforms', '#f472b6'] };
         var IMG = {"medbox": "medbox-mockup.webp", "medipos": "portfolio-01.jpg", "onepharmacy": "one-pharmacy.png", "pulsetech": "portfolio-07.jpg", "meenaclick": "meenaclick-thumb.jpg", "zion": "zion-shop-mockup.webp", "expense": "daily-expense-manger.webp", "medicart": "portfolio-02.jpg", "techno": "portfolio-05.jpg", "mmc": "mmc-mockup.webp", "biocure": "bio-cure.webp", "mideast": "mideast.webp", "arf": "portfolio-08.jpg", "summit": "portfolio-10.svg", "covid": "portfolio-09.jpg"};
         var P = [
           { id: "medbox", n: "MedBox", type: "Website & Admin Panel", cat: "health", at: "PulseTech Ltd.", role: "Lead full stack engineer", url: "https://medboxbd.com/", tech: ["Angular","NG-ZORRO","TypeScript","Laravel","MySQL","Docker","Tailwind CSS"],
