@@ -200,6 +200,154 @@
         @keyframes heroWheel{0%{transform:translateY(0);opacity:1}80%{transform:translateY(13px);opacity:0}100%{opacity:0}}
         @media (max-width:575px){.hero-lead{font-size:16px;padding:0 8px}.hero-btns{gap:12px}.hero-btn{min-width:0;flex:1 1 140px;padding:14px 18px}.hero-scroll{margin-top:32px}}
         @media (prefers-reduced-motion:reduce){.hero-scroll i::after{animation:none}.hero-btn,.hero-btn svg{transition:none}}
+        /* ===== About: architecture map + chat ("Map talks") ===== */
+        #about .ab-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+        #about .ab-map, #about .ab-chat { height: 600px; }
+        #about .ab-map { position: relative; background: #0a0f18; border: 1px solid #24324a; border-radius: 16px; overflow: hidden; }
+        #about .ab-map::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(122,162,255,.12) 1px, transparent 1px); background-size: 22px 22px; }
+        #about .ab-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+        #about .ab-wire { fill: none; stroke: #23324d; stroke-width: 2; }
+        #about .ab-wire.hot { stroke: url(#abGrad); stroke-width: 2.5; }
+        #about .ab-packet { fill: #38bdf8; filter: drop-shadow(0 0 6px #38bdf8); }
+        #about .ab-node { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 6px; width: auto; min-width: 116px; padding: 12px 14px; margin: 0; background: #141d2d; border: 1px solid #2f4266; border-radius: 14px; cursor: pointer; color: #e8edf5; font-size: 13px; font-weight: 500; line-height: 1.2; transition: border-color .25s, box-shadow .25s, transform .25s, background .25s; }
+        #about .ab-node:hover { transform: translate(-50%, -50%) scale(1.04); border-color: #7aa2ff; background: #17223a; }
+        #about .ab-node:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 3px; }
+        #about .ab-node[aria-pressed="true"] { border-color: #7aa2ff; box-shadow: 0 0 0 4px rgba(122,162,255,.15), 0 12px 30px rgba(0,0,0,.4); }
+        #about .ab-node .ab-ics { display: flex; gap: 4px; }
+        #about .ab-node .ab-ics img { width: 22px; height: 22px; object-fit: contain; }
+        #about .ab-node small { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #8a97ad; }
+        #about .ab-node.me { padding: 6px; border-radius: 50%; min-width: 0; width: 88px; height: 88px; border: 0; background: conic-gradient(from var(--ab-ang, 0deg), #5b8cff, #38bdf8, #818cf8, #5b8cff); animation: abSpin 6s linear infinite; }
+        #about .ab-node.me img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #0a0f18; }
+        @property --ab-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+        @keyframes abSpin { to { --ab-ang: 360deg; } }
+        #about .ab-badge { position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff; box-shadow: 0 0 0 3px #0a0f18; transition: background .3s; }
+        #about .ab-node.me .ab-badge { top: 0; right: 0; }
+        #about .ab-badge svg { width: 12px; height: 12px; }
+        #about .ab-node.asked .ab-badge { background: #1f7a52; }
+        #about .ab-node:not(.asked):not(.me)::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid #7aa2ff; opacity: 0; animation: abHalo 2.6s ease-out infinite; animation-delay: var(--d, 0s); pointer-events: none; }
+        @keyframes abHalo { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18); } }
+        #about .ab-top { position: absolute; left: 14px; right: 14px; top: 12px; z-index: 3; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #c9d3e3; }
+        #about .ab-dots { display: flex; gap: 4px; }
+        #about .ab-dots i { width: 8px; height: 8px; border-radius: 50%; background: #1d2a40; border: 1px solid #2f4266; transition: background .3s, box-shadow .3s; }
+        #about .ab-dots i.on { background: #38bdf8; border-color: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+        #about .ab-top b { color: #38bdf8; font-weight: 600; }
+        #about .ab-tip { position: absolute; z-index: 6; pointer-events: none; transform: translate(-50%, calc(-100% - 14px)); background: #e8edf5; color: #0f1623; font-size: 12.5px; font-weight: 500; padding: 6px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+        #about .ab-tip::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: #e8edf5; transform: translateX(-50%) rotate(45deg); }
+        #about .ab-tip.show { opacity: 1; }
+        #about .ab-coach { position: absolute; z-index: 7; pointer-events: none; display: flex; align-items: center; gap: 8px; transition: left .6s ease, top .6s ease, opacity .3s; }
+        #about .ab-coach svg { width: 30px; height: 30px; animation: abTap 1.4s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+        #about .ab-coach span { background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff; font-size: 12.5px; font-weight: 500; padding: 6px 11px; border-radius: 999px; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+        #about .ab-coach.gone { opacity: 0; }
+        @keyframes abTap { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-5px, -6px) scale(.92); } }
+
+        #about .ab-chat { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; min-width: 0; border: 1px solid #24324a; border-radius: 18px; overflow: hidden; background: radial-gradient(120% 60% at 100% 0%, rgba(61,111,232,.12), transparent 60%), #0a0f18; }
+        #about .ab-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #0d1420; border-bottom: 1px solid #24324a; min-width: 0; }
+        #about .ab-av { position: relative; flex: none; }
+        #about .ab-av img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #3d6fe8; }
+        #about .ab-av::after { content: ""; position: absolute; right: 1px; bottom: 1px; width: 11px; height: 11px; border-radius: 50%; background: #4cc38a; box-shadow: 0 0 0 2px #0d1420; }
+        #about .ab-who { min-width: 0; }
+        #about .ab-who b { display: block; color: #e8edf5; font-size: 15px; }
+        #about .ab-who small { display: block; font-size: 12px; color: #8a97ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #about .ab-acts { margin-left: auto; display: flex; gap: 6px; flex: none; }
+        #about .ab-ibtn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: #141d2d; border: 1px solid #24324a; color: #d3dceb; }
+        #about .ab-ibtn:hover { border-color: #7aa2ff; color: #fff; }
+        #about .ab-ibtn svg { width: 17px; height: 17px; }
+        #about .ab-tabs { display: flex; gap: 4px; padding: 8px 12px; background: #0d1420; border-bottom: 1px solid #24324a; }
+        #about .ab-tabs button { flex: 1; width: auto; margin: 0; font-size: 13px; font-weight: 500; color: #8a97ad; background: none; border: 0; padding: 8px 10px; border-radius: 8px; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; gap: 7px; line-height: 1.2; }
+        #about .ab-tabs button svg { width: 15px; height: 15px; }
+        #about .ab-tabs button[aria-selected="true"] { background: #141d2d; color: #fff; box-shadow: inset 0 0 0 1px #2f4266; }
+        #about .ab-pane { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2f4266 transparent; }
+        #about .ab-pane[hidden], #about .ab-compose[hidden] { display: none; }
+        #about .ab-log { padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+        #about .ab-msg { max-width: 82%; padding: 11px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.65; overflow-wrap: anywhere; }
+        #about .ab-msg b { color: #e8edf5; font-weight: 600; }
+        #about .ab-msg a { color: #7aa2ff; }
+        #about .ab-msg a:hover { color: #fff; }
+        #about .ab-row { display: flex; gap: 8px; align-items: flex-end; max-width: 90%; animation: abUp .35s ease both; }
+        #about .ab-row > img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: none; }
+        #about .ab-row .ab-msg { max-width: none; background: #141d2d; border: 1px solid #24324a; border-bottom-left-radius: 4px; color: #d3dceb; }
+        #about .ab-msg.you { align-self: flex-end; background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff; border-bottom-right-radius: 4px; animation: abUp .35s ease both; }
+        #about .ab-kick { display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #7aa2ff; margin-bottom: 6px; }
+        #about .ab-kick img { width: 14px; height: 14px; }
+        #about .ab-meta { display: block; font-size: 10.5px; color: #8a97ad; margin-top: 4px; }
+        #about .ab-msg.you .ab-meta { color: rgba(255,255,255,.7); text-align: right; }
+        #about .ab-msg ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+        #about .ab-msg li { display: flex; gap: 8px; font-size: 13.5px; margin: 0; }
+        #about .ab-msg li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #38bdf8; margin-top: 9px; }
+        #about .ab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        #about .ab-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 8px; background: #0a0f18; border: 1px solid #24324a; font-size: 12.5px; color: #e8edf5; }
+        #about .ab-chip img { width: 16px; height: 16px; object-fit: contain; }
+        #about .ab-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+        #about .ab-stats div { background: #0a0f18; border: 1px solid #24324a; border-radius: 10px; padding: 8px 10px; }
+        #about .ab-stats b { display: block; font-size: 20px; font-weight: 700; color: #e8edf5; }
+        #about .ab-stats span { font-size: 11.5px; color: #8a97ad; }
+        #about .ab-shot { width: 100%; border-radius: 10px; display: block; margin-top: 10px; }
+        #about .ab-links { display: grid; gap: 6px; margin-top: 10px; }
+        #about .ab-links a { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 10px; background: #0a0f18; border: 1px solid #24324a; color: #e8edf5; font-size: 13.5px; text-decoration: none; }
+        #about .ab-links a:hover { border-color: #7aa2ff; color: #fff; }
+        #about .ab-links svg { width: 16px; height: 16px; color: #7aa2ff; flex: none; }
+        #about .ab-links small { margin-left: auto; color: #8a97ad; font-size: 11.5px; }
+        #about .ab-typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 13px 16px; border-radius: 16px; background: #141d2d; border: 1px solid #24324a; margin-left: 34px; }
+        #about .ab-typing i { width: 7px; height: 7px; border-radius: 50%; background: #8a97ad; animation: abBounce 1.2s infinite; }
+        #about .ab-typing i:nth-child(2) { animation-delay: .15s; }
+        #about .ab-typing i:nth-child(3) { animation-delay: .3s; }
+        @keyframes abBounce { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+        @keyframes abUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        #about .ab-pin { border: 1px solid #2f4266; border-radius: 14px; background: linear-gradient(145deg, #131c2b, #182234); padding: 14px 15px; display: grid; gap: 8px; font-size: 14px; color: #d3dceb; line-height: 1.65; }
+        #about .ab-pin .ab-ph { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #38bdf8; }
+        #about .ab-pin .ab-ph svg { width: 13px; height: 13px; }
+        #about .ab-pin b { color: #e8edf5; font-weight: 600; }
+        #about .ab-link-btn { width: auto; justify-self: start; margin: 0; background: none; border: 0; padding: 0; color: #7aa2ff; font-size: 13px; font-weight: 500; cursor: pointer; }
+        #about .ab-link-btn:hover { color: #fff; }
+        #about .ab-follow { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 34px; animation: abUp .35s ease both; }
+        #about .ab-follow button { width: auto; margin: 0; font-size: 12.5px; font-weight: 500; color: #38bdf8; background: transparent; border: 1px dashed rgba(56,189,248,.45); border-radius: 999px; padding: 5px 11px; cursor: pointer; line-height: 1.4; }
+        #about .ab-follow button:hover { border-style: solid; color: #fff; }
+        #about .ab-compose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; padding: 10px 12px 12px; border-top: 1px solid #24324a; background: #0d1420; }
+        #about .ab-qs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #2f4266 transparent; padding-bottom: 2px; }
+        #about .ab-qs button { flex: none; width: auto; margin: 0; font-size: 13px; font-weight: 500; color: #d3dceb; background: #141d2d; border: 1px solid #2f4266; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; line-height: 1.2; transition: border-color .2s, color .2s; }
+        #about .ab-qs button:hover, #about .ab-qs button.lit { border-color: #38bdf8; color: #fff; }
+        #about .ab-form { display: flex; gap: 8px; margin: 0; }
+        #about .ab-form input { flex: 1; min-width: 0; width: auto; height: 42px; margin: 0; padding: 0 14px; border-radius: 12px; border: 1px solid #2f4266; background: #0a0f18; color: #e8edf5; font-size: 14px; box-shadow: none; }
+        #about .ab-form input::placeholder { color: #8a97ad; }
+        #about .ab-form input:focus { outline: none; border-color: #7aa2ff; }
+        #about .ab-form button { width: 42px; height: 42px; flex: none; margin: 0; padding: 0; border: 0; border-radius: 12px; background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff; display: grid; place-items: center; cursor: pointer; }
+        #about .ab-form button svg { width: 18px; height: 18px; }
+        #about .ab-prof { padding: 20px 18px; display: grid; gap: 16px; align-content: start; }
+        #about .ab-prof-top { display: flex; gap: 14px; align-items: center; }
+        #about .ab-prof-top img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #3d6fe8; }
+        #about .ab-prof-top b { display: block; color: #e8edf5; font-size: 18px; font-weight: 700; }
+        #about .ab-prof-top span { font-size: 13px; color: #7aa2ff; }
+        #about .ab-prof p { margin: 0; font-size: 14.5px; line-height: 1.75; color: #a9b6ca; }
+        #about .ab-prof p b { color: #e8edf5; font-weight: 500; }
+        #about .ab-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+        #about .ab-facts div { background: #141d2d; border: 1px solid #24324a; border-radius: 10px; padding: 9px 11px; min-width: 0; }
+        #about .ab-facts .wide { grid-column: 1 / -1; }
+        #about .ab-facts dt { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #8a97ad; font-weight: 500; }
+        #about .ab-facts dd { margin: 2px 0 0; font-size: 13.5px; color: #e8edf5; overflow-wrap: anywhere; }
+        #about .ab-facts dd a { color: #7aa2ff; }
+        #about .ab-cta { display: flex; flex-wrap: wrap; gap: 8px; }
+        #about .ab-cta a { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+        #about .ab-cta a svg { width: 16px; height: 16px; }
+        #about .ab-cta .p { color: #fff; background: linear-gradient(135deg, #3d6fe8, #2a56c9); }
+        #about .ab-cta .s { color: #e8edf5; border: 1px solid #2f4266; background: #141d2d; }
+        @media (max-width: 991px) {
+            #about .ab-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            #about .ab-map { height: 420px; }
+            #about .ab-chat { height: 620px; }
+        }
+        @media (max-width: 575px) {
+            #about .ab-node { min-width: 96px; padding: 9px 10px; font-size: 12px; }
+            #about .ab-node .ab-ics img { width: 18px; height: 18px; }
+            #about .ab-node.me { width: 74px; height: 74px; }
+            #about .ab-coach span { font-size: 11.5px; }
+            #about .ab-msg { font-size: 14px; }
+            #about .ab-row { max-width: 100%; }
+            #about .ab-links small { display: none; }
+            #about .ab-log { padding: 14px 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #about .ab-node, #about .ab-node::before, #about .ab-coach svg, #about .ab-row, #about .ab-msg.you, #about .ab-follow { animation: none !important; transition: none !important; }
+        }
     </style>
 </head>
 
@@ -392,24 +540,59 @@
                         </div>
                     </div>
                 </div>
-                <div class="row row--25 mt--50 mt_md--40 mt_sm--40">
-                    <div class="col-lg-7" data-aos="fade-up" data-aos-once="true">
-                        <div class="about-card h-100">
-                            <p>I'm a <b>Senior Software Engineer</b> with <b>7+ years</b> of experience building full stack web apps, including admin panels, ERP, CMS, POS and e-commerce systems, with <b>Angular, Next.js, Node.js/Express and Laravel</b>, backed by relational databases, Docker and production deployments.</p>
-                            <p>At PulseTech Ltd. I drive the company's B2B pharma platforms, <b>MedBox</b> (medicine supply chain) and <b>MediPOS</b> (pharmacy POS), end to end, from feature design and APIs to releases and live deploys.</p>
-                            <p>I work AI-first with <b>Claude Code, OpenAI Codex and AI agents</b>, and I lead and mentor junior developers through planning, code reviews and shared coding standards.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-5 mt_md--30 mt_sm--30" data-aos="fade-up" data-aos-delay="150" data-aos-once="true">
-                        <div class="about-card h-100">
-                            <ul class="about-facts">
-                                <li><span>Current role</span>Senior Software Engineer (Full Stack), PulseTech Ltd.</li>
-                                <li><span>Experience</span>7+ years</li>
-                                <li><span>Core stack</span>Angular, Next.js, React, Node.js, Express.js, Laravel, MySQL</li>
-                                <li><span>Location</span>Dhaka, Bangladesh</li>
-                                <li><span>Languages</span>English (professional working), Bengali (native)</li>
-                                <li><span>Email</span><a href="mailto:sajjadhossin.cse@gmail.com">sajjadhossin.cse@gmail.com</a></li>
-                            </ul>
+                <div class="row mt--50 mt_md--40 mt_sm--40">
+                    <div class="col-12" data-aos="fade-up" data-aos-once="true">
+                        <p class="text-center mb--30" style="color:#a9b6ca">Tap any part of my system, or ask me anything.</p>
+                        <div class="ab-wrap" id="abWrap">
+                            <div class="ab-map" id="abMap">
+                                <svg class="ab-wires" aria-hidden="true"><defs><linearGradient id="abGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>
+                                <div class="ab-top"><span class="ab-dots" id="abDots"></span><span><b id="abExN">0</b>/7 explored</span></div>
+                                <div class="ab-tip" id="abTip"></div>
+                                <div class="ab-coach" id="abCoach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z" fill="#fff" stroke="#0f1623" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Tap a box to ask me</span></div>
+                            </div>
+                            <div class="ab-chat" id="abChat">
+                                <div class="ab-head">
+                                    <span class="ab-av"><img src="assets/images/slider/sajjad-hossin-profile-v3-640.webp" alt=""></span>
+                                    <div class="ab-who"><b>Sajjad Hossin</b><small>Senior Software Engineer · Online</small></div>
+                                    <div class="ab-acts">
+                                        <a class="ab-ibtn" href="assets/cv/Sajjad_Hossin_Senior_Software_Engineer_CV.pdf" target="_blank" title="Download CV" aria-label="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+                                        <a class="ab-ibtn" href="mailto:sajjadhossin.cse@gmail.com" title="Email me" aria-label="Email me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+                                    </div>
+                                </div>
+                                <div class="ab-tabs" role="tablist">
+                                    <button type="button" role="tab" id="abTabChat" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</button>
+                                    <button type="button" role="tab" id="abTabProf" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Full profile</button>
+                                </div>
+                                <div class="ab-pane ab-log" id="abLog" role="tabpanel" aria-live="polite">
+                                    <div class="ab-pin">
+                                        <span class="ab-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>Pinned · About me</span>
+                                        <div>I'm a <b>Senior Software Engineer</b> with 7+ years building full stack web apps. At PulseTech I drive <b>MedBox</b> and <b>MediPOS</b> end to end, I work AI-first, and I mentor junior developers.</div>
+                                        <button type="button" class="ab-link-btn" data-tab="prof">Read my full profile →</button>
+                                    </div>
+                                </div>
+                                <div class="ab-pane ab-prof" id="abProf" role="tabpanel" hidden>
+                                    <div class="ab-prof-top"><img src="assets/images/slider/sajjad-hossin-profile-v3-640.webp" alt="Sajjad Hossin"><div><b>Sajjad Hossin</b><span>Senior Software Engineer (Full Stack)</span></div></div>
+                                    <p>I'm a Senior Software Engineer with <b>7+ years</b> of experience building full stack web apps, including admin panels, ERP, CMS, POS and e-commerce systems, with <b>Angular, Next.js, Node.js/Express and Laravel</b>, backed by relational databases, Docker and production deployments.</p>
+                                    <p>At PulseTech Ltd. I drive the company's B2B pharma platforms, <b>MedBox</b> (medicine supply chain) and <b>MediPOS</b> (pharmacy POS), end to end, from feature design and APIs to releases and live deploys.</p>
+                                    <p>I work AI-first with <b>Claude Code, OpenAI Codex and AI agents</b>, and I lead and mentor junior developers through planning, code reviews and shared coding standards.</p>
+                                    <dl class="ab-facts">
+                                        <div class="wide"><dt>Current role</dt><dd>Senior Software Engineer (Full Stack), PulseTech Ltd.</dd></div>
+                                        <div><dt>Experience</dt><dd>7+ years</dd></div>
+                                        <div><dt>Location</dt><dd>Dhaka, Bangladesh</dd></div>
+                                        <div class="wide"><dt>Core stack</dt><dd>Angular, Next.js, React, Node.js, Express.js, Laravel, MySQL</dd></div>
+                                        <div class="wide"><dt>Languages</dt><dd>English (professional working), Bengali (native)</dd></div>
+                                        <div class="wide"><dt>Email</dt><dd><a href="mailto:sajjadhossin.cse@gmail.com">sajjadhossin.cse@gmail.com</a></dd></div>
+                                    </dl>
+                                    <div class="ab-cta">
+                                        <a class="p" href="assets/cv/Sajjad_Hossin_Senior_Software_Engineer_CV.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CV</a>
+                                        <a class="s" href="#about" id="abBack">Back to chat</a>
+                                    </div>
+                                </div>
+                                <div class="ab-compose" id="abCompose">
+                                    <div class="ab-qs" id="abQs" role="group" aria-label="Suggested questions"></div>
+                                    <form class="ab-form" id="abForm" autocomplete="off"><input id="abIn" type="text" placeholder="Ask about my stack, projects, contact..." aria-label="Ask me a question" maxlength="200"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></form>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2388,6 +2571,282 @@
             size();
             if (reduce) frame(); else start();
         })();
+    </script>
+    <!-- About: architecture map + chat ("Map talks") -->
+    <script>
+    (function () {
+        var root = document.getElementById('abWrap');
+        if (!root) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var IMG = 'assets/images/skill/', ME = 'assets/images/slider/sajjad-hossin-profile-v3-640.webp';
+        var CV = 'assets/cv/Sajjad_Hossin_Senior_Software_Engineer_CV.pdf';
+        var EMAIL = 'sajjadhossin.cse@gmail.com', PHONE = '+8801956034049';
+        var LI = 'https://www.linkedin.com/in/sajjad-hossin/', GH = 'https://github.com/Sajjadhossin';
+        function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+        function chip(f, n) { return '<span class="ab-chip">' + (f ? '<img src="' + IMG + f + '" alt="">' : '') + n + '</span>'; }
+        function chips(a) { return '<div class="ab-chips">' + a.map(function (c) { return chip(c[0], c[1]); }).join('') + '</div>'; }
+        function bullets(a) { return '<ul>' + a.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>'; }
+        var I = {
+            mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+            phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+            li: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>',
+            gh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>',
+            file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+            send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+            ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+            chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+            ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+        };
+        function link(icon, label, href, note) {
+            var ext = /^https?:/.test(href);
+            return '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + I[icon] + label + (note ? '<small>' + note + '</small>' : '') + '</a>';
+        }
+        var CONTACT = '<div class="ab-links">' + link('mail', EMAIL, 'mailto:' + EMAIL, 'Email') + link('phone', PHONE, 'tel:' + PHONE, 'Phone') +
+            link('li', 'linkedin.com/in/sajjad-hossin', LI, 'LinkedIn') + link('gh', 'github.com/Sajjadhossin', GH, 'GitHub') + '</div>';
+        var CVLINK = '<div class="ab-links">' + link('file', 'Download my CV (PDF)', CV, 'PDF') + '</div>';
+
+        /* ---------- Knowledge base: everything on this site, matched by keywords ---------- */
+        function P(id, name, keys, type, tech, text, url) {
+            return { id: id, q: 'Tell me about ' + name, kick: 'Project · ' + type, keys: keys, follow: ['projects', 'contact'],
+                a: '<b>' + name + '</b>: ' + text + '<div class="ab-chips">' + tech.split(', ').map(function (t) { return chip(null, t); }).join('') + '</div>' +
+                   '<div class="ab-links">' + (url ? link('ext', 'Visit ' + name, url, url.replace(/^https?:\/\//, '').replace(/\/$/, '')) : '') + link('ext', 'See it in my portfolio', '#portfolio') + '</div>' };
+        }
+        var KB = [
+            { id: 'me', node: 'me', q: 'Who are you?', kick: 'About me', keys: ['who are you', 'who r u', 'your name', 'introduce', 'yourself', 'about you', 'sajjad'], follow: ['now', 'stack'],
+              a: 'I\'m <b>Sajjad Hossin</b>, a Senior Software Engineer (Full Stack) at PulseTech Ltd. in Dhaka. I build web apps end to end, from database to deploy.<div class="ab-stats"><div><b>7+</b><span>years</span></div><div><b>15</b><span>projects</span></div><div><b>2</b><span>B2B platforms</span></div></div>' },
+            { id: 'bio', node: 'me', q: 'Tell me your full story', kick: 'Full story', keys: ['story', 'bio', 'background', 'summary', 'profile', 'overview'], follow: ['exp', 'edu'],
+              a: 'I\'m a Senior Software Engineer with <b>7+ years</b> building full stack web apps: admin panels, ERP, CMS, POS and e-commerce, with Angular, Next.js, Node.js/Express and Laravel.<br><br>At PulseTech Ltd. I drive <b>MedBox</b> and <b>MediPOS</b> end to end, from feature design and APIs to releases and live deploys.<br><br>I work AI-first and I mentor junior developers. <button type="button" class="ab-link-btn" data-tab="prof">See my full profile →</button>' },
+            { id: 'now', node: 'fe', lights: ['fe', 'api', 'db', 'ops'], q: 'What are you building now?', kick: 'Now building', keys: ['building now', 'working on', 'current project', 'currently', 'right now', 'these days', 'pulsetech', 'company', 'pharma'], follow: ['medbox', 'medipos'],
+              a: 'At <b>PulseTech Ltd.</b> I drive our B2B pharma platforms end to end: <b>MedBox</b>, a medicine supply chain platform, and <b>MediPOS</b>, a pharmacy POS connected to it.<img class="ab-shot" src="assets/images/portfolio/medbox-mockup.webp" alt="MedBox" loading="lazy">' },
+            { id: 'fe', node: 'fe', q: 'What do you build on the frontend?', kick: 'Frontend', icon: 'angular.svg', keys: ['frontend', 'front end', 'front-end', 'angular', 'next.js', 'nextjs', 'next js', 'react', 'typescript', 'tailwind', 'scss', 'ng-zorro', 'ui', 'responsive', 'three.js'], follow: ['api', 'ai'],
+              a: 'Angular and Next.js apps with reusable components and clean state. I turn Figma designs into pixel-perfect, responsive UIs.' + bullets(['MedBox admin in Angular + NG-ZORRO', 'MediPOS pharmacy POS', 'PulseTech website v3 in Next.js + three.js']) + chips([['angular.svg', 'Angular'], ['nextjs.svg', 'Next.js'], ['react.svg', 'React'], ['typescript.svg', 'TypeScript'], ['figma.svg', 'Figma']]) },
+            { id: 'api', node: 'api', q: 'And the backend?', kick: 'Backend', icon: 'nodejs.svg', keys: ['backend', 'back end', 'back-end', 'api', 'node', 'express', 'laravel', 'php', 'server', 'rest', 'inertia', 'vue'], follow: ['db', 'ops'],
+              a: 'REST APIs in <b>Node.js/Express</b> and <b>Laravel</b>, with auth, validation and queue workers.' + bullets(['Laravel API behind the MedBox admin', 'MediCart (Blade) and Techno Drugs (Inertia.js + Vue), built end to end']) + chips([['nodejs.svg', 'Node.js'], ['express.js.png', 'Express'], ['laravel.svg', 'Laravel']]) },
+            { id: 'db', node: 'db', q: 'How do you handle data?', kick: 'Data', icon: 'mysql.svg', keys: ['database', 'data', 'sql', 'mysql', 'postgres', 'mongo', 'schema', 'query', 'migration', 'report'], follow: ['ops', 'api'],
+              a: 'Relational first: schema design, migrations and query tuning, plus MongoDB where it fits.' + bullets(['Architected a shared reporting module for MedBox', 'Migrations shipped with every release']) + chips([['mysql.svg', 'MySQL'], ['postgresql.svg', 'PostgreSQL']]) },
+            { id: 'ops', node: 'ops', q: 'How do you ship?', kick: 'DevOps', icon: 'docker.svg', keys: ['deploy', 'devops', 'docker', 'ship', 'release', 'ci', 'cd', 'git', 'github', 'production', 'hosting'], follow: ['ai', 'team'],
+              a: 'I own the git workflow and releases: code review, CI, develop → main merges, versioned releases and live deploys, with <b>Docker</b> locally and in production.' + chips([['docker.svg', 'Docker'], ['github.svg', 'GitHub']]) },
+            { id: 'ai', node: 'ai', q: 'How do you use AI?', kick: 'AI-first', icon: 'claude.svg', keys: ['ai', 'claude', 'codex', 'agent', 'gpt', 'chatgpt', 'llm', 'openai', 'copilot', 'artificial'], follow: ['team', 'train'],
+              a: 'I work <b>AI-first</b>. Claude Code, OpenAI Codex and AI agents help me implement, refactor, review and debug, and I brought these workflows to my team.' + chips([['claude.svg', 'Claude Code'], ['codex.svg', 'Codex'], ['ai-agents.svg', 'AI Agents']]) },
+            { id: 'team', node: 'team', q: 'Do you lead a team?', kick: 'Leadership', keys: ['team', 'lead', 'mentor', 'junior', 'manage', 'leadership', 'scrum', 'agile', 'clickup', 'code review'], follow: ['hire', 'bio'],
+              a: 'Yes. I mentor junior developers through <b>task planning, code reviews and shared coding standards</b>, in Agile/Scrum with ClickUp.' },
+            { id: 'stack', node: 'me', lights: ['fe', 'api', 'db', 'ops', 'ai'], q: 'What\'s your tech stack?', kick: 'Tech stack', keys: ['stack', 'skill', 'tech', 'technolog', 'tools', 'framework', 'programming', 'expert', 'good at'], follow: ['fe', 'api'],
+              a: 'Mostly <b>Angular, Next.js, React, Node.js/Express and Laravel</b>, on MySQL/PostgreSQL with Docker, and AI-first with Claude Code and Codex.' + chips([['angular.svg', 'Angular'], ['nextjs.svg', 'Next.js'], ['react.svg', 'React'], ['nodejs.svg', 'Node.js'], ['laravel.svg', 'Laravel'], ['mysql.svg', 'MySQL'], ['docker.svg', 'Docker'], ['claude.svg', 'Claude Code']]) },
+            { id: 'exp', node: 'me', q: 'What\'s your work experience?', kick: 'Experience', keys: ['experience', 'years', 'career', 'job history', 'worked', 'previous', 'gemcon', 'intern', 'sr institute', 'role', 'position', 'designation'], follow: ['now', 'edu'],
+              a: '<b>7+ years</b> in total:' + bullets(['<b>Senior Software Engineer (Full Stack)</b>, PulseTech Ltd. · 08/2021 to now', '<b>Junior Web Developer</b>, Gemcon Group (MeenaClick) · 08/2020 to 07/2021', '<b>Asst. Project Manager Intern</b>, SR Institute of Design · 08/2019 to 12/2019']) + '<div class="ab-links">' + link('ext', 'See my full resume', '#resume') + '</div>' },
+            { id: 'edu', q: 'Where did you study?', kick: 'Education', keys: ['education', 'study', 'studied', 'degree', 'university', 'varsity', 'cse', 'bsc', 'b.sc', 'graduat', 'college', 'hsc', 'ssc', 'school', 'gpa', 'cgpa', 'northern'], follow: ['train', 'awards'],
+              a: bullets(['<b>B.Sc. in CSE</b>, Northern University Bangladesh (2016 to 2019), CGPA 3.00/4.00', '<b>HSC</b>, Bir Shrestha Noor Mohammad Public College (2013 to 2015), GPA 5.00', '<b>SSC</b>, Pirojpur Government High School (2006 to 2013), GPA 5.00']) + 'At university I was President of the NUB Computer Club and organizer of NUB CSE DAY 2019.' },
+            { id: 'train', q: 'Any trainings or certificates?', kick: 'Training', keys: ['certif', 'course', 'training', 'workshop', 'coursera', 'google', 'ux', 'learn', 'bootcamp'], follow: ['awards', 'ai'],
+              a: bullets(['<b>AI Workshop</b> with Alex Millar, AImHuge 2025: AI agents and Claude Code', '<b>Google UI/UX Design Professional Certificate</b>, Coursera', '<b>Node.js Fundamentals</b>, One Year Academy', 'Web Design (SR Institute of Design), Web Development (Creative IT), Graphics Design (BITM)']) },
+            { id: 'awards', q: 'Any achievements?', kick: 'Achievements', keys: ['award', 'achievement', 'microsoft', 'young bangla', 'prize', 'competition', 'accomplish', 'club'], follow: ['edu', 'projects'],
+              a: bullets(['Top 10 of ~200 teams in the <b>Microsoft Young Bangla</b> internship program with our project "VOICE COMMENT"', 'Golden A+ Crest Award for GPA 5 in both SSC and HSC', 'Former President of NUB Computer Club']) },
+            { id: 'projects', q: 'Show me your projects', kick: 'Projects', keys: ['project', 'portfolio', 'work sample', 'samples', 'built', 'websites', 'apps', 'clients', 'case stud'], follow: ['medbox', 'medipos', 'onepharmacy', 'meenaclick'],
+              a: 'Here are some of the things I\'ve built and shipped:' + bullets(['<b>MedBox</b>: B2B medicine supply chain platform', '<b>MediPOS</b>: pharmacy POS software', '<b>One Pharmacy</b>: pharmacy franchise platform', '<b>PulseTech website v3</b>: Next.js + three.js', '<b>MeenaClick V3</b>: e-commerce for Meena Bazar', '<b>Zion Shop</b>, <b>MediCart</b>, <b>Techno Drugs</b>, <b>Daily Expense Manager</b> and more']) + 'Ask me about any of them by name.<div class="ab-links">' + link('ext', 'Open my full portfolio', '#portfolio') + '</div>' },
+            P('medbox', 'MedBox', ['medbox', 'med box', 'supply chain', 'b2b'], 'Website & Admin Panel', 'Angular, NG-ZORRO, TypeScript, Laravel, MySQL, Docker', 'a B2B medicine supply chain platform connecting pharmacies and suppliers, with ordering, admin operations and business reporting. I lead its full stack development, from the Angular admin and reporting module to the Laravel API and live deploys.', 'https://medboxbd.com/'),
+            P('medipos', 'MediPOS', ['medipos', 'medi pos', 'pos', 'point of sale', 'pharmacy software', 'inventory'], 'Web Application', 'Angular, TypeScript, Tailwind CSS, REST APIs', 'pharmacy management and POS software with inventory control, invoicing and B2B purchasing from MedBox.', 'https://medipos.app/'),
+            P('onepharmacy', 'One Pharmacy', ['one pharmacy', 'onepharmacy', 'franchise'], 'Website & Dashboard', 'Next.js 15, React 18, TypeScript, Tailwind CSS, Express.js', 'a franchise platform that unifies retail pharmacies under one brand, with a public website and a custom admin panel for branches, content and listings.', 'https://onepharmacy.net/'),
+            P('pulsetech', 'PulseTech website v3', ['pulsetech website', 'pulsetech site', 'website v3', 'three.js', '3d'], 'Website & Admin Panel', 'Next.js, React, three.js, Tailwind CSS', 'version 3 of the PulseTech Ltd. website, with 3D animation, company pages and a careers module backed by an admin panel and database.', 'https://pulsetechltd.com/'),
+            P('meenaclick', 'MeenaClick V3', ['meenaclick', 'meena', 'meena bazar', 'meenabazar'], 'E-commerce', 'Angular, TypeScript, Tailwind CSS, SCSS', 'the e-commerce platform and admin dashboard for Meena Bazar, a major Bangladeshi retail chain, built with Gemcon Group.', 'https://meenabazaronline.com/'),
+            P('zion', 'Zion Shop', ['zion'], 'E-commerce', 'Next.js 15, React 18, TypeScript, Tailwind CSS', 'a full stack e-commerce store with catalog, search, cart and checkout, built end to end for speed.', 'https://zion-shop.vercel.app/'),
+            P('expense', 'Daily Expense Manager', ['expense', 'finance', 'cash book', 'cashbook', 'money'], 'Web Application', 'Next.js, PostgreSQL (Neon), Tailwind CSS', 'a personal finance app for tracking income and expenses across multiple cash books.', 'https://daily-expense-manager-six.vercel.app/'),
+            P('medicart', 'MediCart', ['medicart', 'online pharmacy'], 'E-commerce', 'Laravel, Blade, Tailwind CSS', 'an online pharmacy for medicine, healthcare and wellness, for B2C customers.', 'https://medicart.health/'),
+            P('techno', 'Techno Drugs Ltd.', ['techno drugs', 'technodrugs', 'techno'], 'Website & Dashboard', 'Laravel, Inertia.js, Vue.js, Tailwind CSS', 'a pharmaceutical company website with a custom admin panel for products, content and listings.', 'https://technodrugsltd.com/'),
+            P('mmc', 'MMC Contracting', ['mmc', 'contracting', 'saudi'], 'Business Website', 'Tailwind CSS, SCSS, HTML5, Web3Forms', 'a corporate website for a Saudi industrial contracting company, with all its services and a contact form.', 'https://mmc.is/'),
+            P('biocure', 'BIOCURE', ['biocure', 'wordpress'], 'WordPress', 'WordPress', 'a corporate website for a Bangladeshi pharmaceutical company, built on WordPress for easy content updates.', 'https://biocure-bd.com/'),
+            P('mideast', 'Mideast Delivery', ['mideast', 'delivery', 'logistics', 'uae'], 'Business Website', 'Tailwind CSS, SCSS, HTML5, Web3Forms', 'a website for a UAE last-mile logistics and rider management company.', 'https://mideastdelivery.com/'),
+            P('arf', 'Abdur Razzaq Foundation', ['abdur razzaq', 'foundation', 'charity'], 'Web Design', 'Laravel, Inertia.js, Vue.js, Tailwind CSS', 'a website showing the foundation\'s charitable activities and programs.', ''),
+            P('summit', 'Bangladesh Startup Summit', ['startup summit', 'startup', 'summit', 'investor'], 'Web Application', 'Laravel (Inertia), Vue.js, Tailwind CSS', 'a networking platform where startups and investors create profiles and schedule meetings.', ''),
+            P('covid', 'COVID-24/7', ['covid', 'corona', 'ambulance', 'hospital'], 'Web Application', 'Angular, TypeScript, Tailwind CSS', 'a web app bringing together COVID-19 information and services, like hospital info and emergency ambulances.', ''),
+            { id: 'contact', q: 'How can I contact you?', kick: 'Contact', keys: ['contact', 'email', 'e-mail', 'mail', 'phone', 'number', 'call', 'whatsapp', 'reach', 'linkedin', 'social', 'message you', 'talk to you', 'connect', 'যোগাযোগ', 'নাম্বার', 'ফোন'], follow: ['cv', 'hire'],
+              a: 'Sure! Here\'s how to reach me. I usually reply within <b>24 hours</b>.' + CONTACT + '<div class="ab-links">' + link('ext', 'Or use the contact form', '#contacts') + '</div>' },
+            { id: 'cv', q: 'Can I see your CV?', kick: 'CV', keys: ['cv', 'resume', 'résumé', 'download', 'pdf'], follow: ['exp', 'contact'],
+              a: 'Of course. Here\'s my latest CV:' + CVLINK },
+            { id: 'hire', node: 'me', q: 'Are you open to work?', kick: 'Let\'s talk', keys: ['hire', 'hiring', 'available', 'availability', 'opportunit', 'freelance', 'job', 'recruit', 'open to', 'remote', 'relocat', 'work together', 'work with you', 'collaborat', 'offer', 'vacancy'], follow: ['cv', 'rate'],
+              a: 'Yes, I\'m <b>open to new opportunities</b>, full time or project based, on-site in Dhaka or remote. Let\'s talk:' + CONTACT },
+            { id: 'rate', q: 'What are your rates?', kick: 'Rates', keys: ['salary', 'rate', 'price', 'pricing', 'cost', 'charge', 'budget', 'expected', 'how much', 'fee'], follow: ['contact', 'cv'],
+              a: 'It depends on the role or the project scope. Send me a short brief by email and I\'ll get back to you with details within 24 hours.<div class="ab-links">' + link('mail', EMAIL, 'mailto:' + EMAIL, 'Email') + '</div>' },
+            { id: 'where', q: 'Where are you based?', kick: 'Location', keys: ['where', 'location', 'based', 'live', 'dhaka', 'bangladesh', 'country', 'city', 'timezone', 'time zone'], follow: ['hire', 'lang'],
+              a: 'I\'m based in <b>Dhaka, Bangladesh</b> (GMT+6), and I\'m happy to work with teams remotely across time zones.' },
+            { id: 'lang', q: 'Which languages do you speak?', kick: 'Languages', keys: ['language', 'english', 'bangla', 'bengali', 'speak', 'communicat'], follow: ['where', 'contact'],
+              a: '<b>English</b> (professional working) and <b>Bengali</b> (native).' }
+        ];
+        var TALK = [
+            { id: 'hi', test: /^(hi+|hii+|hello+|hell?o|helo|hlw|hey+|hey there|yo|hola|salam|salaam|assalam|as-?salamu?|asalamu|good (morning|afternoon|evening|day)|greetings)\b|^(হাই|হ্যালো|হেলো|আসসালামু|সালাম)/i, follow: ['me', 'projects', 'contact'],
+              a: function () { return 'Hi there! 👋 Thanks for stopping by. I\'m Sajjad, a full stack engineer. Ask me about my work, my projects, or how to get in touch.'; } },
+            { id: 'how', test: /how are (you|u)|how'?s it going|how r u|what'?s up|wassup|কেমন আছ/i, follow: ['now', 'projects'],
+              a: function () { return 'Doing great, thanks for asking! 😊 Busy shipping MedBox and MediPOS. What would you like to know?'; } },
+            { id: 'thanks', test: /\b(thanks|thank you|thx|ty|appreciate)\b|ধন্যবাদ/i, follow: ['contact', 'cv'],
+              a: function () { return 'You\'re welcome! 🙌 If you\'d like to work together, I\'m just a message away.'; } },
+            { id: 'bye', test: /\b(bye|goodbye|see you|see ya|cya|good night)\b|আল্লাহ হাফেজ/i, follow: ['contact'],
+              a: function () { return 'Bye, and thanks for visiting! 👋 Feel free to reach out anytime.'; } },
+            { id: 'nice', test: /^(nice|cool|great|awesome|wow|amazing|impressive|ok|okay|good|perfect)\b/i, follow: ['projects', 'contact'],
+              a: function () { return 'Thank you! 😊 Want to see more of my work, or talk about a project?'; } }
+        ];
+        function byId(id) { for (var i = 0; i < KB.length; i++) if (KB[i].id === id) return KB[i]; return null; }
+        function norm(s) { return ' ' + s.toLowerCase().replace(/[?!.,;:()"]/g, ' ').replace(/\s+/g, ' ') + ' '; }
+        function match(text) {
+            var t = norm(text), best = null, bestScore = 0;
+            KB.forEach(function (e) {
+                var sc = 0;
+                e.keys.forEach(function (k) {
+                    var hit = /[ঀ-৿]/.test(k) ? t.indexOf(k) > -1 : (k.length <= 4 ? t.indexOf(' ' + k + ' ') > -1 || t.indexOf(' ' + k + 's ') > -1 : t.indexOf(k) > -1);
+                    if (hit) sc += k.length + 2;
+                });
+                if (sc > bestScore) { bestScore = sc; best = e; }
+            });
+            return best;
+        }
+
+        /* ---------- Map ---------- */
+        var NODES = [
+            { id: 'me', me: true, x: 50, y: 50, mx: 50, my: 50 },
+            { id: 'fe', label: 'Frontend', sub: 'UI layer', icons: ['angular.svg', 'nextjs.svg', 'react.svg'], x: 20, y: 20, mx: 25, my: 14 },
+            { id: 'api', label: 'API', sub: 'Backend', icons: ['nodejs.svg', 'laravel.svg'], x: 80, y: 20, mx: 75, my: 14 },
+            { id: 'db', label: 'Data', sub: 'Database', icons: ['mysql.svg', 'postgresql.svg'], x: 86, y: 66, mx: 78, my: 50 },
+            { id: 'ops', label: 'Ship', sub: 'DevOps', icons: ['docker.svg', 'github.svg'], x: 50, y: 88, mx: 75, my: 86 },
+            { id: 'ai', label: 'AI', sub: 'AI-first', icons: ['claude.svg', 'codex.svg', 'ai-agents.svg'], x: 14, y: 66, mx: 22, my: 50 },
+            { id: 'team', label: 'Team', sub: 'Lead', icons: [], x: 50, y: 12, mx: 25, my: 86 }
+        ];
+        var EDGES = [['me', 'fe'], ['me', 'api'], ['me', 'db'], ['me', 'ops'], ['me', 'ai'], ['me', 'team'], ['fe', 'api'], ['api', 'db'], ['db', 'ops'], ['ai', 'fe'], ['ai', 'ops']];
+        var teamSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7aa2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+        var NS = 'http://www.w3.org/2000/svg';
+        var mapEl = document.getElementById('abMap'), svg = mapEl.querySelector('.ab-wires'), tip = document.getElementById('abTip'), coach = document.getElementById('abCoach');
+        var els = {}, P = {}, paths = [], packets = [], hot = {}, explored = {};
+        NODES.forEach(function (n, i) {
+            var kb = byId(n.id);
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'ab-node' + (n.me ? ' me' : ''); b.dataset.id = n.id;
+            b.style.setProperty('--d', (i * .35) + 's'); b.setAttribute('aria-pressed', 'false');
+            b.setAttribute('aria-label', (n.me ? '' : n.label + '. ') + 'Ask: ' + kb.q);
+            b.innerHTML = (n.me ? '<img src="' + ME + '" alt="">' : '<span class="ab-ics">' + (n.icons.length ? n.icons.map(function (f) { return '<img src="' + IMG + f + '" alt="">'; }).join('') : teamSvg) + '</span>' + n.label + '<small>' + n.sub + '</small>') + '<span class="ab-badge">' + I.chat + '</span>';
+            b.addEventListener('click', function () { touched(); ask(kb); });
+            b.addEventListener('pointerenter', function (e) {
+                if (e.pointerType !== 'mouse') return;
+                tip.textContent = 'Ask: ' + kb.q; var tw = tip.offsetWidth, W = mapEl.clientWidth;
+                tip.style.left = Math.max(tw / 2 + 8, Math.min(W - tw / 2 - 8, P[n.id][0])) + 'px'; tip.style.top = (P[n.id][1] - b.offsetHeight / 2) + 'px'; tip.classList.add('show');
+            });
+            b.addEventListener('pointerleave', function () { tip.classList.remove('show'); });
+            mapEl.appendChild(b); els[n.id] = b;
+        });
+        function layout() {
+            var W = mapEl.clientWidth, H = mapEl.clientHeight, mob = W < 520;
+            NODES.forEach(function (n) {
+                var px = mob ? n.mx : n.x, py = mob ? 12 + n.my * .82 : 8 + n.y * .86;
+                P[n.id] = [px / 100 * W, py / 100 * H]; els[n.id].style.left = P[n.id][0] + 'px'; els[n.id].style.top = P[n.id][1] + 'px';
+            });
+            Array.prototype.slice.call(svg.querySelectorAll('path,circle')).forEach(function (e) { e.remove(); });
+            paths = []; packets = [];
+            EDGES.forEach(function (ed, i) {
+                var A = P[ed[0]], B = P[ed[1]], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, bend = (i % 2 ? 1 : -1) * 22;
+                var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1;
+                var p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + A[0] + ',' + A[1] + ' Q' + (mx - dy / L * bend) + ',' + (my + dx / L * bend) + ' ' + B[0] + ',' + B[1]);
+                p.dataset.a = ed[0]; p.dataset.b = ed[1]; svg.appendChild(p); paths.push(p);
+                var c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'ab-packet'); svg.appendChild(c);
+                packets.push({ c: c, p: p, t: Math.random(), sp: .0025 + Math.random() * .003, dir: Math.random() > .5 ? 1 : -1 });
+            });
+            paint();
+        }
+        function paint() {
+            var keys = Object.keys(hot);
+            paths.forEach(function (p) {
+                var a = hot[p.dataset.a], b = hot[p.dataset.b];
+                p.setAttribute('class', 'ab-wire' + ((keys.length === 1 ? (a || b) : (a && b)) ? ' hot' : ''));
+            });
+        }
+        function select(id, also) {
+            hot = {}; hot[id] = 1; (also || []).forEach(function (x) { hot[x] = 1; });
+            NODES.forEach(function (n) { els[n.id].setAttribute('aria-pressed', n.id === id ? 'true' : 'false'); });
+            paint();
+        }
+        var running = false;
+        function tick() {
+            if (!running) return;
+            packets.forEach(function (k) {
+                var on = k.p.getAttribute('class').indexOf('hot') > -1, L = k.p.getTotalLength();
+                k.t += k.sp * k.dir * (on ? 1.8 : 1); if (k.t > 1) k.t -= 1; if (k.t < 0) k.t += 1;
+                var pt = k.p.getPointAtLength(k.t * L); k.c.setAttribute('cx', pt.x); k.c.setAttribute('cy', pt.y);
+                k.c.setAttribute('r', on ? 3.5 : 2.2); k.c.style.opacity = on ? 1 : .4;
+            });
+            requestAnimationFrame(tick);
+        }
+        function setRunning(v) { if (v && !running && !reduce) { running = true; requestAnimationFrame(tick); } if (!v) running = false; }
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { setRunning(es[0].isIntersecting); }).observe(mapEl); else setRunning(true);
+        if (reduce) { running = true; tick(); running = false; }
+        if ('ResizeObserver' in window) new ResizeObserver(function () { layout(); if (coachOn) coachTo(); }).observe(mapEl); else window.addEventListener('resize', layout);
+
+        var dots = document.getElementById('abDots'), exN = document.getElementById('abExN');
+        dots.innerHTML = NODES.map(function () { return '<i></i>'; }).join('');
+        function markExplored(id) {
+            if (!els[id] || explored[id]) return; explored[id] = 1;
+            els[id].classList.add('asked'); els[id].querySelector('.ab-badge').innerHTML = I.ok;
+            var n = Object.keys(explored).length; exN.textContent = n;
+            Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i < n); });
+        }
+
+        /* Coach mark until the first interaction */
+        var coachOn = true, coachIdx = 0, coachTimer = null, COACH = ['fe', 'ai', 'api'];
+        function coachTo() { var p = P[COACH[(coachIdx + 2) % 3]]; if (p) { coach.style.left = (p[0] + 20) + 'px'; coach.style.top = (p[1] + 18) + 'px'; } }
+        function coachLoop() { if (!coachOn) return; coachIdx++; coachTo(); coachTimer = setTimeout(coachLoop, 2600); }
+        function touched() { if (!coachOn) return; coachOn = false; clearTimeout(coachTimer); coach.classList.add('gone'); }
+
+        /* ---------- Chat ---------- */
+        var log = document.getElementById('abLog'), qs = document.getElementById('abQs'), busy = false;
+        function now() { return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+        function scroll() { log.scrollTop = log.scrollHeight; }
+        function addMe(html, e) {
+            var r = document.createElement('div'); r.className = 'ab-row';
+            var kick = e && e.kick ? '<div class="ab-kick">' + (e.icon ? '<img src="' + IMG + e.icon + '" alt="">' : '') + e.kick + '</div>' : '';
+            r.innerHTML = '<img src="' + ME + '" alt=""><div class="ab-msg">' + kick + html + '<span class="ab-meta">' + now() + '</span></div>';
+            log.appendChild(r); scroll();
+        }
+        function addYou(t) { var d = document.createElement('div'); d.className = 'ab-msg you'; d.innerHTML = t + '<span class="ab-meta">' + now() + ' ✓✓</span>'; log.appendChild(d); scroll(); }
+        function addFollow(ids) {
+            ids = (ids || []).filter(function (id) { return byId(id); }); if (!ids.length) return;
+            var d = document.createElement('div'); d.className = 'ab-follow';
+            d.innerHTML = ids.map(function (id) { return '<button type="button" data-id="' + id + '">' + byId(id).q + '</button>'; }).join('');
+            log.appendChild(d); scroll();
+        }
+        function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        function reply(question, html, e, follow) {
+            if (busy) return; busy = true; setTab(false);
+            Array.prototype.slice.call(log.querySelectorAll('.ab-follow')).forEach(function (f) { f.remove(); });
+            addYou(question);
+            wait(300).then(function () {
+                var t = document.createElement('div'); t.className = 'ab-typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); scroll();
+                return wait(750).then(function () { t.remove(); addMe(html, e); addFollow(follow); busy = false; });
+            });
+        }
+        function ask(e, typed) {
+            if (!e || busy) return;
+            if (e.node) select(e.node, e.lights);
+            Array.prototype.forEach.call(qs.children, function (b) { b.classList.toggle('lit', b.dataset.id === e.id); });
+            reply(typed ? esc(typed) : e.q, e.a, e, e.follow);
+            setTimeout(function () { markExplored(els[e.id] ? e.id : (e.id === 'bio' ? 'me' : null)); }, reduce ? 0 : 1050);
+        }
+        var ORDER = ['me', 'now', 'stack', 'projects', 'exp', 'contact', 'cv', 'hire', 'edu', 'ai'];
+        qs.innerHTML = ORDER.map(function (id) { return '<button type="button" data-id="' + id + '">' + byId(id).q + '</button>'; }).join('');
+        document.getElementById('abChat').addEventListener('click', function (ev) {
+            var b = ev.target.closest('button[data-id]'); if (b) { touched(); ask(byId(b.dataset.id)); return; }
+            var t = ev.target.closest('[data-tab]'); if (t) { ev.preventDefault(); setTab(true); }
+        });
+        document.getElementById('abForm').addEventListener('submit', function (ev) {
+            ev.preventDefault(); var inp = document.getElementById('abIn'), v = inp.value.trim(); if (!v || busy) return; inp.value = ''; touched();
+            var e = match(v);
+            if (e) { ask(e, v); return; }
+            for (var i = 0; i < TALK.length; i++) if (TALK[i].test.test(v)) { reply(esc(v), TALK[i].a(), null, TALK[i].follow); return; }
+            reply(esc(v), 'Good question! I don\'t have a ready answer for that one here. Try one of these, or message me directly and I\'ll reply within 24 hours.' + CONTACT, null, ['projects', 'exp']);
+        });
+
+        /* Tabs: Chat / Full profile */
+        var tChat = document.getElementById('abTabChat'), tProf = document.getElementById('abTabProf'), prof = document.getElementById('abProf'), comp = document.getElementById('abCompose');
+        function setTab(p) { tChat.setAttribute('aria-selected', p ? 'false' : 'true'); tProf.setAttribute('aria-selected', p ? 'true' : 'false'); log.hidden = p; prof.hidden = !p; comp.hidden = p; }
+        tChat.addEventListener('click', function () { setTab(false); });
+        tProf.addEventListener('click', function () { setTab(true); });
+        document.getElementById('abBack').addEventListener('click', function (ev) { ev.preventDefault(); setTab(false); });
+
+        layout(); select('me');
+        addMe('Hi! 👋 Tap any box on the map, pick a question below, or type your own. You can ask about my work, projects, education, or how to reach me.', null);
+        if (!reduce) setTimeout(coachLoop, 300); else coach.classList.add('gone');
+    })();
     </script>
 </body>
 
