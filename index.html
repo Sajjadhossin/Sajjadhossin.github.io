@@ -348,6 +348,76 @@
         @media (prefers-reduced-motion: reduce) {
             #about .ab-node, #about .ab-node::before, #about .ab-coach svg, #about .ab-row, #about .ab-msg.you, #about .ab-follow { animation: none !important; transition: none !important; }
         }
+        /* ===== Portfolio: project explorer ===== */
+        #portfolio .px { margin-top: 40px; }
+        #portfolio .px-filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 26px; }
+        #portfolio .px-filters button { width: auto; margin: 0; background: #141d2d; border: 1px solid #24324a; border-radius: 999px; padding: 8px 16px; font-size: 14px; line-height: 1.2; cursor: pointer; color: #d3dceb; display: inline-flex; gap: 8px; align-items: center; transition: border-color .2s, color .2s; }
+        #portfolio .px-filters button:hover { border-color: #7aa2ff; color: #fff; }
+        #portfolio .px-filters button i { font-style: normal; font-size: 12px; color: #8a97ad; }
+        #portfolio .px-filters button[aria-pressed="true"] { background: linear-gradient(135deg, #3d6fe8, #2a56c9); border-color: transparent; color: #fff; }
+        #portfolio .px-filters button[aria-pressed="true"] i { color: rgba(255,255,255,.75); }
+        #portfolio .px-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); gap: 26px; align-items: start; }
+        #portfolio .px-list { display: grid; gap: 6px; max-height: 720px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #2f4266 transparent; }
+        #portfolio .px-item { width: 100%; margin: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: transparent; border: 1px solid transparent; cursor: pointer; text-align: left; transition: background .2s, border-color .2s; }
+        #portfolio .px-item:hover { background: #141d2d; }
+        #portfolio .px-item[aria-pressed="true"] { background: #141d2d; border-color: #2f4266; box-shadow: inset 3px 0 0 #7aa2ff; }
+        #portfolio .px-item .no { font: 500 12px ui-monospace, Menlo, Consolas, monospace; color: #8a97ad; }
+        #portfolio .px-item b { display: block; color: #e8edf5; font-size: 16px; font-weight: 600; line-height: 1.3; }
+        #portfolio .px-item small { display: block; color: #8a97ad; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #portfolio .px-item .dot { width: 9px; height: 9px; border-radius: 50%; }
+        #portfolio .px-stage { position: sticky; top: 100px; background: linear-gradient(145deg, #131c2b, #182234); box-shadow: 10px 10px 19px #0a0f18, -10px -10px 19px #1c2638; border-radius: 18px; overflow: hidden; }
+        #portfolio .px-shot { position: relative; aspect-ratio: 3 / 2; background: #0d1420; overflow: hidden; }
+        #portfolio .px-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: pxFade .45s ease both; }
+        #portfolio .px-shot img.contain { object-fit: contain; }
+        #portfolio .px-bar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: rgba(10,15,24,.78); backdrop-filter: blur(6px); font: 12px ui-monospace, Menlo, Consolas, monospace; color: #8a97ad; }
+        #portfolio .px-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+        #portfolio .px-bar i:nth-child(2) { background: #febc2e; }
+        #portfolio .px-bar i:nth-child(3) { background: #28c840; }
+        #portfolio .px-bar span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #portfolio .px-nav { position: absolute; bottom: 12px; right: 12px; z-index: 2; display: flex; gap: 6px; }
+        #portfolio .px-nav button { width: 40px; height: 40px; margin: 0; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(10,15,24,.72); color: #fff; cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(6px); font-size: 16px; line-height: 1; }
+        #portfolio .px-nav button:hover { background: #3d6fe8; }
+        #portfolio .px-count { position: absolute; left: 14px; bottom: 14px; z-index: 2; font: 500 12px ui-monospace, Menlo, Consolas, monospace; color: #fff; background: rgba(10,15,24,.72); padding: 4px 10px; border-radius: 999px; }
+        #portfolio .px-body { padding: 24px 26px 26px; display: grid; gap: 14px; animation: pxUp .4s ease both; }
+        #portfolio .px-k { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; display: flex; gap: 10px; flex-wrap: wrap; color: #8a97ad; }
+        #portfolio .px-body h3 { margin: 0; font-size: 30px; color: #e8edf5; line-height: 1.2; }
+        #portfolio .px-body p { margin: 0; font-size: 16px; line-height: 1.7; color: #a9b6ca; }
+        #portfolio .px-lbl { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a97ad; }
+        #portfolio .px-did { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+        #portfolio .px-did li { display: flex; gap: 10px; margin: 0; font-size: 15px; color: #d3dceb; line-height: 1.55; }
+        #portfolio .px-did li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; margin-top: 9px; }
+        #portfolio .px-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        #portfolio .px-chips span { font-size: 12.5px; padding: 4px 10px; border-radius: 8px; background: #0a0f18; border: 1px solid #24324a; color: #e8edf5; }
+        #portfolio .px-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+        #portfolio .px-btn { width: auto; margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; }
+        #portfolio .px-btn svg { width: 16px; height: 16px; }
+        #portfolio .px-btn.p { background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff; }
+        #portfolio .px-btn.p:hover { filter: brightness(1.1); }
+        #portfolio .px-btn.s { background: #141d2d; border: 1px solid #2f4266; color: #e8edf5; }
+        #portfolio .px-btn.s:hover { border-color: #7aa2ff; }
+        #portfolio .px-btn.off { opacity: .55; cursor: default; }
+        #portfolio .px-strip { display: none; }
+        @keyframes pxFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pxUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        @media (max-width: 991px) {
+            #portfolio .px-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+            #portfolio .px-list { display: none; }
+            #portfolio .px-stage { position: static; }
+            #portfolio .px-strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+            #portfolio .px-strip::-webkit-scrollbar { display: none; }
+            #portfolio .px-strip button { flex: none; width: 124px; margin: 0; padding: 0; scroll-snap-align: start; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: #141d2d; cursor: pointer; text-align: left; }
+            #portfolio .px-strip button[aria-pressed="true"] { border-color: #7aa2ff; }
+            #portfolio .px-strip img { width: 100%; height: 72px; object-fit: cover; display: block; background: #0d1420; }
+            #portfolio .px-strip span { display: block; padding: 5px 8px; font-size: 12px; color: #e8edf5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        }
+        @media (max-width: 575px) {
+            #portfolio .px-filters { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; scrollbar-width: none; }
+            #portfolio .px-filters button { flex: none; font-size: 13px; padding: 7px 13px; }
+            #portfolio .px-body { padding: 18px; }
+            #portfolio .px-body h3 { font-size: 23px; }
+            #portfolio .px-body p { font-size: 15px; }
+        }
+        @media (prefers-reduced-motion: reduce) { #portfolio .px-shot img, #portfolio .px-body { animation: none; } }
     </style>
 </head>
 
@@ -727,370 +797,16 @@
                     </div>
                 </div>
 
-                <div class="row row--25 mt--10 mt_md--10 mt_sm--10">
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true"
-                        class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-06">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/medbox-mockup.webp" alt="MedBox B2B Medicine Supply Chain Platform">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Website &amp; Admin Panel</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">MedBox - B2B Commerce Platform<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
+                <div class="row">
+                    <div class="col-12" data-aos="fade-up" data-aos-once="true">
+                        <div class="px" id="pxRoot">
+                            <div class="px-filters" id="pxFilters" role="group" aria-label="Filter projects"></div>
+                            <div class="px-grid">
+                                <div class="px-strip" id="pxStrip" aria-label="Projects"></div>
+                                <div class="px-list" id="pxList" aria-label="Projects"></div>
+                                <div class="px-stage" id="pxStage" aria-live="polite"></div>
                             </div>
                         </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-01">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/portfolio-01.jpg" alt="MediPOS Pharmacy Management Software">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Web Application</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title">
-                                        <a href="javascript:void(0)">MediPOS - Pharmacy management software
-                                            <i class="feather-arrow-up-right"></i>
-                                        </a>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true"
-                        class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-11">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/one-pharmacy.png" alt="One Pharmacy Website Design">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Website &amp; Dashboard</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">One Pharmacy<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true"
-                        class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-07">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/portfolio-07.jpg" alt="PulseTech Ltd. Website">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Website &amp; Admin Panel</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">PulseTech Ltd. - Company Website v3<i
-                                                class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-17">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/meenaclick-thumb.jpg" alt="MeenaClick V3 E-commerce Platform">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">E-commerce &amp; Admin Panel</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">MeenaClick V3<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-12">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/zion-shop-mockup.webp" alt="Zion Shop Ecommerce Store">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">E-commerce</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">Zion Shop<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-15">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/daily-expense-manger.webp" alt="Daily Expense Manager App">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Web Application</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">Daily Expense Manager<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-02">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/portfolio-02.jpg" alt="MediCart Online Pharmacy">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">E-commerce</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title">
-                                        <a href="javascript:void(0)">MediCart - Online pharmacy platform
-                                            <i class="feather-arrow-up-right"></i>
-                                        </a>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-05">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/portfolio-05.jpg" alt="Techno Drugs Ltd. Website">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Website &amp; Dashboard</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title">
-                                        <a href="javascript:void(0)">Techno Drugs Ltd.
-                                        <i class="feather-arrow-up-right"></i>
-                                        </a>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-13">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/mmc-mockup.webp" alt="MMC Industrial Contracting Website">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Business Website</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">MMC Contracting<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-16">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/bio-cure.webp" alt="BIOCURE Pharmaceutical Website">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">WordPress</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">BIOCURE<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-14">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/mideast.webp" alt="Mideast Delivery Website">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Business Website</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">Mideast Delivery<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-08">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/portfolio-08.jpg" alt="Abdur Razzaq Foundation Website">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Web Design</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">Abdur Razzaq Foundation Website<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-10">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/portfolio-10.svg" alt="Bangladesh Startup Summit">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Web Application</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">Bangladesh Startup Summit<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-09">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/portfolio-09.jpg" alt="COVID-24/7 Web Application">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Web Application</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">COVID-24/7 - App for social services<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Explore More / Show Less toggle -->
-                    <div class="col-12 text-center mt--50 portfolio-explore-wrapper">
-                        <a href="javascript:void(0)" id="portfolioToggleBtn" class="rn-btn">
-                            <span>Explore More</span>
-                            <i data-feather="chevron-down"></i>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -1614,654 +1330,7 @@
         </div>
         <!-- End Footer Area -->
         
-        <!-- Modal Portfolio Body area Start -->
 
-        <!-- Start Modal Portfolio 01-->
-        <div class="modal fade" id="portfolio-01" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/portfolio-01.jpg" alt="MediPOS Pharmacy Management Software">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Web Application</span> MediPOS
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Angular, TypeScript, Tailwind CSS, SCSS and REST APIs.</p>
-                                    <p><b>Overview:</b> Pharmacy management and POS software with inventory control, invoicing and B2B purchasing from MedBox, enabling pharmacists to boost productivity and provide efficient healthcare services.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://medipos.app/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 01-->
-
-        <!-- Start Modal Portfolio 02-->
-        <div class="modal fade" id="portfolio-02" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/portfolio-02.jpg" alt="MediCart Online Pharmacy">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>E-commerce</span> MediCart
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Laravel, Blade, Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview:</b> Online pharmacy platform for healthcare, medicine, and wellness, catering to B2C customers.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://medicart.health/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 02-->
-        
-        <!-- Start Modal Portfolio 05-->
-        <div class="modal fade" id="portfolio-05" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/portfolio-05.jpg" alt="Techno Drugs Ltd. Website">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Website &amp; Dashboard</span> Techno Drugs Ltd.
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies: </b>Laravel, Inertia.js, Vue.js, Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview: </b>A corporate website for a pharmaceutical company showcasing their products, activities, and profile &mdash; backed by a custom admin panel that lets the team manage and update content, products, and listings with ease.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://technodrugsltd.com/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 05-->
-        
-        <!-- Start Modal Portfolio 06-->
-        <div class="modal fade" id="portfolio-06" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/medbox-mockup.webp" alt="MedBox B2B Medicine Supply Chain Platform">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Website &amp; Admin Panel</span> MedBox
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies: </b>Angular, NG-ZORRO, TypeScript, Laravel, MySQL, Docker, Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview: </b>B2B medicine supply-chain platform connecting pharmacies and suppliers, with ordering, admin operations and business reporting. I lead its full stack development, from the Angular admin and shared reporting module to the Laravel API, releases and live deployments.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://medboxbd.com/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 06-->
-        
-        <!-- Start Modal Portfolio 07-->
-        <div class="modal fade" id="portfolio-07" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/portfolio-07.jpg" alt="PulseTech Ltd. Website">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Website &amp; Admin Panel</span> PulseTech Website v3
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies: </b>Next.js, React, three.js and Tailwind CSS.</p>
-                                    <p><b>Overview: </b>Version 3 of the company website for PulseTech Ltd., with 3D animation, service and company profile pages, and a careers module backed by an admin panel and database.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://pulsetechltd.com/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 07-->
-        
-        <!-- Start Modal Portfolio 08-->
-        <div class="modal fade" id="portfolio-08" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/portfolio-08.jpg" alt="Abdur Razzaq Foundation Website">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Web Design</span> Abdur Razzaq Foundation
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies: </b>Laravel, Inertia.js, Vue.js, JavaScript, Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview: </b>Website for the Abdur Razzaq Foundation showcasing its charitable activities and programs.</p>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 08-->
-        
-        <!-- Start Modal Portfolio 09-->
-        <div class="modal fade" id="portfolio-09" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/portfolio-09.jpg" alt="COVID-24/7 Web Application">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Web Application</span> COVID-24/7
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies: </b>Angular, TypeScript, Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview: </b>Web application bringing together COVID-19 information and services, where users can find hospital information, emergency ambulance services and other COVID-related help.</p>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 09-->
-
-        <!-- Start Modal Portfolio 10-->
-        <div class="modal fade" id="portfolio-10" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/portfolio-10.svg" alt="Bangladesh Startup Summit">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Web Application</span> Bangladesh Startup Summit
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies: </b>Laravel (Inertia), Vue.js, Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview: </b>Networking platform where startups and investors create profiles and schedule meetings.</p>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 10-->
-
-        <!-- Start Modal Portfolio 11-->
-        <div class="modal fade" id="portfolio-11" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/one-pharmacy.png" alt="One Pharmacy Website Design">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Website &amp; Dashboard</span> One Pharmacy
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Next.js 15, React 18, TypeScript, Tailwind CSS, Express.js (SSR).</p>
-                                    <p><b>Overview:</b> A standardized franchise platform unifying retail pharmacies under one trusted brand &mdash; comprising the public portfolio website and a custom admin panel for managing branches, content, and listings across the network.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://onepharmacy.net/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 11-->
-
-        <!-- Start Modal Portfolio 12-->
-        <div class="modal fade" id="portfolio-12" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/zion-shop-mockup.webp" alt="Zion Shop Ecommerce Store">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>E-commerce</span> Zion Shop
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Next.js 15, React 18, TypeScript, Tailwind CSS.</p>
-                                    <p><b>Overview:</b> A full stack ecommerce store where shoppers browse the catalog, add products to their cart, and check out with a smooth, responsive experience. Built end to end &mdash; from product listings and search to cart and order flow &mdash; for fast performance and an intuitive shopping journey.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://zion-shop.vercel.app/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 12-->
-
-        <!-- Start Modal Portfolio 13-->
-        <div class="modal fade" id="portfolio-13" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/mmc-mockup.webp" alt="MMC Industrial Contracting Website">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Business Website</span> MMC Contracting
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Tailwind CSS, SCSS, HTML5, Web3Forms.</p>
-                                    <p><b>Overview:</b> Corporate website for a Saudi industrial contracting company serving the Eastern Province since 2017. It showcases the firm's full range of services &mdash; Civil, Mechanical, Electrical, Plumbing, Fire Safety, HVAC, manpower, and heavy equipment &mdash; in a clean, professional layout, with an integrated contact form for client inquiries.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://mmc.is/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 13-->
-
-        <!-- Start Modal Portfolio 14-->
-        <div class="modal fade" id="portfolio-14" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/mideast.webp" alt="Mideast Delivery Website">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Business Website</span> Mideast Delivery
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Tailwind CSS, SCSS, HTML5, Web3Forms.</p>
-                                    <p><b>Overview:</b> Website for a UAE-based last-mile logistics and rider management company. It presents their core offering &mdash; trained bike and bicycle riders for flexible, scalable delivery operations &mdash; highlighting fast deployment, operational efficiency, and dependable service for businesses across the UAE.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://mideastdelivery.com/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 14-->
-
-        <!-- Start Modal Portfolio 15-->
-        <div class="modal fade" id="portfolio-15" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/daily-expense-manger.webp" alt="Daily Expense Manager App">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>Web Application</span> Daily Expense Manager
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Next.js, PostgreSQL (Neon), Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview:</b> A simple yet powerful personal finance app for tracking income and expenses across multiple cash books. It gives users a fast, clutter-free way to record transactions, organize money by account, and stay on top of their daily spending at a glance.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://daily-expense-manager-six.vercel.app/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 15-->
-
-        <!-- Start Modal Portfolio 16-->
-        <div class="modal fade" id="portfolio-16" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/bio-cure.webp" alt="BIOCURE Pharmaceutical Website">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>WordPress</span> BIOCURE
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> WordPress.</p>
-                                    <p><b>Overview:</b> Corporate website for BIOCURE, a leading Bangladeshi pharmaceutical company. It presents the company's mission of affordable, accessible healthcare, its high-quality products, and its commitment to research and innovation &mdash; built on WordPress for easy content management.</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://biocure-bd.com/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 16-->
-
-        <!-- Start Modal Portfolio 17-->
-        <div class="modal fade" id="portfolio-17" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true"><i data-feather="x"></i></span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6">
-                                <div class="portfolio-popup-thumbnail">
-                                    <div class="image">
-                                        <img class="w-100" src="assets/images/portfolio/meenaclick-thumb.jpg" alt="MeenaClick V3 E-commerce Platform">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="text-content">
-                                    <h3>
-                                        <span>E-commerce</span> MeenaClick V3
-                                    </h3>
-                                    <p class="mb--30"><b>Technologies:</b> Angular, TypeScript, Tailwind CSS and SCSS.</p>
-                                    <p><b>Overview:</b> E-commerce platform and admin dashboard for Meena Bazar, a major Bangladeshi retail chain, serving a high-traffic B2C customer base. Built with Gemcon Group (MeenaClick).</p>
-                                    <div class="button-group mt--20">
-                                        <a href="https://meenabazaronline.com/" class="rn-btn" target="_blank">
-                                            <span>VIEW PROJECT</span>
-                                            <i data-feather="chevron-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- End of .text-content -->
-                            </div>
-                        </div>
-                        <!-- End of .row Body-->
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Modal Portfolio 17-->
-
-        <!-- End Modal Portfolio area -->
 
 
         <!-- Back to  top Start -->
@@ -2846,6 +1915,120 @@
         layout(); select('me');
         addMe('Hi! 👋 Tap any box on the map, pick a question below, or type your own. You can ask about my work, projects, education, or how to reach me.', null);
         if (!reduce) setTimeout(coachLoop, 300); else coach.classList.add('gone');
+    })();
+    </script>
+    <!-- Portfolio: project explorer -->
+    <script>
+    (function () {
+        var root = document.getElementById('pxRoot');
+        if (!root) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var CAT = { all: ['All work', '#7aa2ff'], health: ['Healthcare & Pharma', '#4cc38a'], commerce: ['E-commerce', '#f0b44c'], corp: ['Business websites', '#38bdf8'], apps: ['Apps & platforms', '#f472b6'] };
+        var IMG = {"medbox": "medbox-mockup.webp", "medipos": "portfolio-01.jpg", "onepharmacy": "one-pharmacy.png", "pulsetech": "portfolio-07.jpg", "meenaclick": "meenaclick-thumb.jpg", "zion": "zion-shop-mockup.webp", "expense": "daily-expense-manger.webp", "medicart": "portfolio-02.jpg", "techno": "portfolio-05.jpg", "mmc": "mmc-mockup.webp", "biocure": "bio-cure.webp", "mideast": "mideast.webp", "arf": "portfolio-08.jpg", "summit": "portfolio-10.svg", "covid": "portfolio-09.jpg"};
+        var P = [
+          { id: "medbox", n: "MedBox", type: "Website & Admin Panel", cat: "health", at: "PulseTech Ltd.", role: "Lead full stack engineer", url: "https://medboxbd.com/", tech: ["Angular","NG-ZORRO","TypeScript","Laravel","MySQL","Docker","Tailwind CSS"],
+            o: "B2B medicine supply chain platform connecting pharmacies and suppliers, with ordering, admin operations and business reporting.",
+            did: ["Lead full stack development end to end", "Angular + NG-ZORRO admin on a Laravel/PHP API", "Architected the shared reporting module and its UI standards", "Docker, queue workers, migrations, releases and live deploys"] },
+          { id: "medipos", n: "MediPOS", type: "Web Application", cat: "health", at: "PulseTech Ltd.", role: "Full stack engineer", url: "https://medipos.app/", tech: ["Angular","TypeScript","Tailwind CSS","SCSS","REST APIs"],
+            o: "Pharmacy management and POS software with inventory control, invoicing and B2B purchasing from MedBox.",
+            did: ["Sales, inventory and invoices in Angular", "B2B purchase flows connected to MedBox"] },
+          { id: "onepharmacy", n: "One Pharmacy", type: "Website & Dashboard", cat: "health", role: "Full stack developer", url: "https://onepharmacy.net/", tech: ["Next.js 15","React 18","TypeScript","Tailwind CSS","Express.js"],
+            o: "A franchise platform that unifies retail pharmacies under one trusted brand.",
+            did: ["Public website in Next.js with Express SSR", "Custom admin panel for branches, content and listings"] },
+          { id: "pulsetech", n: "PulseTech Website v3", type: "Website & Admin Panel", cat: "corp", at: "PulseTech Ltd.", role: "Full stack developer", url: "https://pulsetechltd.com/", tech: ["Next.js","React","three.js","Tailwind CSS"],
+            o: "Version 3 of the company website, with 3D animation, service and company pages, and a careers module.",
+            did: ["3D animated pages with three.js", "Careers module backed by an admin panel and database"] },
+          { id: "meenaclick", n: "MeenaClick V3", type: "E-commerce", cat: "commerce", at: "Gemcon Group", role: "Frontend developer", url: "https://meenabazaronline.com/", tech: ["Angular","TypeScript","Tailwind CSS","SCSS"],
+            o: "E-commerce platform and admin dashboard for Meena Bazar, a major Bangladeshi retail chain with high B2C traffic.",
+            did: ["Angular e-commerce platform and admin dashboard", "Interactive prototypes and UI mockups for new features"] },
+          { id: "zion", n: "Zion Shop", type: "E-commerce", cat: "commerce", role: "Full stack developer", url: "https://zion-shop.vercel.app/", tech: ["Next.js 15","React 18","TypeScript","Tailwind CSS"],
+            o: "A full stack e-commerce store where shoppers browse, add to cart and check out smoothly.",
+            did: ["Product listings, search, cart and order flow", "Built end to end for fast performance"] },
+          { id: "expense", n: "Daily Expense Manager", type: "Web Application", cat: "apps", role: "Full stack developer", url: "https://daily-expense-manager-six.vercel.app/", tech: ["Next.js","PostgreSQL (Neon)","Tailwind CSS","SCSS"],
+            o: "A personal finance app for tracking income and expenses across multiple cash books.",
+            did: ["Multiple cash books and accounts", "Fast, clutter-free transaction entry"] },
+          { id: "medicart", n: "MediCart", type: "E-commerce", cat: "health", at: "PulseTech Ltd.", role: "Full stack developer", url: "https://medicart.health/", tech: ["Laravel","Blade","Tailwind CSS","SCSS"],
+            o: "Online pharmacy for healthcare, medicine and wellness, for B2C customers.",
+            did: ["Built end to end in Laravel with Blade"] },
+          { id: "techno", n: "Techno Drugs Ltd.", type: "Website & Dashboard", cat: "health", at: "PulseTech Ltd.", role: "Full stack developer", url: "https://technodrugsltd.com/", tech: ["Laravel","Inertia.js","Vue.js","Tailwind CSS"],
+            o: "Corporate website for a pharmaceutical company, with its products, activities and profile.",
+            did: ["Website and custom admin panel, built end to end", "Team manages content, products and listings themselves"] },
+          { id: "mmc", n: "MMC Contracting", type: "Business Website", cat: "corp", role: "Web developer", url: "https://mmc.is/", tech: ["Tailwind CSS","SCSS","HTML5","Web3Forms"],
+            o: "Corporate website for a Saudi industrial contracting company in the Eastern Province.",
+            did: ["Full services showcase in a clean layout", "Integrated contact form for client inquiries"] },
+          { id: "biocure", n: "BIOCURE", type: "WordPress", cat: "health", role: "Web developer", url: "https://biocure-bd.com/", tech: ["WordPress"],
+            o: "Corporate website for a Bangladeshi pharmaceutical company focused on affordable healthcare.",
+            did: ["WordPress build for easy content management"] },
+          { id: "mideast", n: "Mideast Delivery", type: "Business Website", cat: "corp", role: "Web developer", url: "https://mideastdelivery.com/", tech: ["Tailwind CSS","SCSS","HTML5","Web3Forms"],
+            o: "Website for a UAE last-mile logistics and rider management company.",
+            did: ["Presents their rider services and fast deployment", "Contact form for business inquiries"] },
+          { id: "arf", n: "Abdur Razzaq Foundation", type: "Web Design", cat: "corp", role: "Web developer", url: "", tech: ["Laravel","Inertia.js","Vue.js","Tailwind CSS"],
+            o: "Website showcasing the foundation's charitable activities and programs.",
+            did: ["Programs and activities pages"] },
+          { id: "summit", n: "Bangladesh Startup Summit", type: "Web Application", cat: "apps", role: "Full stack developer", url: "", tech: ["Laravel (Inertia)","Vue.js","Tailwind CSS"],
+            o: "Networking platform where startups and investors create profiles and schedule meetings.",
+            did: ["Startup and investor profiles", "Meeting scheduling"] },
+          { id: "covid", n: "COVID-24/7", type: "Web Application", cat: "health", role: "Frontend developer", url: "", tech: ["Angular","TypeScript","Tailwind CSS"],
+            o: "Web app bringing together COVID-19 information and services: hospitals, emergency ambulances and other help.",
+            did: ["Hospital info, ambulance services and COVID help in one place"] },
+        ];
+        P.forEach(function (p) { p.img = 'assets/images/portfolio/' + IMG[p.id]; });
+        function host(u) { return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+        var list = document.getElementById('pxList'), strip = document.getElementById('pxStrip'), stage = document.getElementById('pxStage'), fl = document.getElementById('pxFilters');
+        var items = P.slice(), i = 0;
+        fl.innerHTML = Object.keys(CAT).map(function (k, n) {
+            var c = k === 'all' ? P.length : P.filter(function (p) { return p.cat === k; }).length;
+            return '<button type="button" data-c="' + k + '" aria-pressed="' + (n === 0) + '">' + CAT[k][0] + '<i>' + c + '</i></button>';
+        }).join('');
+        function renderList() {
+            list.innerHTML = items.map(function (p, k) {
+                return '<button type="button" class="px-item" data-k="' + k + '" aria-pressed="' + (k === i) + '"><span class="no">' + pad(k + 1) + '</span><span><b>' + p.n + '</b><small>' + p.type + '</small></span><span class="dot" style="background:' + CAT[p.cat][1] + '"></span></button>';
+            }).join('');
+            strip.innerHTML = items.map(function (p, k) {
+                return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === i) + '" aria-label="' + p.n + '"><img src="' + p.img + '" alt="" loading="lazy"><span>' + p.n + '</span></button>';
+            }).join('');
+        }
+        function show(k, fromUser) {
+            i = (k + items.length) % items.length; var p = items[i];
+            [].forEach.call(list.children, function (b) { b.setAttribute('aria-pressed', +b.dataset.k === i); });
+            [].forEach.call(strip.children, function (b) {
+                var on = +b.dataset.k === i; b.setAttribute('aria-pressed', on);
+                if (on && fromUser) strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+            });
+            var visit = p.url ? '<a class="px-btn p" href="' + p.url + '" target="_blank" rel="noopener">Visit live ' + EXT + '</a>' : '<span class="px-btn s off">Private project</span>';
+            stage.innerHTML = '<div class="px-shot"><div class="px-bar"><i></i><i></i><i></i><span>' + (p.url ? host(p.url) : 'private project') + '</span></div>' +
+                '<img src="' + p.img + '" alt="' + p.n + '"' + (/\.svg$/.test(p.img) ? ' class="contain"' : '') + '>' +
+                '<span class="px-count">' + pad(i + 1) + ' / ' + pad(items.length) + '</span>' +
+                '<div class="px-nav"><button type="button" data-go="-1" aria-label="Previous project">&larr;</button><button type="button" data-go="1" aria-label="Next project">&rarr;</button></div></div>' +
+                '<div class="px-body"><div class="px-k"><span style="color:' + CAT[p.cat][1] + '">' + CAT[p.cat][0] + '</span>' + (p.type !== CAT[p.cat][0] ? '<span>' + p.type + '</span>' : '') + (p.at ? '<span>&middot; ' + p.at + '</span>' : '') + '</div>' +
+                '<h3>' + p.n + '</h3><p>' + p.o + '</p>' +
+                '<span class="px-lbl">What I did &middot; ' + p.role + '</span><ul class="px-did">' + p.did.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
+                '<span class="px-lbl">Stack</span><div class="px-chips">' + p.tech.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
+                '<div class="px-row">' + visit + '<button type="button" class="px-btn s" data-go="1">Next project &rarr;</button></div></div>';
+            var nx = items[(i + 1) % items.length]; var pre = new Image(); pre.src = nx.img;
+        }
+        root.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-k]'); if (b) { show(+b.dataset.k, true); return; }
+            var g = e.target.closest('[data-go]'); if (g) { show(i + +g.dataset.go, true); return; }
+            var f = e.target.closest('[data-c]');
+            if (f) {
+                [].forEach.call(fl.children, function (x) { x.setAttribute('aria-pressed', x === f); });
+                items = f.dataset.c === 'all' ? P.slice() : P.filter(function (p) { return p.cat === f.dataset.c; });
+                i = 0; renderList(); show(0, true); list.scrollTop = 0;
+            }
+        });
+        root.addEventListener('keydown', function (e) {
+            if (e.target.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(i + 1, true); var a = list.querySelector('[aria-pressed="true"]'); if (a && list.offsetParent) a.focus(); }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(i - 1, true); var c = list.querySelector('[aria-pressed="true"]'); if (c && list.offsetParent) c.focus(); }
+        });
+        /* touch swipe on the image */
+        var sx = null;
+        stage.addEventListener('touchstart', function (e) { if (e.target.closest('.px-shot')) sx = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1), true); });
+        renderList(); show(0, false);
     })();
     </script>
 </body>
