@@ -433,7 +433,7 @@
         #resume .tabs button[aria-selected="true"] { background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff; border-color: transparent; }
         #resume .tabs button[aria-selected="true"] i { background: rgba(255,255,255,.2); }
         @container (max-width: 520px) { #resume .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px; }#resume .tabs button { flex: none; }  }
-        #resume .ly { display: grid; grid-template-columns: minmax(0,1fr) 120px; gap: 22px; align-items: start; }
+        #resume .ly { display: grid; grid-template-columns: minmax(0,1fr) 236px; gap: 22px; align-items: start; }
         #resume .ly-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
         #resume .cap { font-size: 13px; color: var(--muted); min-height: 1.6em; }
         #resume .cap b { color: var(--fg); font-weight: 600; }
@@ -471,34 +471,12 @@
         #resume .dgrid2 > div { background: var(--deep); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 6px; }
         #resume .dgrid2 b { color: var(--fg); font-size: 14px; }
         #resume .dgrid2 small { color: var(--muted); font-size: 12px; }
-        #resume .rail { position: sticky; top: 100px; background: var(--flat); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; display: grid; gap: 8px; }
-        #resume .rail .rh { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; }
-        #resume .rail-in { position: relative; height: 420px; }
-        #resume .rail-yr { position: absolute; left: 0; width: 44px; margin: 0; transform: translateY(-50%); background: none; border: 0; padding: 2px 0; font: 500 11px var(--mono); color: var(--muted); cursor: pointer; text-align: left; border-radius: 4px; }
-        #resume .rail-yr:hover, #resume .rail-yr[aria-pressed="true"] { color: #fff; }
-        #resume .rail-yr[aria-pressed="true"]::after { content: ""; position: absolute; left: 36px; top: 50%; width: 10px; height: 2px; background: var(--cyan); }
-        #resume .rail-ln { position: absolute; left: 48px; top: 0; bottom: 0; width: 2px; background: var(--line); }
-        #resume .seg-b { position: absolute; width: 9px; border-radius: 5px; background: var(--kc); opacity: .55; transition: opacity .3s, box-shadow .3s, transform .3s; cursor: pointer; border: 0; padding: 0; margin: 0; }
-        #resume .seg-b.lit { opacity: 1; box-shadow: 0 0 12px var(--kc); transform: scaleX(1.25); }
-        #resume .rail-now { position: absolute; left: 44px; width: 10px; height: 10px; border-radius: 50%; background: var(--good); transform: translateY(-50%); box-shadow: 0 0 0 4px rgba(76,195,138,.2); }
-        #resume .rail .clr { width: 100%; margin: 0; font-size: 11.5px; padding: 5px; border-radius: 8px; background: var(--deep); border: 1px solid var(--line); color: var(--body); cursor: pointer; }
-        #resume .rail .clr[hidden] { display: none; }
         @container (max-width: 860px) { #resume .yb { grid-template-columns: repeat(2, minmax(0,1fr)); }  }
         @container (max-width: 760px) {
         #resume .ly { grid-template-columns: minmax(0,1fr); }
-        #resume .rail { order: -1; position: static; padding: 10px 12px; }
-        #resume .rail-in { height: 64px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
-        #resume .rail-tr { position: relative; width: 460px; height: 64px; }
-        #resume .rail-yr { transform: translateX(-50%); width: auto; text-align: center; }
-        #resume .rail-yr[aria-pressed="true"]::after { left: 50%; top: -4px; width: 2px; height: 8px; }
-        #resume .rail-ln { display: none; }
-        #resume .rail-now { transform: translate(-50%, -50%); }
-        #resume .rail .rh { display: none; }
         }
         @container (max-width: 520px) { #resume .yb { grid-template-columns: minmax(0,1fr); }#resume .yt.w2, #resume .yt.big { grid-column: auto; grid-row: auto; }#resume .dgrid2 { grid-template-columns: minmax(0,1fr); }  }
         #resume .yt[hidden] { display: none; }
-        #resume .rail-tr { position: relative; height: 100%; }
-        @container (max-width: 760px) { #resume .rail-tr { height: 64px; }  }
         #resume .chips { display: flex; flex-wrap: wrap; gap: 6px; }
         #resume .chip { font-size: 12px; padding: 3px 9px; border-radius: 7px; background: var(--deep); border: 1px solid var(--line); color: var(--fg); }
         #resume .bl { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
@@ -570,6 +548,46 @@
         @media (prefers-reduced-motion: reduce) { #portfolio .pg-v img, #portfolio .pg-tabs button::after { animation: none !important; } }
         /* Contact: the form fills the panel so it matches the taller terminal column */
         @media (min-width:992px){#contacts .contact-input .ct-form{height:100%;grid-template-rows:auto auto auto auto minmax(150px,1fr) auto}#contacts .contact-input .ct-fld:has(textarea){display:flex}.rn-contact-area .contact-input .ct-fld textarea{height:100%;resize:none}}
+        /* Resume: focus on the opened tile, and the career journey beside the bento */
+        #resume .yb.focus .yt:not(.open) { opacity: .38; filter: saturate(.4); }
+        #resume .yb.focus .yt:not(.open):hover { opacity: .75; filter: none; }
+        #resume .yt.open { box-shadow: 0 0 0 1px var(--kc), 0 24px 60px -12px color-mix(in srgb, var(--kc) 45%, transparent), var(--shadow); scroll-margin-top: 90px; }
+        #resume .yt.open::after { content: "Reading"; position: absolute; top: 0; left: 50%; transform: translate(-50%, -1px); padding: 2px 12px; border-radius: 0 0 8px 8px; background: var(--kc); color: #0a0f18; font: 600 10.5px var(--site); letter-spacing: .14em; text-transform: uppercase; }
+        #resume .yt.peek { border-color: color-mix(in srgb, var(--kc) 70%, transparent); transform: translateY(-3px); }
+        #resume .jr { position: sticky; top: 100px; background: var(--card); box-shadow: var(--shadow); border-radius: 18px; padding: 18px 16px 12px; display: grid; gap: 10px; }
+        #resume .jr-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 4px; }
+        #resume .jr-h b { font: 600 15px var(--site); color: var(--fg); }
+        #resume .jr-h span { font: 500 11px var(--mono); color: var(--muted); }
+        #resume .jr-l { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+        #resume .jr-l::before { content: ""; position: absolute; left: 22px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: #24324a; }
+        #resume .jr-fill { position: absolute; left: 22px; bottom: 22px; width: 2px; height: 0; border-radius: 2px; background: linear-gradient(0deg, #4cc38a, #7aa2ff 60%, #38bdf8); box-shadow: 0 0 10px rgba(122,162,255,.6); transition: height .7s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+        #resume .jr-fill::after { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(122,162,255,.35), 0 0 16px #7aa2ff; opacity: var(--o, 0); transition: opacity .3s; }
+        #resume .jr-l li { margin: 0; }
+        #resume .ms { position: relative; width: 100%; margin: 0; display: grid; grid-template-columns: 46px minmax(0,1fr); align-items: center; gap: 8px; padding: 7px 6px 7px 0; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; transition: background .2s; }
+        #resume .ms:hover, #resume .ms.hov { background: rgba(122,162,255,.07); }
+        #resume .ms .nd { position: relative; z-index: 1; justify-self: center; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #0f1623; border: 2px solid color-mix(in srgb, var(--kc) 55%, #24324a); color: var(--kc); transition: transform .3s, box-shadow .3s, background .3s, color .3s; }
+        #resume .ms .nd svg { width: 15px; height: 15px; }
+        #resume .ms b { display: block; font: 600 13.5px var(--site); color: var(--light); line-height: 1.3; }
+        #resume .ms small { display: block; font: 400 11px var(--mono); color: var(--muted); }
+        #resume .ms:hover .nd, #resume .ms.hov .nd { transform: scale(1.12); }
+        #resume .ms[aria-current="true"] .nd { background: var(--kc); color: #0a0f18; border-color: var(--kc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--kc) 22%, transparent), 0 0 18px var(--kc); }
+        #resume .ms[aria-current="true"] b { color: #fff; }
+        #resume .ms.now .nd::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--good); opacity: 0; animation: jrPing 2.2s ease-out infinite; }
+        #resume .ms .tg { display: inline-block; margin-left: 6px; font: 600 9.5px var(--site); letter-spacing: .1em; text-transform: uppercase; color: var(--good); vertical-align: 1px; }
+        @keyframes jrPing { 0% { opacity: .8; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.35); } }
+        #resume .jr-tip { font-size: 11.5px; color: var(--muted); padding: 6px 6px 0; border-top: 1px solid #1c2638; }
+        @container (max-width: 760px) {
+          #resume .ly { grid-template-columns: minmax(0,1fr); }
+          #resume .jr { order: -1; position: static; padding: 14px 12px 10px; }
+          #resume .jr-l { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+          #resume .jr-l::before { left: 30px; right: 30px; top: 22px; bottom: auto; width: auto; height: 2px; }
+          #resume .jr-fill, #resume .jr-tip { display: none; }
+          #resume .jr-l li { flex: none; width: 96px; }
+          #resume .ms { grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 6px; padding: 4px; }
+          #resume .ms b { font-size: 12px; } #resume .ms small { font-size: 10px; }
+          #resume .ms .tg { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { #resume .ms.now .nd::after { animation: none; } #resume .jr-fill { transition: none; } }
     </style>
 </head>
 
@@ -985,7 +1003,7 @@
                             <div class="ly-top"><div class="tabs" role="tablist" id="yTabs" aria-label="Filter resume"></div><div class="cap" id="yCap" aria-live="polite"></div></div>
                             <div class="ly">
                                 <div class="yb" id="yb"></div>
-                                <aside class="rail" aria-label="Years"><div class="rh">Timeline</div><div class="rail-in"><div class="rail-tr" id="yRail"></div></div><button type="button" class="clr" id="yClr" hidden>Show all</button></aside>
+                                <aside class="jr" aria-label="Career journey"><div class="jr-h"><b>My journey</b><span>2013 → now</span></div><ol class="jr-l" id="yRail"></ol></aside>
                             </div>
                             <div class="rs-foot"><a class="rs-cv" href="assets/cv/Sajjad_Hossin_Senior_Software_Engineer_CV.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download full CV</a></div>
                         </div>
@@ -2001,9 +2019,9 @@ const TABN = { work: "Experience", learn: "Training & Certification", edu: "Educ
 const ALL = [...WORK, ...LEARN, ...EDU];
 const esc = s => s.replace(/<[^>]+>/g, "");
 
-/* ===== Y: bento + time rail ===== */
+/* ===== Y: bento + career journey ===== */
 (() => {
-  const yb = document.getElementById("yb"), rail = document.getElementById("yRail"), tabs = document.getElementById("yTabs"), cap = document.getElementById("yCap"), clr = document.getElementById("yClr");
+  const yb = document.getElementById("yb"), rail = document.getElementById("yRail"), tabs = document.getElementById("yTabs"), cap = document.getElementById("yCap");
   const g = id => ALL.find(i => i.id === id);
   const prev = it => `<ul class="pv">${it.pts.slice(0, 2).map(p => `<li>${esc(p).split(/[:,(]/)[0].trim()}</li>`).join("")}</ul>`;
   const detail = it => `<div class="full">${bl(it.pts)}${chips(it.skills)}</div>`;
@@ -2021,57 +2039,67 @@ const esc = s => s.replace(/<[^>]+>/g, "");
   const std = it => `<div class="yr"><span class="kd">${KIND[it.kind]}</span><code>${it.when}</code></div><h4>${it.t}</h4><div class="org">${it.org}</div><p class="te">${it.tease}</p><span class="more">Open →</span>${detail(it)}`;
   yb.innerHTML = T.map(t => `<div class="yt ${t.cls || ""}" role="button" tabindex="0" aria-expanded="false" data-t="${t.id}" data-k="${t.kind}" style="--kc:${COL[t.kind]};view-transition-name:yt-${t.id}"><button type="button" class="x" aria-label="Close">×</button>${t.html ? t.html(g(t.id)) : std(g(t.id))}</div>`).join("");
 
-  const SP = T.flatMap(t => t.spans.map(s => ({ t: t.id, it: g(s) })));
-  const LANE = { work: 0, edu: 1, learn: 2 }, Y0 = 2013, Y1 = 2027, R = Y1 - Y0;
-  const years = []; for (let y = Y0; y < Y1; y++) years.push(y);
-  rail.innerHTML = `<span class="rail-ln"></span>` + years.map(y => `<button type="button" class="rail-yr" data-y="${y}" aria-pressed="false">${y}</button>`).join("") +
-    SP.map((s, i) => `<button type="button" class="seg-b" data-i="${i}" data-t="${s.t}" style="--kc:${COL[s.it.kind]}" aria-label="${s.it.t}, ${s.it.when}"></button>`).join("") + `<span class="rail-now" title="Now"></span>`;
-  function layout() {
-    const h = document.getElementById("rsRoot").clientWidth < 760;
-    rail.querySelectorAll(".rail-yr").forEach(b => { const y = +b.dataset.y, f = (y + .5 - Y0) / R;
-      Object.assign(b.style, h ? { left: f * 100 + "%", top: "44px", display: y % 2 ? "" : "none" } : { left: "0", top: (1 - f) * 100 + "%", display: "" }); });
-    rail.querySelectorAll(".seg-b").forEach(b => { const it = SP[b.dataset.i].it, a = (it.from - Y0) / R, w = (it.to - it.from) / R, l = LANE[it.kind];
-      Object.assign(b.style, h ? { left: a * 100 + "%", width: w * 100 + "%", top: 6 + l * 12 + "px", height: "9px" } : { top: (1 - a - w) * 100 + "%", height: w * 100 + "%", left: 58 + l * 12 + "px", width: "9px" }); });
-    const now = rail.querySelector(".rail-now"), nf = (2026.9 - Y0) / R;
-    Object.assign(now.style, h ? { left: nf * 100 + "%", top: "10px" } : { left: "44px", top: (1 - nf) * 100 + "%" });
-    if (h) { const sc = rail.parentElement; sc.scrollLeft = sc.scrollWidth; }
-  }
-  new ResizeObserver(layout).observe(document.getElementById("rsRoot"));
+  const ICO = {
+    work: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    edu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+    learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5 3.9 1.8 6.1L12 17l-4.8 3.7L9 14.6 4 10.7l6.1-1.9z"/></svg>'
+  };
+  const MS = [
+    { t: "ai", kind: "learn", b: "AI Workshop", s: "AImHuge · 2025" },
+    { t: "pulse", kind: "work", b: "Senior Software Engineer", s: "PulseTech · 2021 →", now: true },
+    { t: "gemcon", kind: "work", b: "Junior Web Developer", s: "MeenaClick · 2020–21" },
+    { t: "sr", kind: "work", b: "Asst. PM Intern", s: "SR Institute · 2019" },
+    { t: "bsc", kind: "edu", b: "B.Sc. in CSE", s: "NUB · 2016–19" },
+    { t: "school", kind: "edu", b: "HSC · GPA 5.00", s: "BNMPC · 2013–15" },
+    { t: "school", kind: "edu", b: "SSC · GPA 5.00", s: "Pirojpur · 2013" }
+  ];
+  rail.innerHTML = '<span class="jr-fill" aria-hidden="true"></span>' + MS.map((m, n) => `<li><button type="button" class="ms${m.now ? " now" : ""}" data-n="${n}" data-t="${m.t}" style="--kc:${COL[m.kind]}" aria-current="false"><span class="nd">${ICO[m.kind]}</span><span><b>${m.b}${m.now ? '<span class="tg">Now</span>' : ""}</b><small>${m.s}</small></span></button></li>`).join("");
+  rail.insertAdjacentHTML("afterend", '<p class="jr-tip">Tap a milestone to open it.</p>');
+  const msb = [...rail.querySelectorAll(".ms")], fill = rail.querySelector(".jr-fill");
 
-  let kind = "all", year = null, open = null;
+  let kind = "all", open = null, openN = null;
   const vt = fn => (document.startViewTransition && !reduce) ? document.startViewTransition(fn) : fn();
+  function setFill() {
+    const n = openN != null ? openN : (open ? msb.findIndex(b => b.dataset.t === open) : -1);
+    if (n < 0 || getComputedStyle(fill).display === "none") { fill.style.height = "0px"; fill.style.setProperty("--o", 0); return; }
+    const b = msb[n], lr = rail.getBoundingClientRect(), br = b.getBoundingClientRect();
+    fill.style.height = Math.max(0, lr.bottom - 22 - (br.top + br.height / 2)) + "px"; fill.style.setProperty("--o", 1);
+  }
   function paint() {
-    const tiles = [...yb.children];
-    tiles.forEach(el => {
+    [...yb.children].forEach(el => {
       const t = T.find(x => x.id === el.dataset.t);
       el.hidden = kind !== "all" && t.kind !== kind;
-      const inYear = year == null || t.spans.some(s => { const it = g(s); return it.from < year + 1 && it.to >= year; });
-      el.classList.toggle("dim", !inYear);
-      el.classList.toggle("lit", year != null && inYear);
       el.classList.toggle("open", open === t.id); el.setAttribute("aria-expanded", open === t.id);
     });
-    rail.querySelectorAll(".seg-b").forEach(b => { const it = SP[b.dataset.i].it; const tile = T.find(x => x.id === b.dataset.t);
-      b.style.visibility = kind !== "all" && tile.kind !== kind ? "hidden" : "";
-      b.classList.toggle("lit", open === b.dataset.t || (year != null && it.from < year + 1 && it.to >= year)); });
-    rail.querySelectorAll(".rail-yr").forEach(b => b.setAttribute("aria-pressed", +b.dataset.y === year));
-    clr.hidden = year == null;
+    yb.classList.toggle("focus", !!open);
+    msb.forEach((b, n) => b.setAttribute("aria-current", openN != null ? n === openN : b.dataset.t === open && msb.findIndex(x => x.dataset.t === open) === n));
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === kind));
-    if (year != null) { const names = T.filter(t => t.spans.some(s => { const it = g(s); return it.from < year + 1 && it.to >= year; })).map(t => t.id === "school" ? (year < 2013.5 ? "SSC" : "HSC") : g(t.id).t);
-      cap.innerHTML = `In <b>${year}</b>: ${names.join(" · ") || "nothing listed"}`; }
-    else cap.textContent = open ? "" : "Tip: click a year on the timeline.";
+    cap.textContent = open ? "" : "Tip: tap any tile to read it.";
+    setFill();
   }
+  function bring(el) {
+    setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      if (r.top < 80 || r.top > innerHeight * .45) window.scrollTo({ top: r.top + scrollY - 90, behavior: reduce ? "auto" : "smooth" });
+      el.focus({ preventScroll: true });
+    }, reduce ? 0 : 340);
+  }
+  function openTile(id, n) {
+    const el = yb.querySelector(`.yt[data-t="${id}"]`); if (!el) return;
+    vt(() => { kind = "all"; open = id; openN = n == null ? null : n; paint(); });
+    bring(el);
+  }
+  function closeTile() { vt(() => { open = null; openN = null; paint(); }); }
   tabs.innerHTML = [["all", "All", ALL.length], ["work", "Experience", 3], ["learn", "Training", 7], ["edu", "Education", 3]].map(([k, n, c]) => `<button type="button" role="tab" data-k="${k}">${n} <i>${c}</i></button>`).join("");
-  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) vt(() => { kind = b.dataset.k; open = null; paint(); }); });
-  rail.addEventListener("click", e => {
-    const y = e.target.closest(".rail-yr"), s = e.target.closest(".seg-b");
-    if (y) vt(() => { year = year === +y.dataset.y ? null : +y.dataset.y; open = null; kind = "all"; paint(); });
-    if (s) vt(() => { year = null; kind = "all"; open = s.dataset.t; paint(); });
-  });
-  clr.onclick = () => vt(() => { year = null; paint(); });
-  function toggle(el, close) { vt(() => { year = null; open = close || open === el.dataset.t ? null : el.dataset.t; paint(); }); if (!close && open !== el.dataset.t) setTimeout(() => el.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }), 320); }
-  yb.addEventListener("click", e => { const el = e.target.closest(".yt"); if (!el) return; if (e.target.closest(".x")) return toggle(el, true); if (open === el.dataset.t) return; toggle(el); });
-  yb.addEventListener("keydown", e => { const el = e.target.closest(".yt"); if (el && (e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); toggle(el, open === el.dataset.t); } });
-  yb.addEventListener("mouseover", e => { const el = e.target.closest(".yt"); rail.querySelectorAll(".seg-b").forEach(b => b.classList.toggle("lit", (el && b.dataset.t === el.dataset.t) || open === b.dataset.t)); });
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) vt(() => { kind = b.dataset.k; open = null; openN = null; paint(); }); });
+  rail.addEventListener("click", e => { const b = e.target.closest(".ms"); if (!b) return; if (open === b.dataset.t && openN === +b.dataset.n) return closeTile(); openTile(b.dataset.t, +b.dataset.n); });
+  rail.addEventListener("mouseover", e => { const b = e.target.closest(".ms"); yb.querySelectorAll(".yt").forEach(t => t.classList.toggle("peek", !!b && t.dataset.t === b.dataset.t && !t.classList.contains("open"))); });
+  rail.addEventListener("mouseleave", () => yb.querySelectorAll(".yt.peek").forEach(t => t.classList.remove("peek")));
+  yb.addEventListener("click", e => { const el = e.target.closest(".yt"); if (!el) return; if (e.target.closest(".x")) { e.stopPropagation(); return closeTile(); } if (open === el.dataset.t) return; openTile(el.dataset.t); });
+  yb.addEventListener("keydown", e => { const el = e.target.closest(".yt"); if (el && (e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); open === el.dataset.t ? closeTile() : openTile(el.dataset.t); } if (e.key === "Escape" && open) closeTile(); });
+  yb.addEventListener("mouseover", e => { const el = e.target.closest(".yt"); msb.forEach(b => b.classList.toggle("hov", !!el && b.dataset.t === el.dataset.t)); });
+  yb.addEventListener("mouseleave", () => msb.forEach(b => b.classList.remove("hov")));
+  new ResizeObserver(setFill).observe(document.getElementById("rsRoot"));
   paint();
 })();
     })();
