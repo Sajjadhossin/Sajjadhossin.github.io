@@ -121,7 +121,7 @@
         .ct-term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#0d1420;border-bottom:1px solid #24324a;color:#8a97ad;font-size:11.5px}
         .ct-term-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.ct-term-bar i:nth-child(2){background:#febc2e}.ct-term-bar i:nth-child(3){background:#28c840}
         .ct-term-bar span{margin-left:8px}
-        .ct-term-body{padding:14px 14px 16px;min-height:200px;line-height:1.7;color:#c9d1d9;white-space:pre-wrap;overflow-wrap:anywhere}
+        .ct-term-body{padding:14px 14px 10px;height:270px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#24324a transparent;line-height:1.7;color:#c9d1d9;white-space:pre-wrap;overflow-wrap:anywhere}
         .ct-term-body .p{color:var(--color-primary)}.ct-term-body .k{color:#7ee787}.ct-term-body .s{color:#a5d6ff}.ct-term-body .c{color:#8a97ad}
         .ct-cursor{display:inline-block;width:8px;height:15px;background:#c9d1d9;vertical-align:-2px;animation:ctBlink 1s steps(1) infinite}
         @keyframes ctBlink{50%{opacity:0}}
@@ -177,7 +177,7 @@
         .ct-term-cmds button,.ct-copy,.ct-topic{width:auto}
         .ct-term-cmds button:focus-visible,.ct-copy:focus-visible,.ct-topic:focus-visible,.ct-send:focus-visible,.ct-social a:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
         @media (max-width:991px){.rn-contact-area .col-lg-5{margin-bottom:30px}}
-        @media (max-width:575px){.ct-panel{padding:20px 16px}.ct-form{grid-template-columns:minmax(0,1fr)}.ct-who h4{font-size:22px}.ct-term-body{min-height:220px;font-size:12.5px}}
+        @media (max-width:575px){.ct-panel{padding:20px 16px}.ct-form{grid-template-columns:minmax(0,1fr)}.ct-who h4{font-size:22px}.ct-term-body{height:300px;font-size:12.5px}}
         @media (prefers-reduced-motion:reduce){.ct-cursor{animation:none}.ct-send svg,.ct-social a,.ct-send.sending svg{transition:none;animation:none}}
         /* Hero: interactive network background, lead line, two buttons, scroll cue */
         #heroNet{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
@@ -510,6 +510,33 @@
         #resume .rs-cv:hover { filter: brightness(1.1); }
         #resume .rs-cv svg { width: 16px; height: 16px; }
         #resume .yt h4, #resume .yt p { margin: 0; }
+        /* Contact terminal: answers questions with the About chat's knowledge */
+        .ct-ans{white-space:normal;margin:2px 0 8px;padding-left:12px;border-left:2px solid #24324a;font-family:"Poppins",sans-serif;font-size:13.5px;line-height:1.6;color:#d3dceb}
+        .ct-ans b{color:#fff;font-weight:600}
+        .ct-ans ul{margin:4px 0;padding-left:18px}.ct-ans li{margin:0;color:#d3dceb;font-size:13.5px}
+        .ct-ans .ab-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+        .ct-ans .ab-links a{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;border:1px solid #24324a;background:#0d1420;color:#a5d6ff;font:400 12px "JetBrains Mono",ui-monospace,Menlo,monospace;text-decoration:none}
+        .ct-ans .ab-links a:hover{border-color:var(--color-primary);color:#fff}
+        .ct-ans .ab-links svg{width:13px;height:13px;flex:none}.ct-ans .ab-links small{display:none}
+        .ct-ans .ab-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+        .ct-ans .ab-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:6px;background:#0d1420;border:1px solid #24324a;color:#e8edf5}
+        .ct-ans .ab-chip img{width:14px;height:14px;object-fit:contain}
+        .ct-ans .ab-stats{display:flex;gap:16px;margin-top:6px}.ct-ans .ab-stats b{display:block;font-size:16px}.ct-ans .ab-stats span{font-size:11px;color:#8a97ad}
+        .ct-think{color:#8a97ad}.ct-think i{display:inline-block;width:5px;height:5px;margin-right:4px;border-radius:50%;background:#8a97ad;animation:ctDot 1s infinite}.ct-think i:nth-child(2){animation-delay:.15s}.ct-think i:nth-child(3){animation-delay:.3s}
+        @keyframes ctDot{50%{opacity:.2}}
+        .ct-ask{display:flex;align-items:center;gap:8px;margin:0 14px 10px;padding:8px 10px;border-radius:8px;background:#0d1420;border:1px solid #24324a;transition:border-color .2s}
+        .ct-ask:focus-within{border-color:var(--color-primary)}
+        .ct-ask label{flex:none;margin:0;color:var(--color-primary);font:500 13px "JetBrains Mono",ui-monospace,Menlo,monospace}
+        .ct-ask input{flex:1;min-width:0;width:auto;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#e8edf5;font:400 13px "JetBrains Mono",ui-monospace,Menlo,monospace}
+        .ct-ask input:focus{outline:none;border:0;box-shadow:none}
+        .ct-ask input::placeholder{color:#5f6e86}
+        .ct-ask button{flex:none;width:auto;margin:0;padding:4px 8px;border-radius:6px;border:1px solid #24324a;background:none;color:#8a97ad;font:400 11px "JetBrains Mono",ui-monospace,Menlo,monospace;cursor:pointer}
+        .ct-ask button:hover{color:#fff;border-color:var(--color-primary)}
+        .ct-term-cmds button.q{color:#7ee787}
+        .ct-send.ct-ready{box-shadow:0 0 0 0 rgba(122,162,255,.6);animation:ctReady 1.4s ease-out 3}
+        @keyframes ctReady{to{box-shadow:0 0 0 14px rgba(122,162,255,0)}}
+        .ct-fld.ct-filled input,.ct-fld.ct-filled textarea{border-color:#4cc38a !important;transition:border-color .6s}
+        @media (prefers-reduced-motion:reduce){.ct-think i,.ct-send.ct-ready{animation:none}}
     </style>
 </head>
 
@@ -952,11 +979,12 @@
                             <div class="ct-term">
                                 <div class="ct-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>sajjad@dhaka: ~</span></div>
                                 <div class="ct-term-body" id="ctTerm" aria-live="polite"><span class="p">$ </span><span class="ct-cursor"></span></div>
+                                <form class="ct-ask" id="ctAsk" autocomplete="off"><label for="ctIn">$</label><input id="ctIn" type="text" maxlength="200" placeholder="ask me anything..."><button type="submit">enter ↵</button></form>
                                 <div class="ct-term-cmds" id="ctTermCmds" aria-label="Run a command">
-                                    <button type="button" data-cmd="email">cat email</button>
+                                    <button type="button" class="q" data-q="What do you build?">ask "what do you build?"</button>
+                                    <button type="button" class="q" data-q="Are you open to work?">ask "open to work?"</button>
                                     <button type="button" data-cmd="stack">ls stack/</button>
-                                    <button type="button" data-cmd="time">date</button>
-                                    <button type="button" data-cmd="hire">./hire.sh</button>
+                                    <button type="button" data-cmd="hire">./message.sh</button>
                                 </div>
                             </div>
                             <div class="ct-who">
@@ -1104,7 +1132,7 @@
 
         //---------Start Email js intigration------
         (function () {
-            emailjs.init({
+            if (window.emailjs) emailjs.init({
                 publicKey: "mIo6N8UEW_nKCDx_8",
             });
         })();
@@ -1168,53 +1196,154 @@
                 });
             });
 
-            // Developer terminal
+            // Developer terminal: commands plus questions answered by the About chat's brain (window.SH)
             var term = document.getElementById('ctTerm'), cmds = document.getElementById('ctTermCmds');
+            var askForm = document.getElementById('ctAsk'), askIn = document.getElementById('ctIn');
             var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var PH = askIn.placeholder;
             function dhakaTime() {
                 try { return new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date()); }
                 catch (e) { return ''; }
             }
+            function escT(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
             var SCRIPTS = {
-                intro: [['whoami'], ['<span class="k">Sajjad Hossin</span> · Senior Software Engineer'], ['<span class="c"># Full stack: Angular, Next.js, Node.js, Express</span>'], ['status --now'], ['<span class="k">● open to new opportunities</span> · Dhaka (GMT+6)'], ['<span class="c"># usually replies within 24 hours</span>']],
+                intro: [['whoami'], ['<span class="k">Sajjad Hossin</span> · Senior Software Engineer'], ['<span class="c"># Full stack: Angular, Next.js, Node.js, Express</span>'], ['status --now'], ['<span class="k">● open to new opportunities</span> · Dhaka (GMT+6)'], ['<span class="c"># ask me anything below, or type help</span>']],
                 email: [['cat email'], ['<span class="s">sajjadhossin.cse@gmail.com</span>']],
-                stack: [['ls stack/'], ['<span class="s">angular/  nextjs/  typescript/  nodejs/  express/  claude-code/</span>']],
+                stack: [['ls stack/'], ['<span class="s">angular/  nextjs/  typescript/  nodejs/  express/  laravel/  mysql/  docker/  claude-code/</span>']],
                 time: [['date'], [function () { return '<span class="s">' + dhakaTime() + '</span> in Dhaka, Bangladesh'; }]],
-                hire: [['./hire.sh'], ['<span class="k">✔ Great choice.</span> Fill in the form and I\'ll reply within 24h.']]
+                help: [['help'], ['<span class="c"># just type a question in plain words, e.g. "tell me about MedBox"</span>'], ['<span class="s">message</span>  write to me, I\'ll fill the form for you'], ['<span class="s">email</span>  <span class="s">stack</span>  <span class="s">date</span>  <span class="s">cv</span>  <span class="s">clear</span>']]
             };
-            var busy = false;
+            var queue = Promise.resolve(), started = false, wiz = null, asked = 0;
             function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+            function scrollEnd() { term.scrollTop = term.scrollHeight; }
             function prompt() {
                 var l = document.createElement('div'); l.className = 'ct-prompt';
-                l.innerHTML = '<span class="p">$ </span><span class="ct-cursor"></span>'; term.appendChild(l);
+                l.innerHTML = '<span class="p">$ </span><span class="ct-cursor"></span>'; term.appendChild(l); scrollEnd();
             }
-            async function run(key, clear) {
-                if (busy) return; busy = true;
-                if (clear) term.innerHTML = '';
+            function line(html, cls) {
                 var last = term.querySelector('.ct-prompt'); if (last) last.remove();
+                var d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; term.appendChild(d);
+                while (term.children.length > 80) term.removeChild(term.firstChild);
+                scrollEnd(); return d;
+            }
+            async function typeCmd(text) {
+                var d = line('<span class="p">$ </span>'), span = document.createElement('span'), cur = document.createElement('span');
+                cur.className = 'ct-cursor'; d.appendChild(span); d.appendChild(cur);
+                for (var j = 0; j < text.length; j++) { span.textContent += text[j]; if (j % 2 === 0) await wait(38); }
+                await wait(180); cur.remove();
+            }
+            async function play(key) {
                 var steps = SCRIPTS[key];
                 for (var i = 0; i < steps.length; i++) {
-                    var line = document.createElement('div'); term.appendChild(line);
-                    if (i % 2 === 0 && key !== 'intro' || key === 'intro' && (i === 0 || i === 3)) {
-                        line.innerHTML = '<span class="p">$ </span>';
-                        var span = document.createElement('span'), cur = document.createElement('span');
-                        cur.className = 'ct-cursor'; line.appendChild(span); line.appendChild(cur);
-                        var text = steps[i][0];
-                        for (var j = 0; j < text.length; j++) { span.textContent += text[j]; await wait(55); }
-                        await wait(250); cur.remove();
-                    } else {
-                        var out = steps[i][0]; line.innerHTML = typeof out === 'function' ? out() : out; await wait(120);
-                    }
+                    var cmd = i === 0 || (key === 'intro' && i === 3);
+                    if (cmd) await typeCmd(steps[i][0]);
+                    else { var out = steps[i][0]; line(typeof out === 'function' ? out() : out); await wait(110); }
                 }
-                while (term.children.length > 9) term.removeChild(term.firstChild);
-                prompt(); busy = false;
-                if (key === 'hire') { var n = document.getElementById('contact-name'); if (n && window.innerWidth >= 992) n.focus({ preventScroll: true }); }
             }
+            function job(fn) { queue = queue.then(fn).then(function () { if (!wiz) prompt(); else scrollEnd(); }, function () { prompt(); }); return queue; }
+            function brain() { return window.SH && window.SH.brain; }
+            async function answer(q) {
+                var B = brain();
+                line('<span class="p">$ </span><span class="k">ask</span> <span class="s">"' + escT(q) + '"</span>');
+                var t = line('<span class="ct-think"><i></i><i></i><i></i></span>'); await wait(650); t.remove();
+                var r = B ? B.answer(q, 'contact') : null;
+                if (r) line(r.html, 'ct-ans');
+                else line('I don\'t have a ready answer for that here. Type <span class="s">message</span> and ask me directly, I reply within 24 hours.', 'ct-ans');
+                asked++;
+                if (asked === 2) line('<span class="c"># tip: type "message" and I\'ll fill the contact form for you</span>');
+            }
+            function continuation() {
+                var B = brain(); if (!B || !B.history.length) return false;
+                var qs = B.history.slice(-3).map(function (h) { return '"' + escT(h.q) + '"'; }).join(', ');
+                line('<span class="c"># continuing from your chat above</span>');
+                line('<span class="c"># you asked: ' + qs + '</span>');
+                line('<span class="k">→</span> ask a follow-up, or type <span class="s">message</span> to write to me about it');
+                return true;
+            }
+            /* message wizard: fills the real form, the visitor presses Send */
+            var F = { name: 'contact-name', email: 'contact-email', subject: 'subject', message: 'contact-message' };
+            var STEPS = [
+                { k: 'name', q: 'Your name?', ph: 'e.g. Jane Doe' },
+                { k: 'email', q: 'Your email, so I can reply?', ph: 'you@company.com', ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, bad: 'That email doesn\'t look right. Try again?' },
+                { k: 'subject', q: 'What is it about? 1 job · 2 freelance · 3 collaboration · 4 just saying hi, or type your own', ph: '1, 2, 3, 4 or a subject' },
+                { k: 'message', q: 'Your message?', ph: 'type your message' }
+            ];
+            var TOPICS = { '1': 'Job opportunity', '2': 'Freelance project', '3': 'Collaboration', '4': 'Just saying hi' };
+            function setField(k, v) {
+                var f = document.getElementById(F[k]); if (!f) return;
+                f.value = v; f.dispatchEvent(new Event('input', { bubbles: true }));
+                f.parentNode.classList.remove('invalid'); f.parentNode.classList.add('ct-filled');
+                if (k === 'subject') document.querySelectorAll('#contact-form .ct-topic').forEach(function (x) { x.setAttribute('aria-pressed', x.textContent === v ? 'true' : 'false'); });
+            }
+            function askStep() {
+                var st = STEPS[wiz.i];
+                line('<span class="k">?</span> ' + st.q);
+                askIn.placeholder = st.ph;
+            }
+            async function startWizard() {
+                await typeCmd('./message.sh');
+                line('<span class="c"># I\'ll fill in the form for you. Type "cancel" to stop.</span>');
+                wiz = { i: 0 };
+                var B = brain();
+                if (B && B.history.length) wiz.ctx = B.history[B.history.length - 1].q;
+                askStep();
+            }
+            async function wizardInput(v) {
+                if (/^(cancel|exit|quit|q)$/i.test(v)) { wiz = null; askIn.placeholder = PH; line('<span class="c"># cancelled</span>'); return; }
+                var st = STEPS[wiz.i];
+                line('<span class="p">› </span>' + escT(v));
+                if (st.ok && !st.ok(v)) { line('<span class="c"># ' + st.bad + '</span>'); askStep(); return; }
+                if (st.k === 'subject' && TOPICS[v]) v = TOPICS[v];
+                if (st.k === 'message' && wiz.ctx) v = v + '\n\n(I was asking: "' + wiz.ctx + '")';
+                setField(st.k, v); await wait(150);
+                wiz.i++;
+                if (wiz.i < STEPS.length) { askStep(); return; }
+                wiz = null; askIn.placeholder = PH;
+                line('<span class="k">✔ Your message is ready in the form.</span> Check it and press <b>SEND MESSAGE</b>.');
+                var send = document.getElementById('submit');
+                if (send) {
+                    send.classList.remove('ct-ready'); void send.offsetWidth; send.classList.add('ct-ready');
+                    if (window.innerWidth < 992) send.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+                }
+            }
+            function handle(v) {
+                v = v.trim(); if (!v) return;
+                if (wiz) return job(function () { return wizardInput(v); });
+                var c = v.toLowerCase().replace(/^\$\s*/, '');
+                if (/^(clear|cls)$/.test(c)) { term.innerHTML = ''; prompt(); return; }
+                if (/^(help|\?|commands|ls)$/.test(c)) return job(function () { return play('help'); });
+                if (/^(cat email|email)$/.test(c)) return job(function () { return play('email'); });
+                if (/^(ls stack\/?|stack)$/.test(c)) return job(function () { return play('stack'); });
+                if (/^(date|time)$/.test(c)) return job(function () { return play('time'); });
+                if (/^(whoami)$/.test(c)) return job(function () { return play('intro'); });
+                if (/^(\.\/)?(message|msg|hire|contact|write)(\.sh)?$/.test(c) || /^(send|write) (a |you a |me a )?message/.test(c)) return job(startWizard);
+                return job(function () { return answer(v); });
+            }
+            askForm.addEventListener('submit', function (e) { e.preventDefault(); var v = askIn.value; askIn.value = ''; started = true; handle(v); });
+            cmds.addEventListener('click', function (e) {
+                var b = e.target.closest('button'); if (!b) return; started = true;
+                if (b.dataset.q) return handle(b.dataset.q);
+                if (b.dataset.cmd === 'hire') return handle('message');
+                handle(b.dataset.cmd);
+            });
+            function boot() {
+                if (started) return; started = true; term.innerHTML = '';
+                job(async function () { await play('intro'); continuation(); });
+            }
+            /* From the About chat: "Message me here" jumps here and picks up the conversation */
+            term.addEventListener('click', function (e) {
+                var a = e.target.closest('a[href="#contacts"]'); if (!a) return;
+                e.preventDefault(); started = true; handle('message');
+            });
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest('#about a[href="#contacts"]'); if (!a) return;
+                if (!started) { boot(); return; }
+                job(async function () { continuation(); });
+            });
             if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); run('intro', true); } }, { threshold: 0.4 });
+                var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); boot(); } }, { threshold: 0.4 });
                 io.observe(term);
-            } else { run('intro', true); }
-            cmds.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) run(b.dataset.cmd, false); });
+            } else { boot(); }
         })();
 
         //---------End Email js intigration------
@@ -1381,7 +1510,7 @@
             return '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + I[icon] + label + (note ? '<small>' + note + '</small>' : '') + '</a>';
         }
         var CONTACT = '<div class="ab-links">' + link('mail', EMAIL, 'mailto:' + EMAIL, 'Email') + link('phone', PHONE, 'tel:' + PHONE, 'Phone') +
-            link('li', 'linkedin.com/in/sajjad-hossin', LI, 'LinkedIn') + link('gh', 'github.com/Sajjadhossin', GH, 'GitHub') + '</div>';
+            link('li', 'linkedin.com/in/sajjad-hossin', LI, 'LinkedIn') + link('gh', 'github.com/Sajjadhossin', GH, 'GitHub') + link('send', 'Message me here', '#contacts', 'Form') + '</div>';
         var CVLINK = '<div class="ab-links">' + link('file', 'Download my CV (PDF)', CV, 'PDF') + '</div>';
 
         /* ---------- Knowledge base: everything on this site, matched by keywords ---------- */
@@ -1437,7 +1566,7 @@
             P('summit', 'Bangladesh Startup Summit', ['startup summit', 'startup', 'summit', 'investor'], 'Web Application', 'Laravel (Inertia), Vue.js, Tailwind CSS', 'a networking platform where startups and investors create profiles and schedule meetings.', ''),
             P('covid', 'COVID-24/7', ['covid', 'corona', 'ambulance', 'hospital'], 'Web Application', 'Angular, TypeScript, Tailwind CSS', 'a web app bringing together COVID-19 information and services, like hospital info and emergency ambulances.', ''),
             { id: 'contact', q: 'How can I contact you?', kick: 'Contact', keys: ['contact', 'email', 'e-mail', 'mail', 'phone', 'number', 'call', 'whatsapp', 'reach', 'linkedin', 'social', 'message you', 'talk to you', 'connect', 'যোগাযোগ', 'নাম্বার', 'ফোন'], follow: ['cv', 'hire'],
-              a: 'Sure! Here\'s how to reach me. I usually reply within <b>24 hours</b>.' + CONTACT + '<div class="ab-links">' + link('ext', 'Or use the contact form', '#contacts') + '</div>' },
+              a: 'Sure! Here\'s how to reach me. I usually reply within <b>24 hours</b>.' + CONTACT },
             { id: 'cv', q: 'Can I see your CV?', kick: 'CV', keys: ['cv', 'resume', 'résumé', 'download', 'pdf'], follow: ['exp', 'contact'],
               a: 'Of course. Here\'s my latest CV:' + CVLINK },
             { id: 'hire', node: 'me', q: 'Are you open to work?', kick: 'Let\'s talk', keys: ['hire', 'hiring', 'available', 'availability', 'opportunit', 'freelance', 'job', 'recruit', 'open to', 'remote', 'relocat', 'work together', 'work with you', 'collaborat', 'offer', 'vacancy'], follow: ['cv', 'rate'],
@@ -1475,6 +1604,18 @@
             });
             return best;
         }
+
+        /* Shared brain: the Contact terminal asks the same questions */
+        var HISTORY = [];
+        function brainAnswer(q, from) {
+            var e = match(q);
+            if (e) { HISTORY.push({ id: e.id, q: q, from: from }); return { id: e.id, html: e.a }; }
+            for (var i = 0; i < TALK.length; i++) if (TALK[i].test.test(q)) return { id: TALK[i].id, html: TALK[i].a() };
+            HISTORY.push({ id: null, q: q, from: from });
+            return null;
+        }
+        window.SH = window.SH || {};
+        window.SH.brain = { answer: brainAnswer, history: HISTORY };
 
         /* ---------- Map ---------- */
         var NODES = [
@@ -1598,6 +1739,7 @@
             if (!e || busy) return;
             if (e.node) select(e.node, e.lights);
             Array.prototype.forEach.call(qs.children, function (b) { b.classList.toggle('lit', b.dataset.id === e.id); });
+            HISTORY.push({ id: e.id, q: typed || e.q, from: 'about' });
             reply(typed ? esc(typed) : e.q, e.a, e, e.follow);
             setTimeout(function () { markExplored(els[e.id] ? e.id : (e.id === 'bio' ? 'me' : null)); }, reduce ? 0 : 1050);
         }
@@ -1612,6 +1754,7 @@
             var e = match(v);
             if (e) { ask(e, v); return; }
             for (var i = 0; i < TALK.length; i++) if (TALK[i].test.test(v)) { reply(esc(v), TALK[i].a(), null, TALK[i].follow); return; }
+            HISTORY.push({ id: null, q: v, from: 'about' });
             reply(esc(v), 'Good question! I don\'t have a ready answer for that one here. Try one of these, or message me directly and I\'ll reply within 24 hours.' + CONTACT, null, ['projects', 'exp']);
         });
 
