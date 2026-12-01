@@ -423,6 +423,93 @@
             #portfolio .px-body p { font-size: 15px; }
         }
         @media (prefers-reduced-motion: reduce) { #portfolio .px-shot img, #portfolio .px-body { animation: none; } }
+        /* Resume: bento + time rail */
+        #resume .rs { container-type: inline-size; --flat: #141d2d; --deep: #0a0f18; --card: linear-gradient(145deg, #131c2b, #182234); --shadow: 10px 10px 19px #0a0f18, -10px -10px 19px #1c2638; --line: #24324a; --line-2: #2f4266; --fg: #e8edf5; --light: #d3dceb; --body: #a9b6ca; --muted: #8a97ad; --accent: #7aa2ff; --cyan: #38bdf8; --good: #4cc38a; --head: "Montserrat", "Poppins", sans-serif; --site: "Poppins", sans-serif; --mono: ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--body); }
+        #resume .rs button { width: auto; }
+        #resume .rs li { margin: 0; }
+        #resume .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        #resume .tabs button { width: auto; margin: 0; display: inline-flex; gap: 8px; align-items: center; background: var(--flat); border: 1px solid var(--line); color: var(--body); font-size: 13.5px; padding: 8px 14px; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+        #resume .tabs button i { font-style: normal; font-size: 11px; background: var(--deep); color: var(--fg); padding: 0 7px; border-radius: 6px; }
+        #resume .tabs button[aria-selected="true"] { background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff; border-color: transparent; }
+        #resume .tabs button[aria-selected="true"] i { background: rgba(255,255,255,.2); }
+        @container (max-width: 520px) { #resume .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px; }#resume .tabs button { flex: none; }  }
+        #resume .ly { display: grid; grid-template-columns: minmax(0,1fr) 120px; gap: 22px; align-items: start; }
+        #resume .ly-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+        #resume .cap { font-size: 13px; color: var(--muted); min-height: 1.6em; }
+        #resume .cap b { color: var(--fg); font-weight: 600; }
+        #resume .yb { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); grid-auto-flow: row dense; gap: 14px; }
+        #resume .yt { position: relative; width: 100%; margin: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--card); box-shadow: var(--shadow); border-radius: 18px; padding: 18px; border: 1px solid transparent; display: grid; gap: 8px; align-content: start; transition: opacity .35s, filter .35s, border-color .25s, transform .25s; overflow: hidden; }
+        #resume .yt::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--kc); opacity: .9; }
+        #resume .yt:hover { transform: translateY(-3px); border-color: var(--line-2); }
+        #resume .yt.lit { border-color: color-mix(in srgb, var(--kc) 60%, transparent); }
+        #resume .yt.dim { opacity: .28; filter: saturate(.3); }
+        #resume .yt.w2 { grid-column: span 2; }
+        #resume .yt.big { grid-column: span 2; grid-row: span 2; background: radial-gradient(120% 80% at 100% 0%, rgba(61,111,232,.26), transparent 60%), linear-gradient(145deg, #131c2b, #182234); }
+        #resume .yt .yr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        #resume .yt .yr code { font: 500 11px var(--mono); color: var(--light); background: var(--deep); border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; }
+        #resume .yt .yr .kd { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--kc); font-weight: 600; }
+        #resume .yt h4 { font: 600 16px var(--site); color: var(--fg); }
+        #resume .yt .org { font-size: 12.5px; color: var(--body); }
+        #resume .yt .te { font-size: 13px; color: var(--body); }
+        #resume .yt.big .hero { display: flex; gap: 14px; align-items: center; }
+        #resume .yt.big img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #3d6fe8; }
+        #resume .yt.big h4 { font: 700 22px var(--head); }
+        #resume .yt.big .org { color: var(--accent); font-size: 13.5px; }
+        #resume .yt .more { font-size: 12px; color: var(--cyan); margin-top: auto; }
+        #resume .yt .full { display: none; gap: 12px; }
+        #resume .yt.open { grid-column: 1 / -1; grid-row: auto; cursor: default; border-color: color-mix(in srgb, var(--kc) 60%, transparent); }
+        #resume .yt.open:hover { transform: none; }
+        #resume .yt.open .full { display: grid; }
+        #resume .yt.open .te, #resume .yt.open .more, #resume .yt.open .pv { display: none; }
+        #resume .yt .x { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; margin: 0; border-radius: 8px; border: 1px solid var(--line-2); background: var(--flat); color: var(--fg); display: none; place-items: center; cursor: pointer; font-size: 16px; }
+        #resume .yt.open .x { display: grid; }
+        #resume .yt.open .yr { padding-right: 40px; }
+        #resume .pv { display: grid; gap: 5px; margin: 4px 0 0; padding: 0; list-style: none; }
+        #resume .pv li { font-size: 13px; color: var(--light); padding-left: 14px; position: relative; }
+        #resume .pv li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); }
+        #resume .dgrid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+        #resume .dgrid2 > div { background: var(--deep); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 6px; }
+        #resume .dgrid2 b { color: var(--fg); font-size: 14px; }
+        #resume .dgrid2 small { color: var(--muted); font-size: 12px; }
+        #resume .rail { position: sticky; top: 100px; background: var(--flat); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; display: grid; gap: 8px; }
+        #resume .rail .rh { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; }
+        #resume .rail-in { position: relative; height: 420px; }
+        #resume .rail-yr { position: absolute; left: 0; width: 44px; margin: 0; transform: translateY(-50%); background: none; border: 0; padding: 2px 0; font: 500 11px var(--mono); color: var(--muted); cursor: pointer; text-align: left; border-radius: 4px; }
+        #resume .rail-yr:hover, #resume .rail-yr[aria-pressed="true"] { color: #fff; }
+        #resume .rail-yr[aria-pressed="true"]::after { content: ""; position: absolute; left: 36px; top: 50%; width: 10px; height: 2px; background: var(--cyan); }
+        #resume .rail-ln { position: absolute; left: 48px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+        #resume .seg-b { position: absolute; width: 9px; border-radius: 5px; background: var(--kc); opacity: .55; transition: opacity .3s, box-shadow .3s, transform .3s; cursor: pointer; border: 0; padding: 0; margin: 0; }
+        #resume .seg-b.lit { opacity: 1; box-shadow: 0 0 12px var(--kc); transform: scaleX(1.25); }
+        #resume .rail-now { position: absolute; left: 44px; width: 10px; height: 10px; border-radius: 50%; background: var(--good); transform: translateY(-50%); box-shadow: 0 0 0 4px rgba(76,195,138,.2); }
+        #resume .rail .clr { width: 100%; margin: 0; font-size: 11.5px; padding: 5px; border-radius: 8px; background: var(--deep); border: 1px solid var(--line); color: var(--body); cursor: pointer; }
+        #resume .rail .clr[hidden] { display: none; }
+        @container (max-width: 860px) { #resume .yb { grid-template-columns: repeat(2, minmax(0,1fr)); }  }
+        @container (max-width: 760px) {
+        #resume .ly { grid-template-columns: minmax(0,1fr); }
+        #resume .rail { order: -1; position: static; padding: 10px 12px; }
+        #resume .rail-in { height: 64px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+        #resume .rail-tr { position: relative; width: 460px; height: 64px; }
+        #resume .rail-yr { transform: translateX(-50%); width: auto; text-align: center; }
+        #resume .rail-yr[aria-pressed="true"]::after { left: 50%; top: -4px; width: 2px; height: 8px; }
+        #resume .rail-ln { display: none; }
+        #resume .rail-now { transform: translate(-50%, -50%); }
+        #resume .rail .rh { display: none; }
+        }
+        @container (max-width: 520px) { #resume .yb { grid-template-columns: minmax(0,1fr); }#resume .yt.w2, #resume .yt.big { grid-column: auto; grid-row: auto; }#resume .dgrid2 { grid-template-columns: minmax(0,1fr); }  }
+        #resume .yt[hidden] { display: none; }
+        #resume .rail-tr { position: relative; height: 100%; }
+        @container (max-width: 760px) { #resume .rail-tr { height: 64px; }  }
+        #resume .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        #resume .chip { font-size: 12px; padding: 3px 9px; border-radius: 7px; background: var(--deep); border: 1px solid var(--line); color: var(--fg); }
+        #resume .bl { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+        #resume .bl li { position: relative; margin: 0; padding-left: 16px; font-size: 14.5px; color: var(--light); line-height: 1.6; }
+        #resume .bl li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+        #resume .bl b { color: #fff; font-weight: 600; }
+        #resume .rs-foot { display: flex; justify-content: center; margin-top: 30px; }
+        #resume .rs-cv { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 14px; background: linear-gradient(135deg, #3d6fe8, #2a56c9); color: #fff !important; text-decoration: none; }
+        #resume .rs-cv:hover { filter: brightness(1.1); }
+        #resume .rs-cv svg { width: 16px; height: 16px; }
+        #resume .yt h4, #resume .yt p { margin: 0; }
     </style>
 </head>
 
@@ -833,399 +920,14 @@
                     </div>
                 </div>
                 <div class="row mt--45">
-                    <div class="col-lg-12">
-                        <ul class="rn-nav-list nav nav-tabs" id="myTabs" role="tablist">
-                            <li class="nav-item">
-                                <a class="nav-link active" id="experience-tab" data-bs-toggle="tab" href="#experience" role="tab" aria-controls="experience" aria-selected="true">Experience</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" id="training-tab" data-bs-toggle="tab" href="#training" role="tab" aria-controls="training" aria-selected="true">Training & Certification</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" id="education-tab" data-bs-toggle="tab" href="#education" role="tab" aria-controls="education" aria-selected="false">Education</a>
-                            </li>
-                        </ul>
-
-                        <!-- Start Tab Content Wrapper  -->
-                        <div class="rn-nav-content tab-content" id="myTabContents">
-                            <!-- Start Single Tab Experience -->
-                            <div class="tab-pane fade show active" id="experience" role="tabpanel" aria-labelledby="experience-tab">
-                                <div class="personal-experience-inner mt--40">
-                                    <div class="row">
-                                        <!-- Start Skill List Area 2nd  -->
-                                        <div class="col-12 mt_md--60 mt_sm--60">
-                                            <div class="content">
-                                                <h4 class="maintitle">Job Experience</h4>
-                                                <div class="experience-list">
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Senior Software Engineer (Full Stack)</h4>
-                                                                    <span><a href="https://pulsetechltd.com/" target="_blank">PulseTech Ltd.</a> (08/2021 - Present)</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>5+ Years</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description"><b>Skills:</b> Angular, Next.js, React, Node.js, Express.js, Laravel, MySQL, TypeScript, NG-ZORRO, Tailwind CSS, Docker, CI/CD, Claude Code, OpenAI Codex, AI Agents</span>
-                                                            <ul>
-                                                                <li class="description">Lead full stack development of <b>MedBox</b>, a B2B medicine supply-chain platform: Angular + NG-ZORRO admin on a Laravel/PHP API, with Docker, queue workers and database migrations.</li>
-                                                                <li class="description">Architected a shared reporting module for the MedBox admin and set the UI standards the team follows for business reports.</li>
-                                                                <li class="description">Build <b>MediPOS</b>, a pharmacy POS web app (Angular): sales, inventory, invoices and B2B purchase flows connected to MedBox.</li>
-                                                                <li class="description">Built Laravel products end to end: <b>MediCart</b> (B2C online pharmacy, Blade) and <b>Techno Drugs Ltd.</b> (pharma site with a custom admin panel, Inertia.js + Vue.js).</li>
-                                                                <li class="description">Built the <b>PulseTech website v3</b> (Next.js, React, three.js 3D animation) with a careers module, admin panel and database.</li>
-                                                                <li class="description">Own the git workflow and releases: repository management, code review, CI, develop &rarr; main merges, versioned releases, production builds and live deployments.</li>
-                                                                <li class="description">Work AI-first with Claude Code, OpenAI Codex and AI agents for implementation, refactoring, code review and debugging; introduced AI-assisted workflows to the team.</li>
-                                                                <li class="description">Lead and mentor junior developers through task planning, code reviews and shared coding standards, with attention to cross-browser compatibility and performance.</li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Junior Web Developer</h4>
-                                                                    <span><a href="https://meenabazaronline.com/" target="_blank">Gemcon Group | MeenaClick</a> (08/2020 - 07/2021)</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>1 Year</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description"><b>Skills:</b> Angular, TypeScript, Tailwind CSS, HTML, SCSS, CSS</span>
-                                                            <ul>
-                                                                <li class="description">
-                                                                    Developed the MeenaClick V3 Angular e-commerce platform and admin dashboard for a major retail chain.
-                                                                </li>
-                                                                <li class="description">
-                                                                    Built interactive prototypes and UI mockups for new features, improving UX and interface consistency.
-                                                                </li>
-                                                            </ul>
-                                                    </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Asst. Project Manager Intern</h4>
-                                                                    <span>SR Institute of Design (08/2019 - 12/2019)</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>4 Months</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description"><b>Skills:</b> HTML, CSS, JavaScript, jQuery, Bootstrap, WordPress</span>
-                                                                <ul>
-                                                                    <li class="description">
-                                                                        Designed & developed multiple responsive websites.
-                                                                    </li>
-                                                                    <li class="description">
-                                                                        Conducted website testing and debugging to ensure optimal performance.
-                                                                    </li>
-                                                                    <li class="description">
-                                                                        Maintained and updated existing websites to improve functionality and user experience.
-                                                                    </li>
-                                                                </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Skill List Area  -->
-                                    </div>
-                                </div>
+                    <div class="col-12">
+                        <div class="rs" id="rsRoot">
+                            <div class="ly-top"><div class="tabs" role="tablist" id="yTabs" aria-label="Filter resume"></div><div class="cap" id="yCap" aria-live="polite"></div></div>
+                            <div class="ly">
+                                <div class="yb" id="yb"></div>
+                                <aside class="rail" aria-label="Years"><div class="rh">Timeline</div><div class="rail-in"><div class="rail-tr" id="yRail"></div></div><button type="button" class="clr" id="yClr" hidden>Show all</button></aside>
                             </div>
-                            <!-- End Single Tab Experience-->
-
-                            <!-- Start Single Tab Training & Certification  -->
-                            <div class="tab-pane fade single-tab-area" id="training" role="tabpanel" aria-labelledby="training-tab">
-                                <div class="personal-experience-inner mt--40">
-                                    <div class="row">
-                                        <!-- Start Training List Area  -->
-                                        <div class="col-12">
-                                            <div class="content">
-                                                <h4 class="maintitle">Training & Certification</h4>
-                                                <div class="experience-list">
-
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>AI Workshop with Alex Millar</h4>
-                                                                    <span>AImHuge</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>2025</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description">Topic: AI Agents, Claude Code, AI-Assisted Development</span>
-                                                            <ul class="description">
-                                                                <li class="description">
-                                                                    <strong>AI Agents:</strong> Hands-on training in building and working with AI agents.
-                                                                </li>
-                                                                <li class="description">
-                                                                    <strong>Claude Code:</strong> Practical use of Claude Code for real development tasks.
-                                                                </li>
-                                                                <li class="description">
-                                                                    <strong>AI Tooling:</strong> Applying modern AI tools to real-world development workflows.
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Node.js Fundamentals</h4>
-                                                                    <span>One Year Academy</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>2 Months</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description">Topic: Node.js, Express.js, Mongoose, MongoDB</span>
-                                                            <ul class="description">
-                                                                <li class="description">
-                                                                    <strong>Node.js Fundamentals:</strong> Understand Node.js, V8, asynchronous programming, and
-                                                                    npm.
-                                                                </li>
-                                                                <li class="description">
-                                                                    <strong>Server-Side Development:</strong> Build Node.js servers, handle requests, and
-                                                                    implement routing and security.
-                                                                </li>
-                                                                <li class="description">
-                                                                    <strong>Data Manipulation:</strong> Efficiently manipulate data, including sorting,
-                                                                    searching, and API integration.
-                                                                </li>
-                                                                <li class="description"><strong>Building Applications:</strong> Create user authentication,
-                                                                    session management, dashboards, and forms.
-                                                                </li>
-                                                                <li class="description"><strong>Advanced Techniques:</strong> Build robust apps with background
-                                                                    tasks, logging, error handling, and testing.
-                                                                </li>
-                                                                <li class="description"><strong>Performance Optimization:</strong> Optimize performance for
-                                                                    speed and efficiency.
-                                                                </li>
-                                                                <li class="description"><strong>Real-World Projects:</strong> Build a Todo app and a Blog site.
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Google UI/UX Design Professional Certificate</h4>
-                                                                    <span>Coursera</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>6 Months</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description">Topic: UI/UX Design Process, Figma</span>
-                                                            <ul>
-                                                                <li class="description">
-                                                                    Start the UX Design Process: Empathize, Define, and Ideate
-                                                                </li>
-                                                                <li class="description">
-                                                                    Foundations of User Experience (UX) Design
-                                                                </li>
-                                                                <li class="description">
-                                                                    Conduct UX Research and Test Early Concepts
-                                                                </li>
-                                                                <li class="description">
-                                                                    Build Wireframes and Low-Fidelity Prototypes
-                                                                </li>
-                                                                <li class="description">
-                                                                    Create High-Fidelity Designs and Prototypes in Figma
-                                                                </li>
-                                                                <li class="description">
-                                                                    Build Dynamic User Interfaces (UI) for Websites
-                                                                </li>
-                                                                <li class="description">
-                                                                    Design a User Experience for Social Good & Prepare for Jobs
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Web Design</h4>
-                                                                    <span>SR Institute of Design</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>4 Months</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description">Topic: HTML5, CSS3, Bootstrap, WordPress</span>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Web Development</h4>
-                                                                    <span>Creative IT Institute</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>4 Months</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description">Topic: Python, Django</span>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Graphics Design</h4>
-                                                                    <span>BASIS Institute of Technology & Management (BITM)</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>4 Months</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description">Topic: Adobe Photoshop, Adobe Illustrator</span>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                                    
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Microsoft - Young Bangla Internship Program</h4>
-                                                                    <span>Microsoft Bangladesh Limited</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>1 Month</span>
-                                                                </div>
-                                                            </div>
-                                                            <p class="description">
-                                                                The internship consisted of three sessions and a demo pitch. Our team (The Change Makers) was selected among 35 of around 200 teams and reached the top 10 at the final pitch with our project "VOICE COMMENT".
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Training List Area  -->
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- End Single Tab  Training & Certification-->
-                            
-                            <!-- Start Single Tab Education -->
-                            <div class="tab-pane fade single-tab-area" id="education" role="tabpanel" aria-labelledby="education-tab">
-                                <div class="personal-experience-inner mt--40">
-                                    <div class="row">
-                                        <!-- Start Education List Area  -->
-                                        <div class="col-12">
-                                            <div class="content">
-                                                <h4 class="maintitle">Education</h4>
-                                                <div class="experience-list">
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>B.Sc. in CSE </h4>
-                                                                    <span>Northern University Bangladesh (2016 - 2019)</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>3.00/4.00</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="description">EXTRA CURRICULAR ACTIVITIES:</span>
-                                                            <ul>
-                                                                <li class="description">Participated in Competitive Programming Contest and Project Showcasing
-                                                                    at NUB CSE DAY 2019.</li>
-                                                                <li class="description">Former President, NUB Computer Club.</li>
-                                                                <li class="description">Organizer & Student Convener, NUB CSE DAY 2019.</li>
-                                                                <li class="description">Former Organizing Secretary, NUB Innovators Club</li>
-                                                                <li class="description">Past Campus Ambassador for Young Bangla and Creative IT Institute</li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Higher Secondary Certificate</h4>
-                                                                    <span>Bir Shrestha Noor Mohammad Public College (2013 - 2015)</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>5.00/5.00</span>
-                                                                </div>
-                                                            </div>
-                                                            <ul>
-                                                                <li class="description">Achieved Golden GPA 5 in HSC exam and received the Student Golden A+ Crest Award</li>
-                                                                <li class="description">Member of the Science Club at BNMPC</li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                    <!-- Start Single List  -->
-                                                    <div class="resume-single-list">
-                                                        <div class="inner">
-                                                            <div class="heading">
-                                                                <div class="title">
-                                                                    <h4>Secondary School Certificate</h4>
-                                                                    <span>Pirojpur Government High School (2006 - 2013)</span>
-                                                                </div>
-                                                                <div class="date-of-time">
-                                                                    <span>5.00/5.00</span>
-                                                                </div>
-                                                            </div>
-                                                            <ul>
-                                                                <li class="description">Achieved Golden GPA 5 in SSC exam and received the Student Golden A+ Crest Award</li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <!-- End Single List  -->
-                                        
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Education List Area  -->
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- End Single Tab Education -->
+                            <div class="rs-foot"><a class="rs-cv" href="assets/cv/Sajjad_Hossin_Senior_Software_Engineer_CV.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download full CV</a></div>
                         </div>
                     </div>
                 </div>
@@ -2037,6 +1739,138 @@
         stage.addEventListener('touchstart', function (e) { if (e.target.closest('.px-shot')) sx = e.touches[0].clientX; }, { passive: true });
         stage.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1), true); });
         renderList(); show(0, false);
+    })();
+    </script>
+    <script>
+    /* Resume: bento + time rail */
+    (function () {
+    if (!document.getElementById("rsRoot")) return;
+/* Resume data, word for word from the live site */
+const WORK = [
+  { id: "pulse", kind: "work", t: "Senior Software Engineer (Full Stack)", org: "PulseTech Ltd.", when: "08/2021 – Present", dur: "5+ years", from: 2021.6, to: 2026.9, now: true,
+    tease: "Leading MedBox and MediPOS end to end, working AI-first and mentoring the team.",
+    skills: ["Angular","Next.js","React","Node.js","Express.js","Laravel","MySQL","TypeScript","NG-ZORRO","Tailwind CSS","Docker","CI/CD","Claude Code","OpenAI Codex","AI Agents"],
+    pts: ["Lead full stack development of <b>MedBox</b>, a B2B medicine supply-chain platform: Angular + NG-ZORRO admin on a Laravel/PHP API, with Docker, queue workers and database migrations.",
+      "Architected a <b>shared reporting module</b> for the MedBox admin and set the UI standards the team follows for business reports.",
+      "Build <b>MediPOS</b>, a pharmacy POS web app (Angular): sales, inventory, invoices and B2B purchase flows connected to MedBox.",
+      "Built Laravel products end to end: <b>MediCart</b> (B2C online pharmacy, Blade) and <b>Techno Drugs Ltd.</b> (pharma site with a custom admin panel, Inertia.js + Vue.js).",
+      "Built the <b>PulseTech website v3</b> (Next.js, React, three.js 3D animation) with a careers module, admin panel and database.",
+      "Own the git workflow and releases: repository management, code review, CI, develop → main merges, versioned releases, production builds and live deployments.",
+      "Work <b>AI-first</b> with Claude Code, OpenAI Codex and AI agents for implementation, refactoring, code review and debugging; introduced AI-assisted workflows to the team.",
+      "Lead and <b>mentor junior developers</b> through task planning, code reviews and shared coding standards, with attention to cross-browser compatibility and performance."] },
+  { id: "gemcon", kind: "work", t: "Junior Web Developer", org: "Gemcon Group | MeenaClick", when: "08/2020 – 07/2021", dur: "1 year", from: 2020.6, to: 2021.55,
+    tease: "Built the MeenaClick V3 e-commerce platform for a major retail chain.",
+    skills: ["Angular","TypeScript","Tailwind CSS","HTML","SCSS","CSS"],
+    pts: ["Developed the <b>MeenaClick V3</b> Angular e-commerce platform and admin dashboard for a major retail chain.", "Built interactive prototypes and UI mockups for new features, improving UX and interface consistency."] },
+  { id: "sr", kind: "work", t: "Asst. Project Manager Intern", org: "SR Institute of Design", when: "08/2019 – 12/2019", dur: "4 months", from: 2019.6, to: 2019.95,
+    tease: "Where it started: responsive websites, testing and maintenance.",
+    skills: ["HTML","CSS","JavaScript","jQuery","Bootstrap","WordPress"],
+    pts: ["Designed & developed multiple responsive websites.", "Conducted website testing and debugging to ensure optimal performance.", "Maintained and updated existing websites to improve functionality and user experience."] },
+];
+const LEARN = [
+  { id: "ai", kind: "learn", t: "AI Workshop with Alex Millar", org: "AImHuge", when: "2025", dur: "Workshop", from: 2025.3, to: 2025.55, tease: "AI agents, Claude Code and AI-assisted development.",
+    skills: ["AI Agents","Claude Code","AI Tooling"], pts: ["<b>AI Agents:</b> hands-on training in building and working with AI agents.", "<b>Claude Code:</b> practical use of Claude Code for real development tasks.", "<b>AI Tooling:</b> applying modern AI tools to real-world development workflows."] },
+  { id: "ux", kind: "learn", t: "Google UI/UX Design Professional Certificate", org: "Coursera", when: "6 months", dur: "6 months", tease: "The full UX process, from research to high-fidelity Figma prototypes.",
+    skills: ["UX Research","Wireframes","Figma","Prototyping"], pts: ["Start the UX design process: empathize, define and ideate.", "Conduct UX research and test early concepts.", "Build wireframes, low- and high-fidelity prototypes in Figma.", "Build dynamic user interfaces for websites."] },
+  { id: "node", kind: "learn", t: "Node.js Fundamentals", org: "One Year Academy", when: "2 months", dur: "2 months", tease: "Servers, auth, data and testing with Node.js, Express and MongoDB.",
+    skills: ["Node.js","Express.js","Mongoose","MongoDB"], pts: ["Node.js, V8, asynchronous programming and npm.", "Servers, routing, security, authentication and sessions.", "Background tasks, logging, error handling, testing and performance.", "Real projects: a Todo app and a Blog site."] },
+  { id: "ms", kind: "learn", t: "Microsoft – Young Bangla Internship Program", org: "Microsoft Bangladesh Limited", when: "1 month", dur: "1 month", tease: "Top 10 of ~200 teams with our project \"VOICE COMMENT\".",
+    skills: ["Pitching","Teamwork"], pts: ["Three sessions and a demo pitch.", "Our team (The Change Makers) was selected among 35 of around 200 teams and reached the <b>top 10</b> at the final pitch with \"VOICE COMMENT\"."] },
+  { id: "wd", kind: "learn", t: "Web Design", org: "SR Institute of Design", when: "4 months", dur: "4 months", tease: "HTML5, CSS3, Bootstrap and WordPress.", skills: ["HTML5","CSS3","Bootstrap","WordPress"], pts: ["Responsive web design with HTML5, CSS3, Bootstrap and WordPress."] },
+  { id: "dev", kind: "learn", t: "Web Development", org: "Creative IT Institute", when: "4 months", dur: "4 months", tease: "Python and Django.", skills: ["Python","Django"], pts: ["Web development with Python and Django."] },
+  { id: "gfx", kind: "learn", t: "Graphics Design", org: "BASIS Institute of Technology & Management (BITM)", when: "4 months", dur: "4 months", tease: "Adobe Photoshop and Illustrator.", skills: ["Photoshop","Illustrator"], pts: ["Graphic design with Adobe Photoshop and Adobe Illustrator."] },
+];
+const EDU = [
+  { id: "bsc", kind: "edu", t: "B.Sc. in CSE", org: "Northern University Bangladesh", when: "2016 – 2019", dur: "CGPA 3.00 / 4.00", from: 2016, to: 2019.5, tease: "Computer science, plus leading the university's computer club.",
+    skills: ["Competitive Programming","Leadership","Event Organizing"], pts: ["Participated in the Competitive Programming Contest and Project Showcasing at NUB CSE DAY 2019.", "Former <b>President</b>, NUB Computer Club.", "Organizer & Student Convener, NUB CSE DAY 2019.", "Former Organizing Secretary, NUB Innovators Club.", "Past Campus Ambassador for Young Bangla and Creative IT Institute."] },
+  { id: "hsc", kind: "edu", t: "Higher Secondary Certificate", org: "Bir Shrestha Noor Mohammad Public College", when: "2013 – 2015", dur: "GPA 5.00 / 5.00", from: 2013.5, to: 2015.5, tease: "Golden GPA 5 and the Golden A+ Crest Award.",
+    skills: ["Science"], pts: ["Achieved Golden GPA 5 in the HSC exam and received the Student Golden A+ Crest Award.", "Member of the Science Club at BNMPC."] },
+  { id: "ssc", kind: "edu", t: "Secondary School Certificate", org: "Pirojpur Government High School", when: "2006 – 2013", dur: "GPA 5.00 / 5.00", from: 2013, to: 2013.4, tease: "Golden GPA 5 and the Golden A+ Crest Award.",
+    skills: ["Science"], pts: ["Achieved Golden GPA 5 in the SSC exam and received the Student Golden A+ Crest Award."] },
+];
+const COL = { work: "#7aa2ff", edu: "#4cc38a", learn: "#a78bfa" };
+const KIND = { work: "Work", edu: "Education", learn: "Training" };
+const bl = a => `<ul class="bl">${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+const chips = a => `<div class="chips">${a.map(x => `<span class="chip">${x}</span>`).join("")}</div>`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GROUPS = { work: WORK, learn: LEARN, edu: EDU };
+const TABN = { work: "Experience", learn: "Training & Certification", edu: "Education" };
+const ALL = [...WORK, ...LEARN, ...EDU];
+const esc = s => s.replace(/<[^>]+>/g, "");
+
+/* ===== Y: bento + time rail ===== */
+(() => {
+  const yb = document.getElementById("yb"), rail = document.getElementById("yRail"), tabs = document.getElementById("yTabs"), cap = document.getElementById("yCap"), clr = document.getElementById("yClr");
+  const g = id => ALL.find(i => i.id === id);
+  const prev = it => `<ul class="pv">${it.pts.slice(0, 2).map(p => `<li>${esc(p).split(/[:,(]/)[0].trim()}</li>`).join("")}</ul>`;
+  const detail = it => `<div class="full">${bl(it.pts)}${chips(it.skills)}</div>`;
+  const T = [
+    { id: "pulse", cls: "big", kind: "work", spans: ["pulse"], html: it => `<div class="yr"><span class="kd">Now · Work</span><code>${it.when}</code></div><div class="hero"><img src="assets/images/slider/sajjad-hossin-profile-v3-640.webp" alt=""><div><h4>${it.t}</h4><div class="org">${it.org}</div></div></div><p class="te">${it.tease}</p><ul class="pv"><li>Lead MedBox and MediPOS end to end</li><li>Own git workflow, CI and live releases</li><li>AI-first with Claude Code, Codex and AI agents</li><li>Mentor junior developers</li></ul><span class="more">Open all 8 highlights →</span>${detail(it)}` },
+    { id: "gemcon", cls: "w2", kind: "work", spans: ["gemcon"] },
+    { id: "bsc", cls: "w2", kind: "edu", spans: ["bsc"] },
+    { id: "sr", kind: "work", spans: ["sr"] },
+    { id: "ai", kind: "learn", spans: ["ai"] },
+    { id: "ux", kind: "learn", spans: [] },
+    { id: "ms", kind: "learn", spans: [] },
+    { id: "school", cls: "w2", kind: "edu", spans: ["hsc", "ssc"], html: () => `<div class="yr"><span class="kd">Education</span><code>2006 – 2015</code></div><h4>SSC & HSC</h4><div class="org">Golden GPA 5.00 in both</div><p class="te">Pirojpur Govt. High School, then Bir Shrestha Noor Mohammad Public College.</p><span class="more">Details →</span><div class="full"><div class="dgrid2">${["hsc", "ssc"].map(k => { const e = g(k); return `<div><b>${e.t}</b><small>${e.org} · ${e.when} · ${e.dur}</small>${bl(e.pts)}</div>`; }).join("")}</div></div>` },
+    { id: "more", cls: "w2", kind: "learn", spans: [], html: () => `<div class="yr"><span class="kd">Training</span><code>+4</code></div><h4>More courses</h4><p class="te">Node.js, Web Design, Web Development and Graphics Design.</p><span class="more">See all →</span><div class="full"><div class="dgrid2">${["node", "wd", "dev", "gfx"].map(k => { const e = g(k); return `<div><b>${e.t}</b><small>${e.org} · ${e.dur}</small>${bl(e.pts)}${chips(e.skills)}</div>`; }).join("")}</div></div>` },
+  ];
+  const std = it => `<div class="yr"><span class="kd">${KIND[it.kind]}</span><code>${it.when}</code></div><h4>${it.t}</h4><div class="org">${it.org}</div><p class="te">${it.tease}</p><span class="more">Open →</span>${detail(it)}`;
+  yb.innerHTML = T.map(t => `<div class="yt ${t.cls || ""}" role="button" tabindex="0" aria-expanded="false" data-t="${t.id}" data-k="${t.kind}" style="--kc:${COL[t.kind]};view-transition-name:yt-${t.id}"><button type="button" class="x" aria-label="Close">×</button>${t.html ? t.html(g(t.id)) : std(g(t.id))}</div>`).join("");
+
+  const SP = T.flatMap(t => t.spans.map(s => ({ t: t.id, it: g(s) })));
+  const LANE = { work: 0, edu: 1, learn: 2 }, Y0 = 2013, Y1 = 2027, R = Y1 - Y0;
+  const years = []; for (let y = Y0; y < Y1; y++) years.push(y);
+  rail.innerHTML = `<span class="rail-ln"></span>` + years.map(y => `<button type="button" class="rail-yr" data-y="${y}" aria-pressed="false">${y}</button>`).join("") +
+    SP.map((s, i) => `<button type="button" class="seg-b" data-i="${i}" data-t="${s.t}" style="--kc:${COL[s.it.kind]}" aria-label="${s.it.t}, ${s.it.when}"></button>`).join("") + `<span class="rail-now" title="Now"></span>`;
+  function layout() {
+    const h = document.getElementById("rsRoot").clientWidth < 760;
+    rail.querySelectorAll(".rail-yr").forEach(b => { const y = +b.dataset.y, f = (y + .5 - Y0) / R;
+      Object.assign(b.style, h ? { left: f * 100 + "%", top: "44px", display: y % 2 ? "" : "none" } : { left: "0", top: (1 - f) * 100 + "%", display: "" }); });
+    rail.querySelectorAll(".seg-b").forEach(b => { const it = SP[b.dataset.i].it, a = (it.from - Y0) / R, w = (it.to - it.from) / R, l = LANE[it.kind];
+      Object.assign(b.style, h ? { left: a * 100 + "%", width: w * 100 + "%", top: 6 + l * 12 + "px", height: "9px" } : { top: (1 - a - w) * 100 + "%", height: w * 100 + "%", left: 58 + l * 12 + "px", width: "9px" }); });
+    const now = rail.querySelector(".rail-now"), nf = (2026.9 - Y0) / R;
+    Object.assign(now.style, h ? { left: nf * 100 + "%", top: "10px" } : { left: "44px", top: (1 - nf) * 100 + "%" });
+    if (h) { const sc = rail.parentElement; sc.scrollLeft = sc.scrollWidth; }
+  }
+  new ResizeObserver(layout).observe(document.getElementById("rsRoot"));
+
+  let kind = "all", year = null, open = null;
+  const vt = fn => (document.startViewTransition && !reduce) ? document.startViewTransition(fn) : fn();
+  function paint() {
+    const tiles = [...yb.children];
+    tiles.forEach(el => {
+      const t = T.find(x => x.id === el.dataset.t);
+      el.hidden = kind !== "all" && t.kind !== kind;
+      const inYear = year == null || t.spans.some(s => { const it = g(s); return it.from < year + 1 && it.to >= year; });
+      el.classList.toggle("dim", !inYear);
+      el.classList.toggle("lit", year != null && inYear);
+      el.classList.toggle("open", open === t.id); el.setAttribute("aria-expanded", open === t.id);
+    });
+    rail.querySelectorAll(".seg-b").forEach(b => { const it = SP[b.dataset.i].it; const tile = T.find(x => x.id === b.dataset.t);
+      b.style.visibility = kind !== "all" && tile.kind !== kind ? "hidden" : "";
+      b.classList.toggle("lit", open === b.dataset.t || (year != null && it.from < year + 1 && it.to >= year)); });
+    rail.querySelectorAll(".rail-yr").forEach(b => b.setAttribute("aria-pressed", +b.dataset.y === year));
+    clr.hidden = year == null;
+    tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === kind));
+    if (year != null) { const names = T.filter(t => t.spans.some(s => { const it = g(s); return it.from < year + 1 && it.to >= year; })).map(t => t.id === "school" ? (year < 2013.5 ? "SSC" : "HSC") : g(t.id).t);
+      cap.innerHTML = `In <b>${year}</b>: ${names.join(" · ") || "nothing listed"}`; }
+    else cap.textContent = open ? "" : "Tip: click a year on the timeline.";
+  }
+  tabs.innerHTML = [["all", "All", ALL.length], ["work", "Experience", 3], ["learn", "Training", 7], ["edu", "Education", 3]].map(([k, n, c]) => `<button type="button" role="tab" data-k="${k}">${n} <i>${c}</i></button>`).join("");
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) vt(() => { kind = b.dataset.k; open = null; paint(); }); });
+  rail.addEventListener("click", e => {
+    const y = e.target.closest(".rail-yr"), s = e.target.closest(".seg-b");
+    if (y) vt(() => { year = year === +y.dataset.y ? null : +y.dataset.y; open = null; kind = "all"; paint(); });
+    if (s) vt(() => { year = null; kind = "all"; open = s.dataset.t; paint(); });
+  });
+  clr.onclick = () => vt(() => { year = null; paint(); });
+  function toggle(el, close) { vt(() => { year = null; open = close || open === el.dataset.t ? null : el.dataset.t; paint(); }); if (!close && open !== el.dataset.t) setTimeout(() => el.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }), 320); }
+  yb.addEventListener("click", e => { const el = e.target.closest(".yt"); if (!el) return; if (e.target.closest(".x")) return toggle(el, true); if (open === el.dataset.t) return; toggle(el); });
+  yb.addEventListener("keydown", e => { const el = e.target.closest(".yt"); if (el && (e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); toggle(el, open === el.dataset.t); } });
+  yb.addEventListener("mouseover", e => { const el = e.target.closest(".yt"); rail.querySelectorAll(".seg-b").forEach(b => b.classList.toggle("lit", (el && b.dataset.t === el.dataset.t) || open === b.dataset.t)); });
+  paint();
+})();
     })();
     </script>
 </body>
