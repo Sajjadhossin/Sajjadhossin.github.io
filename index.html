@@ -26,6 +26,18 @@
     <link rel="stylesheet" href="assets/css/plugins/feature.css">
     <!-- Style css -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .about-card{padding:35px;border-radius:10px;background:var(--background-color-1);box-shadow:var(--shadow-1)}
+        .about-card p{font-size:17px;line-height:1.75;color:var(--color-lightn);margin-bottom:18px}
+        .about-card p:last-child{margin-bottom:0}
+        .about-card b{color:var(--color-white);font-weight:600}
+        .about-facts{list-style:none;margin:0;padding:0}
+        .about-facts li{display:flex;flex-direction:column;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--color-lightn);font-size:16px;margin:0}
+        .about-facts li:first-child{padding-top:0}.about-facts li:last-child{border-bottom:0;padding-bottom:0}
+        .about-facts li span{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--color-primary);margin-bottom:3px}
+        .about-facts a{color:var(--color-lightn);word-break:break-all}.about-facts a:hover{color:var(--color-primary)}
+        @media (max-width:767px){.about-card{padding:24px}.about-card p{font-size:16px}}
+    </style>
 </head>
 
 <body class="template-color-1 home-sticky spybody" data-spy="scroll" data-target=".navbar-example2" data-offset="150">
@@ -41,6 +53,7 @@
             <nav id="sideNavs" class="mainmenu-nav navbar-example2 onepagenav">
                 <ul class="primary-menu nav nav-pills">
                     <li class="nav-item current"><a class="nav-link smoth-animation-two" href="#home"><i data-feather="home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link smoth-animation-two" href="#about"><i data-feather="info"></i>About</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation-two" href="#portfolio"><i data-feather="layers"></i>Portfolio</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation-two" href="#resume"><i data-feather="user"></i>Resume</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation-two" href="#skills"><i data-feather="tool"></i>Skills</a></li>
@@ -115,6 +128,7 @@
             <div class="content">
                 <ul class="primary-menu nav nav-pills">
                     <li class="nav-item"><a class="nav-link smoth-animation-two active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link smoth-animation-two" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation-two" href="#portfolio">Portfolio</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation-two" href="#resume">Resume</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation-two" href="#skills">Skills</a></li>
@@ -189,13 +203,49 @@
         <!-- start slider area End -->
 
 
+        <!-- Start About Area -->
+        <div class="rn-about-area rn-section-gap section-separator" id="about">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="section-title text-center">
+                            <span class="subtitle">Who I am</span>
+                            <h2 class="title">About Me</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row row--25 mt--50 mt_md--40 mt_sm--40">
+                    <div class="col-lg-7" data-aos="fade-up" data-aos-once="true">
+                        <div class="about-card h-100">
+                            <p>I'm a <b>Senior Software Engineer</b> with <b>7+ years</b> of experience building full stack web apps, including admin panels, ERP, CMS, POS and e-commerce systems, with <b>Angular, Next.js, Node.js/Express and Laravel</b>, backed by relational databases, Docker and production deployments.</p>
+                            <p>At PulseTech Ltd. I drive the company's B2B pharma platforms, <b>MedBox</b> (medicine supply chain) and <b>MediPOS</b> (pharmacy POS), end to end, from feature design and APIs to releases and live deploys.</p>
+                            <p>I work AI-first with <b>Claude Code, OpenAI Codex and AI agents</b>, and I lead and mentor junior developers through planning, code reviews and shared coding standards.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 mt_md--30 mt_sm--30" data-aos="fade-up" data-aos-delay="150" data-aos-once="true">
+                        <div class="about-card h-100">
+                            <ul class="about-facts">
+                                <li><span>Current role</span>Senior Software Engineer (Full Stack), PulseTech Ltd.</li>
+                                <li><span>Experience</span>7+ years</li>
+                                <li><span>Core stack</span>Angular, Next.js, React, Node.js, Express.js, Laravel, MySQL</li>
+                                <li><span>Location</span>Dhaka, Bangladesh</li>
+                                <li><span>Languages</span>English (professional working), Bengali (native)</li>
+                                <li><span>Email</span><a href="mailto:sajjadhossin.cse@gmail.com">sajjadhossin.cse@gmail.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End About Area -->
+
         <!-- Start Portfolio Area -->
         <div class="rn-portfolio-area rn-section-gap section-separator" id="portfolio">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="section-title text-center">
-                            <span class="subtitle">Visit my portfolio and keep your feedback</span>
+                            <span class="subtitle">Projects I've built and shipped</span>
                             <h2 class="title">My Portfolio</h2>
                         </div>
                     </div>
@@ -203,7 +253,31 @@
 
                 <div class="row row--25 mt--10 mt_md--10 mt_sm--10">
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true"
+                        class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-06">
+                            <div class="inner">
+                                <div class="thumbnail">
+                                    <a href="javascript:void(0)">
+                                        <img src="assets/images/portfolio/medbox-mockup.webp" alt="MedBox B2B Medicine Supply Chain Platform">
+                                    </a>
+                                </div>
+                                <div class="content">
+                                    <div class="category-info">
+                                        <div class="category-list">
+                                            <a href="javascript:void(0)">Website &amp; Admin Panel</a>
+                                        </div>
+                                    </div>
+                                    <h4 class="title"><a href="javascript:void(0)">MedBox - B2B Commerce Platform<i
+                                        class="feather-arrow-up-right"></i></a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Single Portfolio -->
+
+                    <!-- Start Single Portfolio -->
+                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-01">
                             <div class="inner">
                                 <div class="thumbnail">
@@ -229,46 +303,22 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true"
-                        class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-06">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/medbox-mockup.webp" alt="MedBox B2B Medicine Supply Chain Platform">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Website &amp; Admin Panel</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">MedBox - B2B Commerce Platform<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
                     <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true"
                         class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-15">
+                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-11">
                             <div class="inner">
                                 <div class="thumbnail">
                                     <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/daily-expense-manger.webp" alt="Daily Expense Manager App">
+                                        <img src="assets/images/portfolio/one-pharmacy.png" alt="One Pharmacy Website Design">
                                     </a>
                                 </div>
                                 <div class="content">
                                     <div class="category-info">
                                         <div class="category-list">
-                                            <a href="javascript:void(0)">Web Application</a>
+                                            <a href="javascript:void(0)">Website &amp; Dashboard</a>
                                         </div>
                                     </div>
-                                    <h4 class="title"><a href="javascript:void(0)">Daily Expense Manager<i
+                                    <h4 class="title"><a href="javascript:void(0)">One Pharmacy<i
                                         class="feather-arrow-up-right"></i></a></h4>
                                 </div>
                             </div>
@@ -277,7 +327,7 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="400" data-aos-once="true"
+                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true"
                         class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-07">
                             <div class="inner">
@@ -294,6 +344,29 @@
                                     </div>
                                     <h4 class="title"><a href="javascript:void(0)">PulseTech Ltd. - Company Website v3<i
                                                 class="feather-arrow-up-right"></i></a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Single Portfolio -->
+
+                    <!-- Start Single Portfolio -->
+                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-17">
+                            <div class="inner">
+                                <div class="thumbnail">
+                                    <a href="javascript:void(0)">
+                                        <img src="assets/images/portfolio/meenaclick-thumb.jpg" alt="MeenaClick V3 E-commerce Platform">
+                                    </a>
+                                </div>
+                                <div class="content">
+                                    <div class="category-info">
+                                        <div class="category-list">
+                                            <a href="javascript:void(0)">E-commerce &amp; Admin Panel</a>
+                                        </div>
+                                    </div>
+                                    <h4 class="title"><a href="javascript:void(0)">MeenaClick V3<i
+                                        class="feather-arrow-up-right"></i></a></h4>
                                 </div>
                             </div>
                         </div>
@@ -324,22 +397,21 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="500" data-aos-once="true"
-                        class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-11">
+                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-15">
                             <div class="inner">
                                 <div class="thumbnail">
                                     <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/one-pharmacy.png" alt="One Pharmacy Website Design">
+                                        <img src="assets/images/portfolio/daily-expense-manger.webp" alt="Daily Expense Manager App">
                                     </a>
                                 </div>
                                 <div class="content">
                                     <div class="category-info">
                                         <div class="category-list">
-                                            <a href="javascript:void(0)">Website &amp; Dashboard</a>
+                                            <a href="javascript:void(0)">Web Application</a>
                                         </div>
                                     </div>
-                                    <h4 class="title"><a href="javascript:void(0)">One Pharmacy<i
+                                    <h4 class="title"><a href="javascript:void(0)">Daily Expense Manager<i
                                         class="feather-arrow-up-right"></i></a></h4>
                                 </div>
                             </div>
@@ -348,30 +420,7 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-17">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/meenaclick-thumb.jpg" alt="MeenaClick V3 E-commerce Platform">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">E-commerce &amp; Admin Panel</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">MeenaClick V3<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="500" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-02">
                             <div class="inner">
                                 <div class="thumbnail">
@@ -397,30 +446,7 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="700" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-13">
-                            <div class="inner">
-                                <div class="thumbnail">
-                                    <a href="javascript:void(0)">
-                                        <img src="assets/images/portfolio/mmc-mockup.webp" alt="MMC Industrial Contracting Website">
-                                    </a>
-                                </div>
-                                <div class="content">
-                                    <div class="category-info">
-                                        <div class="category-list">
-                                            <a href="javascript:void(0)">Business Website</a>
-                                        </div>
-                                    </div>
-                                    <h4 class="title"><a href="javascript:void(0)">MMC Contracting<i
-                                        class="feather-arrow-up-right"></i></a></h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Portfolio -->
-
-                    <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-05">
                             <div class="inner">
                                 <div class="thumbnail">
@@ -446,7 +472,30 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="150" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                        <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-13">
+                            <div class="inner">
+                                <div class="thumbnail">
+                                    <a href="javascript:void(0)">
+                                        <img src="assets/images/portfolio/mmc-mockup.webp" alt="MMC Industrial Contracting Website">
+                                    </a>
+                                </div>
+                                <div class="content">
+                                    <div class="category-info">
+                                        <div class="category-list">
+                                            <a href="javascript:void(0)">Business Website</a>
+                                        </div>
+                                    </div>
+                                    <h4 class="title"><a href="javascript:void(0)">MMC Contracting<i
+                                        class="feather-arrow-up-right"></i></a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Single Portfolio -->
+
+                    <!-- Start Single Portfolio -->
+                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-16">
                             <div class="inner">
                                 <div class="thumbnail">
@@ -469,7 +518,7 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-14">
                             <div class="inner">
                                 <div class="thumbnail">
@@ -492,7 +541,7 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="500" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-08">
                             <div class="inner">
                                 <div class="thumbnail">
@@ -513,9 +562,9 @@
                         </div>
                     </div>
                     <!-- End Single Portfolio -->
-                    
+
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="500" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="200" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-10">
                             <div class="inner">
                                 <div class="thumbnail">
@@ -538,7 +587,7 @@
                     <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
-                    <div data-aos="fade-up" data-aos-delay="900" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                    <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="portfolio-extra col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
                         <div class="rn-portfolio" data-bs-toggle="modal" data-bs-target="#portfolio-09">
                             <div class="inner">
                                 <div class="thumbnail">
