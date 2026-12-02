@@ -759,13 +759,13 @@
                             <h1>Sajjad Hossin</h1>
                             <!-- type headline start-->
                             <span class="cd-headline clip is-full-width">
-                                <span>I am a</span>
-                            <!-- ROTATING TEXT -->
+                                <span class="cd-lead">I am</span>
+                            <!-- ROTATING TEXT (article lives in each phrase so a/an is always right) -->
                                 <span class="cd-words-wrapper">
-                                    <b class="is-visible">Senior Software Engineer.</b>
-                                    <b class="is-hidden">Full Stack Developer.</b>
-                                    <b class="is-hidden">Angular &amp; Next.js Developer.</b>
-                                    <b class="is-hidden">AI-First Engineer.</b>
+                                    <b class="is-visible">a Senior Software Engineer.</b>
+                                    <b class="is-hidden">a Full Stack Developer.</b>
+                                    <b class="is-hidden">an Angular &amp; Next.js Developer.</b>
+                                    <b class="is-hidden">an AI-First Engineer.</b>
                                 </span>
                             </span>
                             <!-- type headline end -->
@@ -2282,7 +2282,11 @@ const esc = s => s.replace(/<[^>]+>/g, "");
             #home h1 { font-size: 32px; }
             #home .cd-headline { font-size: 21px; }
             #home .cd-words-wrapper, #home .cd-words-wrapper b { font-size: 24px; }
-            #home .cd-words-wrapper { max-width: 100%; }
+            /* rotating phrase gets its own fixed-height line, so nothing below moves while it types */
+            #home .cd-headline { display: block; }
+            #home .cd-headline .cd-lead { display: block; }
+            #home .cd-headline.clip .cd-words-wrapper { display: block; max-width: 100%; height: 34px; line-height: 34px; margin: 2px auto 0; vertical-align: top; }
+            #home .cd-words-wrapper b { line-height: 34px; }
             .hero-lead { margin-top: 12px; font-size: 15.5px; line-height: 1.65; }
             .hero-btns { gap: 10px; margin-top: 22px; flex-wrap: nowrap; }
             .hero-btn { flex: 1 1 0; min-width: 0; padding: 13px 12px; font-size: 14.5px; white-space: nowrap; gap: 8px; }
@@ -2293,8 +2297,11 @@ const esc = s => s.replace(/<[^>]+>/g, "");
             .ct-copy { min-width: 40px; min-height: 40px; justify-content: center; }
             .ct-copy span { display: none; }
         }
-        @media (max-width: 359px) {
+        @media (max-width: 400px) {
             #home .cd-words-wrapper, #home .cd-words-wrapper b { font-size: 21px; }
+        }
+        @media (max-width: 359px) {
+            #home .cd-words-wrapper, #home .cd-words-wrapper b { font-size: 18.5px; }
             .hero-btn { font-size: 13.5px; padding: 12px 8px; }
         }
     </style>
