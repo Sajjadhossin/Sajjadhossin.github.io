@@ -577,20 +577,26 @@
           #resume .ms .tg { display: none; }
         }
         @media (prefers-reduced-motion: reduce) { #resume .ms.now .nd::after { animation: none; } #resume .jr-fill { transition: none; } }
-        /* Resume: make tiles look clickable */
-        #resume .yt .more { display: inline-flex; align-items: center; gap: 6px; align-self: start; justify-self: start; margin-top: auto; padding: 6px 12px 6px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--kc) 55%, transparent); background: color-mix(in srgb, var(--kc) 12%, transparent); color: var(--fg); font: 600 12.5px var(--site); transition: background .25s, color .25s, border-color .25s, box-shadow .25s; }
-        #resume .yt .more svg { width: 15px; height: 15px; color: var(--kc); transition: transform .3s, color .25s; }
-        #resume .yt:hover .more, #resume .yt:focus-visible .more { background: var(--kc); border-color: var(--kc); color: #0a0f18; box-shadow: 0 6px 18px -6px var(--kc); }
-        #resume .yt:hover .more svg, #resume .yt:focus-visible .more svg { color: #0a0f18; transform: translateY(2px); }
+        /* Resume: whole tile is the button; one quiet corner control signals it */
+        #resume .yt:not(.open) { padding-bottom: 58px; }
+        #resume .yt .more { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; height: 34px; min-width: 34px; padding: 0 9px; margin: 0; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--kc) 45%, transparent); background: color-mix(in srgb, var(--kc) 14%, #0f1623); color: var(--kc); font: 600 12.5px var(--site); transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
+        #resume .yt .more .lbl { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .35s ease, opacity .25s ease, margin .35s ease; }
+        #resume .yt .more svg { width: 15px; height: 15px; flex: none; transition: transform .35s ease; }
+        #resume .yt .more::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--kc); opacity: 0; pointer-events: none; animation: rsPing 4.2s ease-out infinite; animation-delay: var(--pd, 0s); }
+        #resume .yt:hover .more, #resume .yt:focus-visible .more { background: var(--kc); border-color: var(--kc); color: #0a0f18; box-shadow: 0 8px 20px -8px var(--kc); }
+        #resume .yt:hover .more .lbl, #resume .yt:focus-visible .more .lbl { max-width: 90px; opacity: 1; margin-right: 6px; margin-left: 4px; }
+        #resume .yt:hover .more svg, #resume .yt:focus-visible .more svg { animation: rsBob 1s ease-in-out infinite; }
+        #resume .yt:hover .more::after, #resume .yt:focus-visible .more::after { animation: none; }
+        #resume .yt:hover { border-color: color-mix(in srgb, var(--kc) 55%, transparent); box-shadow: var(--shadow), 0 14px 34px -14px color-mix(in srgb, var(--kc) 55%, transparent); }
         #resume .yt:focus-visible { outline: 2px solid var(--kc); outline-offset: 3px; }
-        #resume .yt.hint .more { animation: rsNudge 1.6s ease-in-out 2; }
-        #resume .yt.hint .more svg { animation: rsChev 1.6s ease-in-out 2; }
-        @keyframes rsNudge { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--kc) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--kc) 28%, transparent); } }
-        @keyframes rsChev { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-        #resume .cap-hint { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.35); color: #cfe9fb; font-size: 13px; font-weight: 500; }
-        #resume .cap-hint svg { width: 17px; height: 17px; color: var(--cyan); animation: rsTap 1.8s ease-in-out infinite; }
-        @keyframes rsTap { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-3px) rotate(-8deg); } }
-        @media (prefers-reduced-motion: reduce) { #resume .yt.hint .more, #resume .yt.hint .more svg, #resume .cap-hint svg { animation: none; } }
+        @keyframes rsPing { 0% { opacity: .7; transform: scale(1); } 35%, 100% { opacity: 0; transform: scale(1.55); } }
+        @keyframes rsBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+        #resume .cap-hint { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+        #resume .cap-hint i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(122,162,255,.5); color: var(--accent); background: rgba(122,162,255,.12); position: relative; }
+        #resume .cap-hint i svg { width: 12px; height: 12px; }
+        #resume .cap-hint i::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: rsPing 4.2s ease-out infinite; }
+        @media (hover: none) { #resume .yt .more .lbl { max-width: 90px; opacity: 1; margin-right: 6px; margin-left: 4px; } }
+        @media (prefers-reduced-motion: reduce) { #resume .yt .more::after, #resume .cap-hint i::after, #resume .yt:hover .more svg { animation: none; } }
     </style>
 </head>
 
@@ -2047,17 +2053,17 @@ const esc = s => s.replace(/<[^>]+>/g, "");
   const prev = it => `<ul class="pv">${it.pts.slice(0, 2).map(p => `<li>${esc(p).split(/[:,(]/)[0].trim()}</li>`).join("")}</ul>`;
   const detail = it => `<div class="full">${bl(it.pts)}${chips(it.skills)}</div>`;
   const T = [
-    { id: "pulse", cls: "big", kind: "work", spans: ["pulse"], html: it => `<div class="yr"><span class="kd">Now · Work</span><code>${it.when}</code></div><div class="hero"><img src="assets/images/slider/sajjad-hossin-profile-v3-640.webp" alt=""><div><h4>${it.t}</h4><div class="org">${it.org}</div></div></div><p class="te">${it.tease}</p><ul class="pv"><li>Lead MedBox and MediPOS end to end</li><li>Own git workflow, CI and live releases</li><li>AI-first with Claude Code, Codex and AI agents</li><li>Mentor junior developers</li></ul><span class="more"><span>Read all 8 highlights</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>${detail(it)}` },
+    { id: "pulse", cls: "big", kind: "work", spans: ["pulse"], html: it => `<div class="yr"><span class="kd">Now · Work</span><code>${it.when}</code></div><div class="hero"><img src="assets/images/slider/sajjad-hossin-profile-v3-640.webp" alt=""><div><h4>${it.t}</h4><div class="org">${it.org}</div></div></div><p class="te">${it.tease}</p><ul class="pv"><li>Lead MedBox and MediPOS end to end</li><li>Own git workflow, CI and live releases</li><li>AI-first with Claude Code, Codex and AI agents</li><li>Mentor junior developers</li></ul><span class="more" aria-hidden="true"><span class="lbl">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>${detail(it)}` },
     { id: "gemcon", cls: "w2", kind: "work", spans: ["gemcon"] },
     { id: "bsc", cls: "w2", kind: "edu", spans: ["bsc"] },
     { id: "sr", kind: "work", spans: ["sr"] },
     { id: "ai", kind: "learn", spans: ["ai"] },
     { id: "ux", kind: "learn", spans: [] },
     { id: "ms", kind: "learn", spans: [] },
-    { id: "school", cls: "w2", kind: "edu", spans: ["hsc", "ssc"], html: () => `<div class="yr"><span class="kd">Education</span><code>2006 – 2015</code></div><h4>SSC & HSC</h4><div class="org">Golden GPA 5.00 in both</div><p class="te">Pirojpur Govt. High School, then Bir Shrestha Noor Mohammad Public College.</p><span class="more"><span>Show details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span><div class="full"><div class="dgrid2">${["hsc", "ssc"].map(k => { const e = g(k); return `<div><b>${e.t}</b><small>${e.org} · ${e.when} · ${e.dur}</small>${bl(e.pts)}</div>`; }).join("")}</div></div>` },
-    { id: "more", cls: "w2", kind: "learn", spans: [], html: () => `<div class="yr"><span class="kd">Training</span><code>+4</code></div><h4>More courses</h4><p class="te">Node.js, Web Design, Web Development and Graphics Design.</p><span class="more"><span>See all 4 courses</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span><div class="full"><div class="dgrid2">${["node", "wd", "dev", "gfx"].map(k => { const e = g(k); return `<div><b>${e.t}</b><small>${e.org} · ${e.dur}</small>${bl(e.pts)}${chips(e.skills)}</div>`; }).join("")}</div></div>` },
+    { id: "school", cls: "w2", kind: "edu", spans: ["hsc", "ssc"], html: () => `<div class="yr"><span class="kd">Education</span><code>2006 – 2015</code></div><h4>SSC & HSC</h4><div class="org">Golden GPA 5.00 in both</div><p class="te">Pirojpur Govt. High School, then Bir Shrestha Noor Mohammad Public College.</p><span class="more" aria-hidden="true"><span class="lbl">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><div class="full"><div class="dgrid2">${["hsc", "ssc"].map(k => { const e = g(k); return `<div><b>${e.t}</b><small>${e.org} · ${e.when} · ${e.dur}</small>${bl(e.pts)}</div>`; }).join("")}</div></div>` },
+    { id: "more", cls: "w2", kind: "learn", spans: [], html: () => `<div class="yr"><span class="kd">Training</span><code>+4</code></div><h4>More courses</h4><p class="te">Node.js, Web Design, Web Development and Graphics Design.</p><span class="more" aria-hidden="true"><span class="lbl">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><div class="full"><div class="dgrid2">${["node", "wd", "dev", "gfx"].map(k => { const e = g(k); return `<div><b>${e.t}</b><small>${e.org} · ${e.dur}</small>${bl(e.pts)}${chips(e.skills)}</div>`; }).join("")}</div></div>` },
   ];
-  const std = it => `<div class="yr"><span class="kd">${KIND[it.kind]}</span><code>${it.when}</code></div><h4>${it.t}</h4><div class="org">${it.org}</div><p class="te">${it.tease}</p><span class="more"><span>Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>${detail(it)}`;
+  const std = it => `<div class="yr"><span class="kd">${KIND[it.kind]}</span><code>${it.when}</code></div><h4>${it.t}</h4><div class="org">${it.org}</div><p class="te">${it.tease}</p><span class="more" aria-hidden="true"><span class="lbl">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>${detail(it)}`;
   yb.innerHTML = T.map(t => `<div class="yt ${t.cls || ""}" role="button" tabindex="0" aria-expanded="false" data-t="${t.id}" data-k="${t.kind}" style="--kc:${COL[t.kind]};view-transition-name:yt-${t.id}"><button type="button" class="x" aria-label="Close">×</button>${t.html ? t.html(g(t.id)) : std(g(t.id))}</div>`).join("");
 
   const ICO = {
@@ -2095,7 +2101,7 @@ const esc = s => s.replace(/<[^>]+>/g, "");
     yb.classList.toggle("focus", !!open);
     msb.forEach((b, n) => b.setAttribute("aria-current", openN != null ? n === openN : b.dataset.t === open && msb.findIndex(x => x.dataset.t === open) === n));
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === kind));
-    cap.innerHTML = open ? "" : '<span class="cap-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10.5V9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1.5a7 7 0 0 1-5.6-2.8L4 15.3a2 2 0 0 1 3.1-2.5L9 15V11"/></svg>Click or tap any card to read the full details</span>';
+    cap.innerHTML = open ? "" : '<span class="cap-hint"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></i>Tap any card to read the full details</span>';
     setFill();
   }
   function bring(el) {
@@ -2127,18 +2133,11 @@ const esc = s => s.replace(/<[^>]+>/g, "");
     </script>
     <script>
         (function () {
-            var sec = document.getElementById('resume');
-            if (!sec || !('IntersectionObserver' in window)) return;
-            var io = new IntersectionObserver(function (en) {
-                if (!en[0].isIntersecting) return;
-                io.disconnect();
-                setTimeout(function () {
-                    sec.querySelectorAll('.yt:not(.open):not([hidden])').forEach(function (t, i) {
-                        setTimeout(function () { t.classList.add('hint'); setTimeout(function () { t.classList.remove('hint'); }, 3400); }, i * 90);
-                    });
-                }, 500);
-            }, { threshold: 0.25 });
-            io.observe(sec);
+            var yb = document.getElementById('yb');
+            if (!yb) return;
+            function stagger() { yb.querySelectorAll('.yt').forEach(function (t, i) { t.style.setProperty('--pd', (i * 0.35) + 's'); }); }
+            stagger();
+            new MutationObserver(stagger).observe(yb, { childList: true });
         })();
     </script>
 </body>
