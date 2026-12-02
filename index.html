@@ -2276,7 +2276,8 @@ const esc = s => s.replace(/<[^>]+>/g, "");
             .ct-term-cmds button { min-height: 36px; }
         }
         @media (max-width: 575px) {
-            #hero-photo { width: min(230px, 64vw); margin-left: auto; margin-right: auto; }
+            #hero-photo { width: min(230px, 64vw); margin-left: auto; margin-right: auto; padding: 7px; }
+            #hero-photo .hp-ph { inset: 7px; }
             #hero-photo img { width: 100%; height: auto; }
             .hp-mono { font-size: 44px; }
             #home h1 { font-size: 32px; }
